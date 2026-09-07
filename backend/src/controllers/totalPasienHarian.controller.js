@@ -7,6 +7,8 @@ export const getTotalDataHarian = async (req, res) => {
 
     const [
       dataPasien,
+      dataBayarPasien,
+      dataBelumBayarPasien,
       dataRalan,
       dataRanap,
       dataIgd,
@@ -72,6 +74,20 @@ export const getTotalDataHarian = async (req, res) => {
       SELECT COUNT(*) AS total_pasien FROM reg_periksa
       WHERE tgl_registrasi >= ${start} AND tgl_registrasi < ${end} 
       AND stts != 'Batal'
+      AND stts_daftar IN ('Lama','Baru')`,
+
+      prisma.$queryRaw`
+      SELECT COUNT(*) AS total_bayar_pasien FROM reg_periksa
+      WHERE tgl_registrasi >= ${start} AND tgl_registrasi < ${end} 
+      AND stts != 'Batal'
+      AND status_bayar = 'Sudah_Bayar'
+      AND stts_daftar IN ('Lama','Baru')`,
+
+      prisma.$queryRaw`
+      SELECT COUNT(*) AS total_belum_bayar_pasien FROM reg_periksa
+      WHERE tgl_registrasi >= ${start} AND tgl_registrasi < ${end} 
+      AND stts != 'Batal'
+      AND status_bayar = 'Belum_Bayar'
       AND stts_daftar IN ('Lama','Baru')`,
 
 
@@ -523,6 +539,8 @@ export const getTotalDataHarian = async (req, res) => {
     ]);
 
     const totalPasien = Number(dataPasien[0]?.total_pasien ?? 0);
+    const totalBayarPasien = Number(dataBayarPasien[0]?.total_bayar_pasien ?? 0);
+    const totalBelumBayarPasien = Number(dataBelumBayarPasien[0]?.total_belum_bayar_pasien ?? 0);
 
     const totalRalan = Number(dataRalan[0]?.total_ralan ?? 0);
     const totalRanap = Number(dataRanap[0]?.total_ranap ?? 0);
@@ -679,9 +697,13 @@ export const getTotalDataHarian = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      data: { 
+      data: {
+      Pasien: {
+          total_pasien: totalPasien,
+          total_bayar_pasien: totalBayarPasien,
+          total_belum_bayar_pasien: totalBelumBayarPasien
+      },
         ringkasan: {
-        total_pasien: totalPasien,
         total_ralan: totalRalan,
         total_ranap: totalRanap,
         total_igd: totalIgd,
@@ -793,3 +815,4 @@ export const getTotalDataHarian = async (req, res) => {
     });
   }
 };
+
