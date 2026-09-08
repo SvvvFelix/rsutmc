@@ -86,40 +86,90 @@ export default function Chart() {
         <div className="chart-skeleton" />
       ) : (
         <ResponsiveContainer width="100%" height={210}>
-          <AreaChart data={data} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-            <defs>
-              <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--signal-teal)" stopOpacity={0.32} />
-                <stop offset="100%" stopColor="var(--signal-teal)" stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid vertical={false} stroke="var(--border-line)" strokeDasharray="3 4" />
-            <XAxis
-              dataKey="date"
-              tickFormatter={formatDateLabel}
-              tick={{ fontSize: 11, fill: "var(--text-faint)", fontFamily: "var(--font-mono)" }}
-              axisLine={false}
-              tickLine={false}
-            />
-            <YAxis
-              allowDecimals={false}
-              tick={{ fontSize: 11, fill: "var(--text-faint)", fontFamily: "var(--font-mono)" }}
-              axisLine={false}
-              tickLine={false}
-              width={30}
-            />
-            <Tooltip content={<CustomTooltip />} />
-            <Area
-              type="monotone"
-              dataKey="total"
-              stroke="var(--signal-teal)"
-              strokeWidth={2}
-              fill="url(#chartFill)"
-              dot={false}
-              activeDot={{ r: 4, fill: "var(--signal-teal)", stroke: "var(--bg-surface)", strokeWidth: 2 }}
-            />
-          </AreaChart>
-        </ResponsiveContainer>
+  <AreaChart
+    data={data}
+    margin={{
+      top: 8,
+      right: 12,
+      left: 4,
+      bottom: 16,
+    }}
+  >
+    <defs>
+      <linearGradient
+        id="chartFill"
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="1"
+      >
+        <stop
+          offset="0%"
+          stopColor="var(--signal-teal)"
+          stopOpacity={0.32}
+        />
+
+        <stop
+          offset="100%"
+          stopColor="var(--signal-teal)"
+          stopOpacity={0}
+        />
+      </linearGradient>
+    </defs>
+
+    <CartesianGrid
+      vertical={false}
+      stroke="var(--border-line)"
+      strokeDasharray="3 4"
+    />
+
+    <XAxis
+      dataKey="date"
+      tickFormatter={formatDateLabel}
+      tick={{
+        fontSize: 11,
+        fill: "var(--text-faint)",
+        fontFamily: "var(--font-mono)",
+      }}
+      axisLine={false}
+      tickLine={false}
+      tickMargin={8}
+      padding={{
+        left: 8,
+        right: 8,
+      }}
+    />
+
+    <YAxis
+      allowDecimals={false}
+      tick={{
+        fontSize: 11,
+        fill: "var(--text-faint)",
+        fontFamily: "var(--font-mono)",
+      }}
+      axisLine={false}
+      tickLine={false}
+      width={30}
+    />
+
+    <Tooltip content={<CustomTooltip />} />
+
+    <Area
+      type="monotone"
+      dataKey="total"
+      stroke="var(--signal-teal)"
+      strokeWidth={2}
+      fill="url(#chartFill)"
+      dot={false}
+      activeDot={{
+        r: 4,
+        fill: "var(--signal-teal)",
+        stroke: "var(--bg-surface)",
+        strokeWidth: 2,
+      }}
+    />
+  </AreaChart>
+</ResponsiveContainer>
       )}
     </div>
   );

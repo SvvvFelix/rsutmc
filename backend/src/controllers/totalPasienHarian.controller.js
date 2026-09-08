@@ -1,7 +1,7 @@
 import prisma from "../config/prisma.js";
 import { getDataHarian } from "../utils/date.js";
 
-export const getTotalDataHarian = async (req, res) => {
+export const getTotalDataHarian = async (req, res) => { 
   try {
     const { start, end } = getDataHarian();
 
@@ -12,6 +12,7 @@ export const getTotalDataHarian = async (req, res) => {
       dataRalan,
       dataRanap,
       dataIgd,
+      dataAntrianIgd,
       dataLabRalan,
       dataLabRanap,
       dataLabPa,
@@ -113,6 +114,14 @@ export const getTotalDataHarian = async (req, res) => {
       AND stts_daftar IN ('Lama','Baru')`,  
 
       prisma.$queryRaw`
+      SELECT COUNT(*) AS total_antrian_igd FROM reg_periksa
+      WHERE tgl_registrasi >= ${start} AND tgl_registrasi < ${end}
+      AND kd_poli = 'IGDK'
+      AND stts != 'Batal'
+      AND stts = 'Belum'
+      AND stts_daftar IN ('Lama','Baru')`,
+
+      prisma.$queryRaw`
       SELECT COUNT(*) AS total_laboratorium_ralan FROM periksa_lab
       WHERE tgl_periksa >= ${start} AND tgl_periksa < ${end}
       AND status = 'Ralan'`,
@@ -131,7 +140,7 @@ export const getTotalDataHarian = async (req, res) => {
       SELECT COUNT(*) AS total_laboratorium_pk FROM periksa_lab
       WHERE tgl_periksa >= ${start} AND tgl_periksa < ${end}
       AND kategori = 'PK'`,
-
+ 
       prisma.$queryRaw`
       SELECT COUNT(*) AS total_laboratorium_mb FROM periksa_lab
       WHERE tgl_periksa >= ${start} AND tgl_periksa < ${end}
@@ -546,7 +555,7 @@ export const getTotalDataHarian = async (req, res) => {
     const totalRanap = Number(dataRanap[0]?.total_ranap ?? 0);
 
     const totalIgd = Number(dataIgd[0]?.total_igd ?? 0);
-
+    const totalAntrianIgd = Number(dataAntrianIgd[0]?.total_antrian_igd ?? 0);
 
     const totalLabRalan = Number(
       dataLabRalan[0]?.total_laboratorium_ralan ?? 0,
@@ -668,33 +677,37 @@ export const getTotalDataHarian = async (req, res) => {
     const totalPeriksaUmumMcu = Number(dataPeriksaUmumMcu[0]?.total_periksa_umum_mcu ?? 0);
 
     const dataAntrianPasien = {
-      antrian_penyakit_dalam: totalAntrianPenyakitDalam,
-      antrian_anak : totalAntrianPediatriAnak,
-      antrian_bedah : totalAntrianBedah,
-      antrian_kandungan_kebidanan : totalAntrianKandunganKebidanan,
-      antrian_neurologi_saraf : totalAntrianNeurologiSaraf,
-      antrian_jantung_pembuluh_darah : totalAntrianJantungPembuluhDarah,
-      antrian_rehabilitasi_medik : totalAntrianRehabilitasiMedik,
-      antrian_kulit_kelamin : totalAntrianKulitKelamin,
-      antrian_tht_kl: totalAntrianThtKl,
-      antrian_mata: totalAntrianMata,
-      antrian_geriatri: totalAntrianGeriatri,
-      antrian_orthopedi: totalAntrianOrthopedi,
-      antrian_urologi: totalAntrianUrologi,
-      antrian_gigi_mulut: totalAntrianGigiMulut,
-      antrian_tb_dots: totalAntrianTbDots,
-      antrian_vct: totalAntrianVct,
-      antrian_umum_mcu: totalAntrianUmumMcu,
+      igd: totalAntrianIgd,
+      poli_penyakit_dalam: totalAntrianPenyakitDalam,
+      poli_anak : totalAntrianPediatriAnak,
+      poli_bedah : totalAntrianBedah,
+      poli_kandungan_kebidanan : totalAntrianKandunganKebidanan,
+      poli_neurologi_saraf : totalAntrianNeurologiSaraf,
+      poli_jantung_pembuluh_darah : totalAntrianJantungPembuluhDarah,
+      poli_rehabilitasi_medik : totalAntrianRehabilitasiMedik,
+      poli_kulit_kelamin : totalAntrianKulitKelamin,
+      poli_tht_kl: totalAntrianThtKl,
+      poli_mata: totalAntrianMata,
+      poli_geriatri: totalAntrianGeriatri,
+      poli_orthopedi: totalAntrianOrthopedi,
+      poli_urologi: totalAntrianUrologi,
+      poli_gigi_mulut: totalAntrianGigiMulut,
+      poli_tb_dots: totalAntrianTbDots,
+      poli_vct: totalAntrianVct,
+      poli_umum_mcu: totalAntrianUmumMcu,
     }
 
     const alertMessage = []
 
     for (const [key, value] of Object.entries(dataAntrianPasien)) {
-      if (value > 5) {
+      if (value > 10) {
         alertMessage.push(`${key} : ${value} pasien sedang menunggu`)
-      } 
+      } else if (value === 0) {
+        alertMessage.push(`${key} belum ada pasien`)
+      }
     }
 
+ 
     return res.status(200).json({
       success: true,
       data: {
@@ -815,4 +828,3 @@ export const getTotalDataHarian = async (req, res) => {
     });
   }
 };
-

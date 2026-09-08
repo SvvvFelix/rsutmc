@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
+
 import axiosInstance from "../utils/axiosInstance";
+
 import PasienCard from "../components/PasienCard";
+import PendapatanHarianCard from "../components/PendapatanHarianCard";
 import Chart from "../components/Chart";
 
 import {
@@ -88,6 +91,7 @@ export default function DashboardPage() {
 
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
+
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchDashboard();
 
@@ -95,6 +99,7 @@ export default function DashboardPage() {
 
     return () => {
       clearInterval(interval);
+
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
     };
@@ -285,7 +290,7 @@ export default function DashboardPage() {
 
   return (
     <div className="dashboard-page">
-
+      {/* CONNECTION ERROR */}
       {!connected && (
         <div className="connection-error">
           <span className="dot" />
@@ -303,6 +308,7 @@ export default function DashboardPage() {
 
           <div>
             <h3>Sistem Monitoring Rumah Sakit</h3>
+
             <p>
               Data operasional diperbarui otomatis setiap 30 detik
             </p>
@@ -310,7 +316,7 @@ export default function DashboardPage() {
         </div>
 
         <div className="sync-info">
-          <span>Sinkronisasi Terakhir</span>
+          <span style={{color: "#ffff",fontSize: "15px"}}>Sinkronisasi Terakhir</span>
 
           <strong>
             {lastUpdate
@@ -328,27 +334,63 @@ export default function DashboardPage() {
 
       {/* HEADER */}
       <div className="dashboard-header">
-        <span className="eyebrow">Hospital Analytics</span>
+        <span className="eyebrow">
+          Hospital Analytics
+        </span>
+
         <h1>RSU. Tumpaan Medical Center</h1>
       </div>
 
       {/* ALERT */}
-      {alertMessages.length > 0 && (
-        <section className="dashboard-section">
-          <h2 className="section-title">
-            Peringatan Antrian
-          </h2>
+{alertMessages.length > 0 && (
+  <section className="dashboard-section">
+    <div className="section-heading-row">
+      <div>
+        <span className="section-eyebrow">Monitoring</span>
 
-          <div className="alert-antrian-list">
-            {alertMessages.map((message, index) => (
-              <div className="connection-error" key={index}>
-                <AlertTriangle size={15} />
-                {message}
-              </div>
-            ))}
+        <h2 className="section-title">
+          Peringatan Antrian
+        </h2>
+
+        <p className="section-description">
+          Poli dengan jumlah pasien menunggu yang perlu diperhatikan
+        </p>
+      </div>
+
+      <span className="alert-count">
+        {alertMessages.length} Peringatan
+      </span>
+    </div>
+
+    <div className="alert-antrian-list">
+      {alertMessages.map((message, index) => (
+        <div
+          className="queue-alert"
+          key={`${message}-${index}`}
+          role="alert"
+        >
+          <div className="queue-alert-icon">
+            <AlertTriangle size={17} />
           </div>
-        </section>
-      )}
+
+          <div className="queue-alert-content">
+            <span className="queue-alert-label">
+              ANTRIAN TINGGI
+            </span>
+
+            <p className="queue-alert-message">
+              {message}
+            </p>
+          </div>
+
+          <div className="queue-alert-indicator" />
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+
 
       {/* PASIEN */}
       <section className="dashboard-section">
@@ -357,7 +399,6 @@ export default function DashboardPage() {
         </h2>
 
         <div className="dashboard-grid-main">
-
           <PasienCard
             title="Total Pasien"
             value={dashboard?.Pasien?.total_pasien ?? 0}
@@ -403,7 +444,17 @@ export default function DashboardPage() {
             icon={<Siren />}
             variant="vital"
           />
+        </div>
+      </section>
 
+      {/* PENDAPATAN */}
+      <section className="dashboard-section">
+        <h2 className="section-title">
+          Pendapatan Hari Ini
+        </h2>
+
+        <div className="pendapatan-dashboard-grid">
+          <PendapatanHarianCard />
         </div>
       </section>
 
@@ -425,7 +476,6 @@ export default function DashboardPage() {
         </h2>
 
         <div className="dashboard-grid-lab">
-
           <PasienCard
             title="Lab Rawat Jalan"
             value={
@@ -475,7 +525,6 @@ export default function DashboardPage() {
             icon={<Microscope />}
             variant="lab"
           />
-
         </div>
       </section>
 
@@ -488,7 +537,8 @@ export default function DashboardPage() {
             </h2>
 
             <p className="section-description">
-              Monitoring kunjungan, pasien menunggu, dan pasien selesai diperiksa.
+              Monitoring kunjungan, pasien menunggu,
+              dan pasien selesai diperiksa.
             </p>
           </div>
 
@@ -501,7 +551,6 @@ export default function DashboardPage() {
 
         <div className="poli-table-wrap">
           <table className="poli-table">
-
             <thead>
               <tr>
                 <th scope="col">
@@ -533,13 +582,17 @@ export default function DashboardPage() {
                   antrianField,
                   periksaField,
                 }) => {
-                  const total = data?.[totalField] ?? 0;
-                  const antrian = data?.[antrianField] ?? 0;
-                  const periksa = data?.[periksaField] ?? 0;
+                  const total =
+                    data?.[totalField] ?? 0;
+
+                  const antrian =
+                    data?.[antrianField] ?? 0;
+
+                  const periksa =
+                    data?.[periksaField] ?? 0;
 
                   return (
                     <tr key={key}>
-
                       <th scope="row">
                         <span className="poli-name-cell">
                           <span className="poli-icon">
@@ -575,17 +628,14 @@ export default function DashboardPage() {
                           {periksa}
                         </span>
                       </td>
-
                     </tr>
                   );
                 }
               )}
             </tbody>
-
           </table>
         </div>
       </section>
-
     </div>
   );
 }
