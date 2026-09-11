@@ -12,7 +12,7 @@ import {
 } from "../controllers/petugas.controller.js";
 import { moduleJwt } from "../middleware/authMiddleware.js";
 import {totalPendapatanController} from "../controllers/totalPendapatanRawatJalan.controller.js"
-
+import { kamarController } from "../controllers/kamar.controller.js";
 const router = express.Router();
 
 // auth
@@ -26,7 +26,9 @@ router.get("/presensi", attendanceController);
 router.get("/bed", dashboardBed);
 router.get("/petugas", getAllPetugasController);
 router.get("/pendapatan-harian", totalPendapatanController);
+router.get("/kamar", kamarController)
 router.post("/search-petugas", filterPetugasController);
+
 
 export default router;
  
