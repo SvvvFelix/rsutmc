@@ -5,6 +5,7 @@ import axiosInstance from "../utils/axiosInstance";
 import PasienCard from "../components/PasienCard";
 import PendapatanHarianCard from "../components/PendapatanHarianCard";
 import Chart from "../components/Chart";
+import Kamar from "../components/Kamar";
 
 import {
   Users,
@@ -455,6 +456,16 @@ export default function DashboardPage() {
 
         <div className="pendapatan-dashboard-grid">
           <PendapatanHarianCard />
+        </div>
+      </section>
+
+      <section className="dashboard-section">
+        <h2 className="section-title">
+          Pendapatan Hari Ini
+        </h2>
+
+        <div>
+          <Kamar/>
         </div>
       </section>
 

@@ -702,9 +702,7 @@ export const getTotalDataHarian = async (req, res) => {
     for (const [key, value] of Object.entries(dataAntrianPasien)) {
       if (value > 10) {
         alertMessage.push(`${key} : ${value} pasien sedang menunggu`)
-      } else if (value === 0) {
-        alertMessage.push(`${key} belum ada pasien`)
-      }
+      } 
     }
 
  

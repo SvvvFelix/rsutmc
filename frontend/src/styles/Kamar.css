@@ -1,0 +1,334 @@
+/* =========================================================
+   KETERSEDIAAN TEMPAT TIDUR
+   Extends design tokens from DashboardPageStyle.css
+   Import DashboardPageStyle.css alongside this file so the
+   --bg / --border / --text / --signal variables resolve.
+   ========================================================= */
+
+.kamar-section {
+  position: relative;
+}
+
+/* =========================================================
+   SUMMARY GRID
+   ========================================================= */
+
+.kamar-summary-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.kamar-summary-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 78px;
+
+  padding: 16px 18px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-lg);
+
+  background: linear-gradient(
+    145deg,
+    rgba(17, 27, 36, 0.98),
+    rgba(13, 21, 28, 0.98)
+  );
+
+  box-shadow: var(--shadow-card);
+
+  transition: transform 180ms ease, border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.kamar-summary-card:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--border-strong);
+
+  box-shadow: var(--shadow-hover);
+}
+
+.kamar-summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  color: var(--signal-teal);
+
+  border: 1px solid var(--signal-teal-border);
+  background: var(--signal-teal-soft);
+}
+
+.kamar-summary-text {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.kamar-summary-label {
+  color: var(--text-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 0.04em;
+}
+
+.kamar-summary-value {
+  color: var(--text-primary);
+
+  font-family: var(--font-mono);
+
+  font-size: 24px;
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: -0.03em;
+}
+
+.kamar-summary-success .kamar-summary-icon {
+  color: var(--signal-teal);
+
+  border-color: var(--signal-teal-border);
+  background: var(--signal-teal-soft);
+}
+
+.kamar-summary-success .kamar-summary-value {
+  color: var(--signal-teal);
+}
+
+.kamar-summary-warning .kamar-summary-icon {
+  color: var(--signal-amber);
+
+  border-color: var(--signal-amber-border);
+  background: var(--signal-amber-soft);
+}
+
+.kamar-summary-warning .kamar-summary-value {
+  color: var(--signal-amber);
+}
+
+.kamar-summary-okupansi {
+  flex-direction: column;
+  align-items: stretch;
+
+  justify-content: center;
+
+  gap: 10px;
+}
+
+.kamar-okupansi-text {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.kamar-okupansi-track {
+  position: relative;
+
+  width: 100%;
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.kamar-okupansi-fill {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, var(--signal-teal), var(--signal-blue));
+
+  transition: width 240ms ease;
+}
+
+/* =========================================================
+   ALERT — CRITICAL VARIANT
+   (extends .queue-alert from DashboardPageStyle.css)
+   ========================================================= */
+
+.kamar-alert-list {
+  margin-bottom: 22px;
+}
+
+.queue-alert-critical {
+  border-color: var(--signal-red-border);
+
+  background: linear-gradient(
+    90deg,
+    rgba(244, 93, 99, 0.08),
+    rgba(244, 93, 99, 0.025)
+  );
+}
+
+.queue-alert-critical:hover {
+  border-color: rgba(244, 93, 99, 0.4);
+
+  background: linear-gradient(
+    90deg,
+    rgba(244, 93, 99, 0.12),
+    rgba(244, 93, 99, 0.035)
+  );
+}
+
+.queue-alert-critical .queue-alert-icon {
+  color: var(--signal-red);
+
+  border-color: var(--signal-red-border);
+  background: var(--signal-red-soft);
+}
+
+.queue-alert-critical .queue-alert-label {
+  color: var(--signal-red);
+}
+
+.queue-alert-critical .queue-alert-indicator {
+  background: var(--signal-red);
+
+  box-shadow: 0 0 0 4px rgba(244, 93, 99, 0.08),
+    0 0 10px rgba(244, 93, 99, 0.4);
+}
+
+/* =========================================================
+   KAMAR CARD (used inside .poli-detail-grid)
+   ========================================================= */
+
+.kamar-card {
+  position: relative;
+
+  padding: 13px 14px;
+
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+
+  background: rgba(15, 24, 32, 0.9);
+
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.kamar-card:hover {
+  transform: translateY(-1px);
+
+  border-color: var(--border-strong);
+}
+
+.kamar-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-bottom: 10px;
+}
+
+.kamar-card-name {
+  color: var(--text-secondary);
+
+  font-family: var(--font-mono);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.02em;
+}
+
+.kamar-card-track {
+  position: relative;
+
+  width: 100%;
+  height: 5px;
+
+  margin-bottom: 9px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.kamar-card-fill {
+  height: 100%;
+
+  border-radius: 999px;
+
+  transition: width 240ms ease;
+}
+
+.kamar-card-normal .kamar-card-fill {
+  background: var(--signal-teal);
+}
+
+.kamar-card-warning .kamar-card-fill {
+  background: var(--signal-amber);
+}
+
+.kamar-card-critical .kamar-card-fill {
+  background: var(--signal-red);
+}
+
+.kamar-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: var(--text-faint);
+
+  font-size: 9.5px;
+}
+
+.kamar-card-critical {
+  border-color: var(--signal-red-border);
+}
+
+.kamar-card-warning {
+  border-color: var(--signal-amber-border);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .kamar-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .kamar-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kamar-summary-card {
+    min-height: 68px;
+  }
+}
