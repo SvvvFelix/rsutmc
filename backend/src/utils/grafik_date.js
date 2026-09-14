@@ -12,3 +12,4 @@ export const grafikDate = (dateStr = null) => {
 
   return { todayStart, todayEnd, sevenDaysAgo };
 };
+

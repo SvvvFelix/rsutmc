@@ -1,103 +1,75 @@
 /* =========================================================
    RSU TUMPAAN MEDICAL CENTER
    HOSPITAL OPERATIONAL DASHBOARD
-   Professional Enterprise UI — 2026
+   Revised — consolidated tokens, fixed duplicate rules
+   + clearer section separation, bigger key numbers
    ========================================================= */
 
 :root {
-  /* =======================================================
-     BACKGROUND
-     ======================================================= */
+  /* BACKGROUND */
+  --bg-void: #0a0f14;
+  --bg-surface: #111a22;
+  --bg-surface-2: #16212a;
+  --bg-surface-3: #1c2a34;
 
-  --bg-void: #080d12;
-  --bg-surface: #101820;
-  --bg-surface-2: #151f28;
-  --bg-surface-3: #1a2630;
-
-  /* =======================================================
-     BORDER
-     ======================================================= */
-
-  --border-line: #25323d;
+  /* BORDER */
+  --border-line: #253340;
   --border-soft: rgba(148, 163, 184, 0.08);
-  --border-strong: #344552;
+  --border-strong: #35485a;
 
-  /* =======================================================
-     TEXT
-     ======================================================= */
-
+  /* TEXT */
   --text-primary: #edf3f5;
   --text-secondary: #c5d0d6;
-  --text-muted: #84949e;
-  --text-faint: #52616b;
+  --text-muted: #8b9aa4;
+  --text-faint: #5b6a74;
 
-  /* =======================================================
-     SIGNAL
-     ======================================================= */
-
+  /* SIGNAL */
   --signal-teal: #35d2bd;
-  --signal-teal-soft: rgba(53, 210, 189, 0.08);
-  --signal-teal-border: rgba(53, 210, 189, 0.22);
+  --signal-teal-soft: rgba(53, 210, 189, 0.09);
+  --signal-teal-border: rgba(53, 210, 189, 0.24);
 
   --signal-amber: #e9a63b;
-  --signal-amber-soft: rgba(233, 166, 59, 0.08);
-  --signal-amber-border: rgba(233, 166, 59, 0.22);
+  --signal-amber-soft: rgba(233, 166, 59, 0.09);
+  --signal-amber-border: rgba(233, 166, 59, 0.24);
 
   --signal-red: #f45d63;
-  --signal-red-soft: rgba(244, 93, 99, 0.08);
-  --signal-red-border: rgba(244, 93, 99, 0.25);
+  --signal-red-soft: rgba(244, 93, 99, 0.09);
+  --signal-red-border: rgba(244, 93, 99, 0.27);
 
   --signal-blue: #62a9df;
-  --signal-blue-soft: rgba(98, 169, 223, 0.08);
+  --signal-blue-soft: rgba(98, 169, 223, 0.09);
 
-  /* =======================================================
-     PATIENT SEGMENTS
-     ======================================================= */
-
+  /* PATIENT SEGMENTS */
   --seg-ralan: #42c4e8;
   --seg-ranap: #7e8ee8;
   --seg-igd: #e96b70;
   --seg-gawat: #e9a63b;
 
-  /* =======================================================
-     TYPOGRAPHY
-     ======================================================= */
+  /* TYPOGRAPHY */
+  --font-display: "Manrope", "IBM Plex Sans", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
 
-  --font-display:
-    "Manrope",
-    "IBM Plex Sans",
-    sans-serif;
+  /* SPACING SCALE — use these instead of ad-hoc px values */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
 
-  --font-body:
-    "IBM Plex Sans",
-    "Segoe UI",
-    sans-serif;
-
-  --font-mono:
-    "IBM Plex Mono",
-    Consolas,
-    monospace;
-
-  /* =======================================================
-     RADIUS
-     ======================================================= */
-
+  /* RADIUS */
   --radius-sm: 7px;
   --radius-md: 10px;
   --radius-lg: 13px;
   --radius-xl: 16px;
 
-  /* =======================================================
-     SHADOW
-     ======================================================= */
-
-  --shadow-card:
-    0 8px 28px rgba(0, 0, 0, 0.16);
-
-  --shadow-hover:
-    0 14px 36px rgba(0, 0, 0, 0.23);
+  /* SHADOW */
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.18);
+  --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.24);
 }
-
 
 /* =========================================================
    RESET
@@ -109,25 +81,17 @@
 
 .dashboard-page {
   position: relative;
-
   min-height: 100vh;
   width: 100%;
-
-  padding: 30px 40px 60px;
-
+  padding: var(--space-8) var(--space-10) 60px;
   color: var(--text-primary);
-
   font-family: var(--font-body);
-
   background:
-    linear-gradient(
-      rgba(8, 13, 18, 0.97),
-      rgba(8, 13, 18, 0.99)
-    ),
+    linear-gradient(rgba(10, 15, 20, 0.97), rgba(10, 15, 20, 0.99)),
     repeating-linear-gradient(
       to bottom,
-      rgba(62, 78, 91, 0.13) 0,
-      rgba(62, 78, 91, 0.13) 1px,
+      rgba(62, 78, 91, 0.12) 0,
+      rgba(62, 78, 91, 0.12) 1px,
       transparent 1px,
       transparent 36px
     );
@@ -143,7 +107,6 @@
   flex-shrink: 0;
 }
 
-
 /* =========================================================
    CONNECTION ERROR
    ========================================================= */
@@ -151,51 +114,28 @@
 .connection-error {
   display: flex;
   align-items: center;
-
-  gap: 9px;
-
-  padding: 10px 14px;
-
-  margin-bottom: 15px;
-
+  gap: var(--space-2);
+  padding: 10px var(--space-4);
+  margin-bottom: var(--space-4);
   color: var(--signal-red);
-
   border: 1px solid var(--signal-red-border);
   border-radius: var(--radius-sm);
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(244, 93, 99, 0.075),
-      rgba(244, 93, 99, 0.025)
-    );
-
+  background: linear-gradient(90deg, rgba(244, 93, 99, 0.08), rgba(244, 93, 99, 0.02));
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
-
-  box-shadow:
-    inset 3px 0 0 rgba(244, 93, 99, 0.65);
+  box-shadow: inset 3px 0 0 rgba(244, 93, 99, 0.65);
 }
 
 .connection-error .dot {
   width: 6px;
   height: 6px;
-
   flex-shrink: 0;
-
   border-radius: 50%;
-
   background: var(--signal-red);
-
-  box-shadow:
-    0 0 0 3px rgba(244, 93, 99, 0.06),
-    0 0 9px rgba(244, 93, 99, 0.45);
-
-  animation:
-    dash-ping-solid 1.4s ease-in-out infinite;
+  box-shadow: 0 0 0 3px rgba(244, 93, 99, 0.06), 0 0 9px rgba(244, 93, 99, 0.45);
+  animation: dash-ping-solid 1.4s ease-in-out infinite;
 }
-
 
 /* =========================================================
    SYSTEM STATUS
@@ -203,80 +143,49 @@
 
 .system-banner {
   position: relative;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  gap: 20px;
-
+  gap: var(--space-5);
   min-height: 70px;
-
-  padding: 14px 20px;
-
+  padding: var(--space-4) var(--space-5);
   border: 1px solid var(--border-line);
   border-radius: var(--radius-lg);
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(17, 27, 36, 0.96),
-      rgba(13, 21, 28, 0.94)
-    );
-
+  background: linear-gradient(135deg, rgba(19, 29, 38, 0.96), rgba(14, 22, 29, 0.94));
   box-shadow: var(--shadow-card);
 }
 
 .system-banner::after {
   position: absolute;
-
   content: "";
-
   left: 18px;
   right: 18px;
   bottom: 0;
-
   height: 1px;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(53, 210, 189, 0.25),
-      transparent
-    );
+  background: linear-gradient(90deg, transparent, rgba(53, 210, 189, 0.28), transparent);
 }
 
 .system-banner-content {
   display: flex;
   align-items: center;
-
   gap: 13px;
-
   min-width: 0;
 }
 
 .system-banner-content h3 {
   margin: 0 0 3px;
-
   color: var(--text-primary);
-
   font-family: var(--font-display);
-
   font-size: 13px;
   font-weight: 700;
-
   letter-spacing: -0.01em;
 }
 
 .system-banner-content p {
   margin: 0;
-
   color: var(--text-muted);
-
   font-size: 10.5px;
 }
-
 
 /* =========================================================
    SYSTEM PULSE
@@ -284,44 +193,29 @@
 
 .pulse-indicator {
   position: relative;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 22px;
   height: 22px;
-
   flex-shrink: 0;
 }
 
 .pulse-indicator .core {
   width: 7px;
   height: 7px;
-
   border-radius: 50%;
-
   background: var(--signal-teal);
-
-  box-shadow:
-    0 0 0 4px rgba(53, 210, 189, 0.05),
-    0 0 10px rgba(53, 210, 189, 0.55);
+  box-shadow: 0 0 0 4px rgba(53, 210, 189, 0.06), 0 0 10px rgba(53, 210, 189, 0.55);
 }
 
 .pulse-indicator .ring {
   position: absolute;
-
   inset: 0;
-
-  border: 1px solid
-    rgba(53, 210, 189, 0.55);
-
+  border: 1px solid rgba(53, 210, 189, 0.55);
   border-radius: 50%;
-
-  animation:
-    dash-ping 1.8s ease-out infinite;
+  animation: dash-ping 1.8s ease-out infinite;
 }
-
 
 /* =========================================================
    SYNC INFO
@@ -331,161 +225,149 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-
   gap: 3px;
-
   color: var(--text-faint);
-
   font-family: var(--font-mono);
-
   font-size: 9px;
-
   letter-spacing: 0.03em;
 }
 
 .sync-info strong {
   color: var(--text-secondary);
-
   font-size: 10.5px;
-
   font-weight: 500;
 }
-
 
 /* =========================================================
    HEADER
    ========================================================= */
 
 .dashboard-header {
-  margin-top: 34px;
-  margin-bottom: 29px;
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-6);
 }
 
 .dashboard-header .eyebrow {
   display: block;
-
-  margin-bottom: 7px;
-
+  margin-bottom: var(--space-2);
   color: var(--signal-teal);
-
   font-family: var(--font-mono);
-
   font-size: 9px;
-
   font-weight: 600;
-
   letter-spacing: 0.16em;
-
   text-transform: uppercase;
 }
 
 .dashboard-header h1 {
   margin: 0;
-
   color: var(--text-primary);
-
   font-family: var(--font-display);
-
-  font-size: 28px;
-
+  font-size: 30px;
   line-height: 1.2;
-
   font-weight: 800;
-
   letter-spacing: -0.035em;
 }
 
-
 /* =========================================================
-   SECTIONS
+   SECTIONS — each block is now visually distinct:
+   bigger heading, spacing, and a divider between blocks
    ========================================================= */
 
 .dashboard-section {
-  margin-bottom: 31px;
+  position: relative;
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.dashboard-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .section-title {
   position: relative;
-
-  margin: 0 0 14px;
-
-  padding-left: 13px;
-
-  color: var(--text-muted);
-
-  font-family: var(--font-mono);
-
-  font-size: 10px;
-
-  font-weight: 600;
-
-  letter-spacing: 0.11em;
-
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  margin: 0 0 var(--space-5);
+  padding-left: 15px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: none;
 }
 
 .section-title::before {
   position: absolute;
-
   content: "";
-
   left: 0;
-  top: 1px;
-  bottom: 1px;
-
-  width: 2px;
-
-  border-radius: 2px;
-
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 3px;
   background: var(--signal-teal);
-
-  box-shadow:
-    0 0 7px rgba(53, 210, 189, 0.25);
+  box-shadow: 0 0 9px rgba(53, 210, 189, 0.4);
 }
 
-.section-description {
-  margin: -5px 0 14px;
-
-  color: var(--text-faint);
-
+.section-eyebrow {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--signal-amber);
+  font-family: var(--font-mono);
   font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 
-  line-height: 1.5;
+/* Single consolidated definition — previously duplicated with
+   conflicting margins/sizes further down the file. */
+.section-description {
+  margin: -6px 0 var(--space-4) 15px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .section-heading-row {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-
-  gap: 20px;
+  gap: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
 .poli-summary {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-3);
 }
 
 .poli-summary span {
   display: inline-flex;
   align-items: center;
-
   min-height: 24px;
-
-  padding: 0 8px;
-
+  padding: 0 var(--space-2);
   color: var(--text-muted);
-
   border: 1px solid var(--border-line);
-
   border-radius: 6px;
-
-  background: rgba(255, 255, 255, 0.018);
-
+  background: rgba(255, 255, 255, 0.02);
   font-family: var(--font-mono);
-
   font-size: 9px;
 }
 
+/* Generic bordered panel used to box sections that don't
+   already have their own card/table wrapper (e.g. Kamar,
+   Pendapatan) so every block reads as a clearly separated
+   unit, same as the chart and table panels. */
+.section-panel {
+  padding: var(--space-5);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(18, 30, 39, 0.97), rgba(13, 20, 27, 0.98));
+  box-shadow: var(--shadow-card);
+}
 
 /* =========================================================
    MAIN VALUE GRID
@@ -493,198 +375,100 @@
 
 .dashboard-grid-main {
   display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
 }
-
-
-/* =========================================================
-   PASIEN CARD — GENERIC
-   ========================================================= */
 
 .dashboard-grid-main > * {
   position: relative;
-
   min-height: 132px;
-
   overflow: hidden;
-
-  padding: 18px;
-
+  padding: var(--space-5);
   border: 1px solid var(--border-line);
-
   border-radius: var(--radius-lg);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(17, 27, 36, 0.98),
-      rgba(13, 21, 28, 0.98)
-    );
-
+  background: linear-gradient(145deg, rgba(19, 29, 38, 0.98), rgba(14, 22, 29, 0.98));
   box-shadow: var(--shadow-card);
-
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background 180ms ease,
-    box-shadow 180ms ease;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
 .dashboard-grid-main > *::before {
   position: absolute;
-
   content: "";
-
   top: 0;
   left: 0;
   right: 0;
-
   height: 1px;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(53, 210, 189, 0.18),
-      transparent
-    );
+  background: linear-gradient(90deg, transparent, rgba(53, 210, 189, 0.2), transparent);
 }
 
 .dashboard-grid-main > *:hover {
   transform: translateY(-2px);
-
   border-color: var(--border-strong);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(23, 36, 47, 0.98),
-      rgba(14, 23, 31, 0.98)
-    );
-
+  background: linear-gradient(145deg, rgba(25, 38, 49, 0.98), rgba(15, 24, 32, 0.98));
   box-shadow: var(--shadow-hover);
 }
 
-
-/* =========================================================
-   TOTAL PASIEN — PRIMARY VALUE
-   ========================================================= */
-
 .dashboard-grid-main > :first-child {
   grid-column: span 2;
-
   min-height: 146px;
-
-  border-color:
-    rgba(53, 210, 189, 0.17);
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(17, 34, 40, 0.98),
-      rgba(13, 23, 30, 0.98)
-    );
+  border-color: rgba(53, 210, 189, 0.18);
+  background: linear-gradient(135deg, rgba(19, 36, 42, 0.98), rgba(14, 24, 31, 0.98));
 }
 
 .dashboard-grid-main > :first-child::after {
   position: absolute;
-
   content: "";
-
   width: 130px;
   height: 130px;
-
   right: -45px;
   bottom: -65px;
-
-  border: 1px solid
-    rgba(53, 210, 189, 0.08);
-
+  border: 1px solid rgba(53, 210, 189, 0.09);
   border-radius: 50%;
-
-  box-shadow:
-    0 0 0 25px
-      rgba(53, 210, 189, 0.025),
-    0 0 0 50px
-      rgba(53, 210, 189, 0.015);
-
+  box-shadow: 0 0 0 25px rgba(53, 210, 189, 0.028), 0 0 0 50px rgba(53, 210, 189, 0.016);
   pointer-events: none;
 }
-
-
-/* =========================================================
-   CARD TYPOGRAPHY
-   Supports PasienCard internal naming
-   ========================================================= */
 
 .dashboard-grid-main .card-title,
 .dashboard-grid-main .pasien-card-title,
 .dashboard-grid-main .title,
 .dashboard-grid-main h3 {
   color: var(--text-muted);
-
-  font-size: 9px;
-
+  font-size: 10.5px;
   font-weight: 600;
-
   letter-spacing: 0.01em;
 }
 
+/* Key numbers — enlarged so they read immediately */
 .dashboard-grid-main .card-value,
 .dashboard-grid-main .pasien-card-value,
 .dashboard-grid-main .value {
   color: var(--text-primary);
-
   font-family: var(--font-mono);
-
-  font-size: 30px;
-
+  font-size: 36px;
   line-height: 1;
-
-  font-weight: 600;
-
-  letter-spacing: -0.055em;
+  font-weight: 700;
+  letter-spacing: -0.05em;
 }
-
-
-/* =========================================================
-   PRIMARY VALUE
-   ========================================================= */
 
 .dashboard-grid-main > :first-child .card-value,
 .dashboard-grid-main > :first-child .pasien-card-value,
 .dashboard-grid-main > :first-child .value {
   color: #f1f8f8;
-
-  font-size: 46px;
-
-  font-weight: 500;
-
-  letter-spacing: -0.065em;
+  font-size: 54px;
+  font-weight: 600;
+  letter-spacing: -0.06em;
 }
 
-
-/* =========================================================
-   VALUE VARIANTS
-   ========================================================= */
-
 .dashboard-grid-main .success {
-  border-color:
-    rgba(53, 210, 189, 0.13);
+  border-color: rgba(53, 210, 189, 0.15);
 }
 
 .dashboard-grid-main .warning {
-  border-color:
-    rgba(233, 166, 59, 0.13);
+  border-color: rgba(233, 166, 59, 0.15);
 }
 
 .dashboard-grid-main .vital {
-  border-color:
-    rgba(244, 93, 99, 0.13);
+  border-color: rgba(244, 93, 99, 0.15);
 }
 
 .dashboard-grid-main .success .card-value,
@@ -705,79 +489,52 @@
   color: #ff8b8f;
 }
 
-
 /* =========================================================
    LABORATORY
    ========================================================= */
 
 .dashboard-grid-lab {
   display: grid;
-
-  grid-template-columns:
-    repeat(5, minmax(0, 1fr));
-
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
-
-  padding: 5px 18px;
-
+  padding: 5px var(--space-5);
   border: 1px solid var(--border-line);
-
   border-radius: var(--radius-lg);
-
-  background:
-    rgba(15, 24, 32, 0.96);
-
+  background: rgba(17, 26, 34, 0.96);
   box-shadow: var(--shadow-card);
 }
 
 .dashboard-grid-lab > * {
   position: relative;
-
   min-width: 0;
-
-  padding: 17px 15px;
-
-  border-right:
-    1px solid
-    var(--border-soft);
+  padding: 17px var(--space-4);
+  border-right: 1px solid var(--border-soft);
 }
 
 .dashboard-grid-lab > *:last-child {
   border-right: 0;
 }
 
-
-/* =========================================================
-   LAB VALUES
-   ========================================================= */
-
 .dashboard-grid-lab .card-title,
 .dashboard-grid-lab .pasien-card-title,
 .dashboard-grid-lab .title,
 .dashboard-grid-lab h3 {
   color: var(--text-muted);
-
-  font-size: 9px;
-
+  font-size: 10px;
   font-weight: 600;
 }
 
+/* Key numbers — enlarged so they read immediately */
 .dashboard-grid-lab .card-value,
 .dashboard-grid-lab .pasien-card-value,
 .dashboard-grid-lab .value {
   color: var(--text-primary);
-
   font-family: var(--font-mono);
-
-  font-size: 27px;
-
+  font-size: 32px;
   line-height: 1;
-
-  font-weight: 600;
-
-  letter-spacing: -0.055em;
+  font-weight: 700;
+  letter-spacing: -0.05em;
 }
-
 
 /* =========================================================
    CHART
@@ -785,47 +542,24 @@
 
 .chart-panel {
   position: relative;
-
   min-height: 310px;
-
-  padding: 18px;
-
+  padding: var(--space-5);
   overflow: hidden;
-
   border: 1px solid var(--border-line);
-
   border-radius: var(--radius-lg);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(16, 27, 36, 0.97),
-      rgba(11, 18, 24, 0.98)
-    );
-
+  background: linear-gradient(145deg, rgba(18, 30, 39, 0.97), rgba(13, 20, 27, 0.98));
   box-shadow: var(--shadow-card);
 }
 
 .chart-panel::before {
   position: absolute;
-
   content: "";
-
   top: 0;
   left: 0;
   right: 0;
-
   height: 1px;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(53, 210, 189, 0.17),
-      transparent
-    );
+  background: linear-gradient(90deg, transparent, rgba(53, 210, 189, 0.19), transparent);
 }
-
 
 /* =========================================================
    POLI TABLE
@@ -833,97 +567,52 @@
 
 .poli-table-wrap {
   overflow-x: auto;
-
   border: 1px solid var(--border-line);
-
   border-radius: var(--radius-lg);
-
-  background:
-    rgba(12, 19, 26, 0.96);
-
+  background: rgba(14, 21, 29, 0.96);
   box-shadow: var(--shadow-card);
-
   scrollbar-width: thin;
-
-  scrollbar-color:
-    var(--border-strong)
-    transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .poli-table {
   width: 100%;
-
   border-collapse: collapse;
-
   table-layout: fixed;
 }
 
-
-/* =========================================================
-   TABLE HEADER
-   ========================================================= */
-
 .poli-table thead {
-  background:
-    rgba(255, 255, 255, 0.018);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .poli-table th,
 .poli-table td {
-  padding: 12px 15px;
-
-  border-bottom:
-    1px solid
-    rgba(148, 163, 184, 0.065);
-
+  padding: var(--space-3) 15px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.07);
   vertical-align: middle;
 }
 
 .poli-table thead th {
   color: var(--text-faint);
-
   font-family: var(--font-mono);
-
-  font-size: 8px;
-
+  font-size: 9px;
   font-weight: 600;
-
   letter-spacing: 0.1em;
-
   text-align: left;
-
   text-transform: uppercase;
 }
 
-.poli-table thead th:nth-child(1) {
-  width: 40%;
-}
-
-.poli-table thead th:nth-child(2) {
-  width: 20%;
-}
-
-.poli-table thead th:nth-child(3) {
-  width: 20%;
-}
-
-.poli-table thead th:nth-child(4) {
-  width: 20%;
-}
-
-
-/* =========================================================
-   TABLE ROW
-   ========================================================= */
+.poli-table thead th:nth-child(1) { width: 40%; }
+.poli-table thead th:nth-child(2) { width: 20%; }
+.poli-table thead th:nth-child(3) { width: 20%; }
+.poli-table thead th:nth-child(4) { width: 20%; }
 
 .poli-table tbody tr {
-  transition:
-    background 140ms ease;
+  transition: background 140ms ease;
 }
 
 .poli-table tbody tr:hover {
-  background:
-    rgba(53, 210, 189, 0.025);
+  background: rgba(53, 210, 189, 0.03);
 }
 
 .poli-table tbody tr:last-child th,
@@ -931,75 +620,43 @@
   border-bottom: 0;
 }
 
-
-/* =========================================================
-   POLI NAME
-   ========================================================= */
-
 .poli-name-cell {
   display: flex;
-
   align-items: center;
-
-  gap: 10px;
-
+  gap: var(--space-2);
   min-width: 0;
-
   color: var(--text-secondary);
-
-  font-size: 10px;
-
+  font-size: 11px;
   font-weight: 600;
 }
 
 .poli-name-cell > span:last-child {
   overflow: hidden;
-
   text-overflow: ellipsis;
-
   white-space: nowrap;
 }
 
 .poli-icon {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   width: 29px;
   height: 29px;
-
   flex-shrink: 0;
-
   color: var(--signal-teal);
-
-  border:
-    1px solid
-    var(--signal-teal-border);
-
+  border: 1px solid var(--signal-teal-border);
   border-radius: 7px;
-
-  background:
-    var(--signal-teal-soft);
+  background: var(--signal-teal-soft);
 }
 
-
-/* =========================================================
-   TABLE TOTAL
-   ========================================================= */
-
+/* Key number — total per poliklinik, enlarged */
 .poli-total-cell {
   color: var(--text-primary);
-
   font-family: var(--font-mono);
-
-  font-size: 12px;
-
-  font-weight: 600;
-
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
-
 
 /* =========================================================
    STATUS CHIP
@@ -1007,599 +664,89 @@
 
 .status-chip {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   gap: 5px;
-
-  min-width: 57px;
-
-  padding: 5px 8px;
-
+  min-width: 60px;
+  padding: 5px var(--space-2);
   border-radius: 6px;
-
   font-family: var(--font-mono);
-
-  font-size: 9px;
-
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 700;
 }
 
 .status-chip-green {
   color: var(--signal-teal);
-
-  border:
-    1px solid
-    rgba(53, 210, 189, 0.16);
-
-  background:
-    var(--signal-teal-soft);
+  border: 1px solid rgba(53, 210, 189, 0.18);
+  background: var(--signal-teal-soft);
 }
 
 .status-chip-amber {
   color: var(--signal-amber);
-
-  border:
-    1px solid
-    var(--signal-amber-border);
-
-  background:
-    var(--signal-amber-soft);
+  border: 1px solid var(--signal-amber-border);
+  background: var(--signal-amber-soft);
 }
 
 .status-chip-red {
   color: var(--signal-red);
-
-  border:
-    1px solid
-    var(--signal-red-border);
-
-  background:
-    var(--signal-red-soft);
+  border: 1px solid var(--signal-red-border);
+  background: var(--signal-red-soft);
 }
-
 
 /* =========================================================
    URGENT ROW
    ========================================================= */
 
 .row-urgent {
-  background:
-    rgba(244, 93, 99, 0.025);
+  background: rgba(244, 93, 99, 0.03);
 }
 
 .row-urgent:hover {
-  background:
-    rgba(244, 93, 99, 0.055) !important;
+  background: rgba(244, 93, 99, 0.06) !important;
 }
 
-
 /* =========================================================
-   ALERT LIST
+   ALERT LIST / QUEUE ALERT
    ========================================================= */
 
 .alert-antrian-list {
   display: flex;
-
   flex-direction: column;
-
-  gap: 7px;
-}
-
-
-/* =========================================================
-   SKELETON
-   ========================================================= */
-
-.skeleton {
-  position: relative;
-
-  overflow: hidden;
-
-  background: var(--bg-surface-2);
-
-  border-radius: 6px;
-}
-
-.skeleton::after {
-  position: absolute;
-
-  content: "";
-
-  inset: 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(231, 237, 240, 0.055),
-      transparent
-    );
-
-  transform: translateX(-100%);
-
-  animation:
-    dash-shimmer 1.4s infinite;
-}
-
-.skeleton-title {
-  width: 250px;
-
-  height: 27px;
-
-  margin-bottom: 10px;
-}
-
-.skeleton-subtitle {
-  width: 155px;
-
-  height: 11px;
-}
-
-.card-skeleton {
-  display: flex;
-
-  align-items: center;
-
-  gap: 12px;
-
-  min-height: 100px;
-
-  padding: 15px 16px;
-
-  border: 1px solid var(--border-line);
-
-  border-radius: var(--radius-md);
-
-  background: var(--bg-surface);
-}
-
-.skeleton-icon {
-  width: 34px;
-  height: 34px;
-
-  flex-shrink: 0;
-
-  border-radius: 8px;
-}
-
-.skeleton-content {
-  display: flex;
-
-  flex: 1;
-
-  flex-direction: column;
-
-  gap: 8px;
-}
-
-.skeleton-text {
-  width: 65%;
-
-  height: 9px;
-}
-
-.skeleton-number {
-  width: 45%;
-
-  height: 18px;
-}
-
-
-/* =========================================================
-   GENERIC GRID
-   ========================================================= */
-
-.dashboard-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(auto-fill, minmax(170px, 1fr));
-
-  gap: 12px;
-}
-
-
-/* =========================================================
-   POLI DETAIL
-   ========================================================= */
-
-.poli-detail-group {
-  margin-bottom: 19px;
-}
-
-.poli-detail-group:last-child {
-  margin-bottom: 0;
-}
-
-.poli-detail-label {
-  display: flex;
-
-  align-items: center;
-
-  gap: 8px;
-
-  margin: 0 0 8px 2px;
-
-  color: var(--text-faint);
-
-  font-family: var(--font-mono);
-
-  font-size: 10px;
-
-  font-weight: 600;
-
-  letter-spacing: 0.07em;
-
-  text-transform: uppercase;
-}
-
-.poli-detail-label .count-badge {
-  padding: 2px 8px;
-
-  color: var(--signal-teal);
-
-  border:
-    1px solid
-    var(--signal-teal-border);
-
-  border-radius: 999px;
-
-  background:
-    var(--signal-teal-soft);
-
-  font-family: var(--font-mono);
-
-  font-size: 9px;
-
-  font-weight: 600;
-}
-
-.poli-detail-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(auto-fit, minmax(180px, 1fr));
-
-  gap: 12px;
-}
-
-
-/* =========================================================
-   SCROLLBAR
-   ========================================================= */
-
-.poli-table-wrap::-webkit-scrollbar {
-  height: 5px;
-}
-
-.poli-table-wrap::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.poli-table-wrap::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-
-  background:
-    rgba(132, 148, 158, 0.22);
-}
-
-.poli-table-wrap::-webkit-scrollbar-thumb:hover {
-  background:
-    rgba(132, 148, 158, 0.35);
-}
-
-
-/* =========================================================
-   ANIMATIONS
-   ========================================================= */
-
-@keyframes dash-shimmer {
-  from {
-    transform: translateX(-100%);
-  }
-
-  to {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes dash-ping {
-  from {
-    opacity: 0.7;
-    transform: scale(0.85);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.9);
-  }
-}
-
-@keyframes dash-ping-solid {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.35;
-  }
-}
-
-
-/* =========================================================
-   TABLET
-   ========================================================= */
-
-@media (max-width: 1100px) {
-  .dashboard-page {
-    padding: 26px 28px 50px;
-  }
-
-  .dashboard-grid-main {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
-  .dashboard-grid-main > :first-child {
-    grid-column: span 2;
-  }
-
-  .dashboard-grid-lab {
-    grid-template-columns:
-      repeat(3, minmax(0, 1fr));
-  }
-
-  .dashboard-grid-lab > *:nth-child(3) {
-    border-right: 0;
-  }
-}
-
-
-/* =========================================================
-   SMALL TABLET
-   ========================================================= */
-
-@media (max-width: 720px) {
-  .dashboard-page {
-    padding: 22px 18px 42px;
-  }
-
-  .system-banner {
-    align-items: flex-start;
-
-    flex-direction: column;
-  }
-
-  .sync-info {
-    align-items: flex-start;
-  }
-
-  .dashboard-grid-main {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
-  .dashboard-grid-main > :first-child {
-    grid-column: span 2;
-  }
-
-  .dashboard-grid-lab {
-    grid-template-columns: 1fr 1fr;
-
-    padding: 4px 14px;
-  }
-
-  .dashboard-grid-lab > * {
-    border-right: 0;
-
-    border-bottom:
-      1px solid
-      var(--border-soft);
-  }
-
-  .dashboard-grid-lab > *:nth-last-child(-n + 2) {
-    border-bottom: 0;
-  }
-
-  .poli-detail-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 480px) {
-  .dashboard-page {
-    padding: 17px 12px 35px;
-  }
-
-  .dashboard-header {
-    margin-top: 28px;
-
-    margin-bottom: 25px;
-  }
-
-  .dashboard-header h1 {
-    font-size: 23px;
-  }
-
-  .system-banner {
-    padding: 14px;
-  }
-
-  .dashboard-grid-main {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-grid-main > :first-child {
-    grid-column: span 1;
-  }
-
-  .dashboard-grid-main > :first-child .card-value,
-  .dashboard-grid-main > :first-child .pasien-card-value,
-  .dashboard-grid-main > :first-child .value {
-    font-size: 40px;
-  }
-
-  .dashboard-grid-lab {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-grid-lab > * {
-    border-bottom:
-      1px solid
-      var(--border-soft);
-  }
-
-  .dashboard-grid-lab > *:last-child {
-    border-bottom: 0;
-  }
-
-  .chart-panel {
-    min-height: 240px;
-
-    padding: 12px;
-  }
-
-  .section-heading-row {
-    align-items: flex-start;
-
-    flex-direction: column;
-
-    gap: 3px;
-  }
-
-  .poli-table {
-    min-width: 650px;
-  }
-
-  .poli-detail-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* =========================================
-   PENDAPATAN
-========================================= */
-
-.pendapatan-dashboard-grid {
-  display: grid;
-  grid-template-columns: minmax(320px, 520px);
-  gap: 16px;
-}
-
-@media (max-width: 768px) {
-  .pendapatan-dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-/* ============================================================
-   ALERT ANTRIAN
-   ============================================================ */
-
-.section-heading-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 16px;
-}
-
-.section-eyebrow {
-  display: block;
-  margin-bottom: 4px;
-
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-
-  color: var(--signal-amber);
-}
-
-.section-description {
-  margin: 5px 0 0;
-
-  font-size: 12px;
-  line-height: 1.5;
-
-  color: var(--text-muted);
+  gap: var(--space-2);
 }
 
 .alert-count {
   flex-shrink: 0;
-
   display: inline-flex;
   align-items: center;
-
   min-height: 26px;
   padding: 0 10px;
-
-  border: 1px solid rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(233, 166, 59, 0.24);
   border-radius: 999px;
-
-  background: rgba(245, 158, 11, 0.08);
-
+  background: rgba(233, 166, 59, 0.09);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.04em;
-
   color: var(--signal-amber);
-}
-
-.alert-antrian-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
 .queue-alert {
   position: relative;
-
   display: flex;
   align-items: center;
-
   min-height: 58px;
-  padding: 10px 14px;
-
+  padding: 10px var(--space-4);
   overflow: hidden;
-
-  border: 1px solid rgba(245, 158, 11, 0.18);
-  border-radius: 10px;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(245, 158, 11, 0.07),
-      rgba(245, 158, 11, 0.025)
-    );
-
-  transition:
-    border-color 160ms ease,
-    background 160ms ease,
-    transform 160ms ease;
+  border: 1px solid var(--signal-amber-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(233, 166, 59, 0.08), rgba(233, 166, 59, 0.02));
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
 .queue-alert:hover {
-  border-color: rgba(245, 158, 11, 0.32);
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(245, 158, 11, 0.10),
-      rgba(245, 158, 11, 0.035)
-    );
-
+  border-color: rgba(233, 166, 59, 0.36);
+  background: linear-gradient(90deg, rgba(233, 166, 59, 0.11), rgba(233, 166, 59, 0.03));
   transform: translateY(-1px);
 }
 
@@ -1607,19 +754,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
-
   width: 34px;
   height: 34px;
-
-  margin-right: 12px;
-
-  border: 1px solid rgba(245, 158, 11, 0.20);
+  margin-right: var(--space-3);
+  border: 1px solid var(--signal-amber-border);
   border-radius: 8px;
-
-  background: rgba(245, 158, 11, 0.10);
-
+  background: var(--signal-amber-soft);
   color: var(--signal-amber);
 }
 
@@ -1630,100 +771,342 @@
 
 .queue-alert-label {
   display: block;
-
   margin-bottom: 3px;
-
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.10em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-
   color: var(--signal-amber);
 }
 
 .queue-alert-message {
   margin: 0;
-
   font-size: 13px;
   line-height: 1.45;
   font-weight: 500;
-
   color: var(--text-primary);
 }
 
 .queue-alert-indicator {
   flex-shrink: 0;
-
   width: 6px;
   height: 6px;
-
   margin-left: 14px;
-
   border-radius: 50%;
-
   background: var(--signal-amber);
-
-  box-shadow:
-    0 0 0 4px rgba(245, 158, 11, 0.08),
-    0 0 10px rgba(245, 158, 11, 0.35);
-
+  box-shadow: 0 0 0 4px rgba(233, 166, 59, 0.09), 0 0 10px rgba(233, 166, 59, 0.35);
   animation: queue-alert-pulse 2s ease-in-out infinite;
 }
 
 @keyframes queue-alert-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* Critical variant — used by kamar-section.css */
+.queue-alert-critical {
+  border-color: var(--signal-red-border);
+  background: linear-gradient(90deg, rgba(244, 93, 99, 0.09), rgba(244, 93, 99, 0.03));
+}
+
+.queue-alert-critical:hover {
+  border-color: rgba(244, 93, 99, 0.42);
+  background: linear-gradient(90deg, rgba(244, 93, 99, 0.13), rgba(244, 93, 99, 0.04));
+}
+
+.queue-alert-critical .queue-alert-icon {
+  color: var(--signal-red);
+  border-color: var(--signal-red-border);
+  background: var(--signal-red-soft);
+}
+
+.queue-alert-critical .queue-alert-label {
+  color: var(--signal-red);
+}
+
+.queue-alert-critical .queue-alert-indicator {
+  background: var(--signal-red);
+  box-shadow: 0 0 0 4px rgba(244, 93, 99, 0.09), 0 0 10px rgba(244, 93, 99, 0.4);
+}
+
+/* =========================================================
+   SKELETON
+   ========================================================= */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface-2);
+  border-radius: 6px;
+}
+
+.skeleton::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(231, 237, 240, 0.06), transparent);
+  transform: translateX(-100%);
+  animation: dash-shimmer 1.4s infinite;
+}
+
+.skeleton-title { width: 250px; height: 27px; margin-bottom: var(--space-2); }
+.skeleton-subtitle { width: 155px; height: 11px; }
+
+.card-skeleton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 100px;
+  padding: 15px 16px;
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.skeleton-icon { width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; }
+.skeleton-content { display: flex; flex: 1; flex-direction: column; gap: var(--space-2); }
+.skeleton-text { width: 65%; height: 9px; }
+.skeleton-number { width: 45%; height: 18px; }
+
+/* =========================================================
+   GENERIC GRIDS
+   ========================================================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--space-3);
+}
+
+.pendapatan-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 520px);
+  gap: var(--space-4);
+}
+
+/* =========================================================
+   POLI DETAIL
+   ========================================================= */
+
+.poli-detail-group {
+  margin-bottom: var(--space-5);
+}
+
+.poli-detail-group:last-child {
+  margin-bottom: 0;
+}
+
+.poli-detail-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2) 2px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.poli-detail-label .count-badge {
+  padding: 2px var(--space-2);
+  color: var(--signal-teal);
+  border: 1px solid var(--signal-teal-border);
+  border-radius: 999px;
+  background: var(--signal-teal-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.poli-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+.poli-table-wrap::-webkit-scrollbar { height: 5px; }
+.poli-table-wrap::-webkit-scrollbar-track { background: transparent; }
+.poli-table-wrap::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(139, 154, 164, 0.24);
+}
+.poli-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 154, 164, 0.38);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes dash-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes dash-ping {
+  from { opacity: 0.7; transform: scale(0.85); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+
+@keyframes dash-ping-solid {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* =========================================================
+   TABLET (≤1100px)
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .dashboard-page { padding: 26px 28px 50px; }
+
+  .dashboard-grid-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-grid-main > :first-child {
+    grid-column: span 2;
   }
 
-  50% {
-    opacity: 1;
+  .dashboard-grid-lab {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dashboard-grid-lab > *:nth-child(3) {
+    border-right: 0;
   }
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
+/* =========================================================
+   SMALL TABLET (≤720px)
+   ========================================================= */
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
+  .dashboard-page { padding: 22px 18px 42px; }
+
+  .system-banner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sync-info {
+    align-items: flex-start;
+  }
+
+  .dashboard-grid-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-grid-main > :first-child {
+    grid-column: span 2;
+  }
+
+  .dashboard-grid-lab {
+    grid-template-columns: 1fr 1fr;
+    padding: 4px 14px;
+  }
+  .dashboard-grid-lab > * {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .dashboard-grid-lab > *:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .poli-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .section-heading-row {
     align-items: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-2);
   }
 
-  .queue-alert {
-    padding: 10px 12px;
-  }
-
-  .queue-alert-icon {
-    width: 32px;
-    height: 32px;
-    margin-right: 10px;
-  }
-
-  .queue-alert-message {
-    font-size: 12px;
-  }
+  .queue-alert { padding: 10px 12px; }
+  .queue-alert-icon { width: 32px; height: 32px; margin-right: 10px; }
+  .queue-alert-message { font-size: 12px; }
 }
 
+/* =========================================================
+   MOBILE (≤480px)
+   ========================================================= */
 
+@media (max-width: 480px) {
+  .dashboard-page { padding: 17px 12px 35px; }
+
+  .dashboard-header {
+    margin-top: 28px;
+    margin-bottom: 25px;
+  }
+  .dashboard-header h1 {
+    font-size: 23px;
+  }
+
+  .system-banner { padding: 14px; }
+
+  .dashboard-section {
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+  }
+
+  .section-title {
+    font-size: 15px;
+  }
+
+  .dashboard-grid-main {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-grid-main > :first-child {
+    grid-column: span 1;
+  }
+  .dashboard-grid-main > :first-child .card-value,
+  .dashboard-grid-main > :first-child .pasien-card-value,
+  .dashboard-grid-main > :first-child .value {
+    font-size: 42px;
+  }
+
+  .dashboard-grid-lab {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-grid-lab > * {
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .dashboard-grid-lab > *:last-child {
+    border-bottom: 0;
+  }
+
+  .chart-panel {
+    min-height: 240px;
+    padding: 12px;
+  }
+
+  .poli-table {
+    min-width: 650px;
+  }
+
+  .poli-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pendapatan-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* =========================================================
    REDUCED MOTION
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
-
     animation-iteration-count: 1 !important;
-
     transition-duration: 0.01ms !important;
-
     scroll-behavior: auto !important;
   }
 }

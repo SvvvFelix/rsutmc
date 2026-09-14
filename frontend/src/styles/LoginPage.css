@@ -1,29 +1,43 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap");
 
 /* ==========================================
    TOKENS (mirror DashboardPageStyle.css)
 ========================================== */
 
 :root {
-  --color-bg: #faf9f6;
-  --color-surface: #ffffff;
-  --color-ink: #14211e;
-  --color-ink-soft: #5b6764;
-  --color-line: #e4e2dc;
+  --bg-void: #080d12;
+  --bg-surface: #101820;
+  --bg-surface-2: #151f28;
+  --bg-surface-3: #1a2630;
 
-  --color-accent: #0d9488;
-  --color-accent-soft: #ccfbf1;
-  --color-accent-deep: #0a5c54;
+  --border-line: #25323d;
+  --border-soft: rgba(148, 163, 184, 0.08);
+  --border-strong: #344552;
 
-  --color-vital: #dc4f4f;
-  --color-vital-soft: #fde7e7;
+  --text-primary: #edf3f5;
+  --text-secondary: #c5d0d6;
+  --text-muted: #84949e;
+  --text-faint: #52616b;
 
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --signal-teal: #35d2bd;
+  --signal-teal-soft: rgba(53, 210, 189, 0.08);
+  --signal-teal-border: rgba(53, 210, 189, 0.22);
 
-  --radius-card: 16px;
-  --shadow-card:
-    0 1px 2px rgba(20, 33, 30, 0.04), 0 6px 20px rgba(20, 33, 30, 0.05);
+  --signal-red: #f45d63;
+  --signal-red-soft: rgba(244, 93, 99, 0.08);
+  --signal-red-border: rgba(244, 93, 99, 0.25);
+
+  --font-display: "Manrope", "IBM Plex Sans", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 13px;
+  --radius-xl: 16px;
+
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.16);
+  --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.23);
 }
 
 /* ==========================================
@@ -38,19 +52,27 @@
   padding: 24px;
 
   font-family: var(--font-body);
-  background: var(--color-bg);
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    rgba(20, 33, 30, 0.045) 1px,
-    transparent 0
-  );
-  background-size: 24px 24px;
+  color: var(--text-primary);
+
+  background:
+    linear-gradient(
+      rgba(8, 13, 18, 0.97),
+      rgba(8, 13, 18, 0.99)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(62, 78, 91, 0.13) 0,
+      rgba(62, 78, 91, 0.13) 1px,
+      transparent 1px,
+      transparent 36px
+    );
+
   position: relative;
   overflow: hidden;
 }
 
 /* ==========================================
-   AMBIENT CIRCLES (subtle bg decoration)
+   AMBIENT CIRCLES
 ========================================== */
 
 .login-ambient {
@@ -63,14 +85,14 @@
 .ambient-circle {
   position: absolute;
   border-radius: 50%;
-  opacity: 0.18;
-  filter: blur(80px);
+  opacity: 0.16;
+  filter: blur(90px);
 }
 
 .ambient-circle--1 {
   width: 420px;
   height: 420px;
-  background: var(--color-accent);
+  background: var(--signal-teal);
   top: -120px;
   left: -100px;
 }
@@ -78,7 +100,7 @@
 .ambient-circle--2 {
   width: 320px;
   height: 320px;
-  background: var(--color-accent-deep);
+  background: #1a5c54;
   bottom: -80px;
   right: -80px;
 }
@@ -93,11 +115,37 @@
   width: 100%;
   max-width: 440px;
 
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
   padding: 36px 40px;
+
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-lg);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 27, 36, 0.98),
+      rgba(13, 21, 28, 0.98)
+    );
+
   box-shadow: var(--shadow-card);
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(53, 210, 189, 0.25),
+      transparent
+    );
 }
 
 /* ==========================================
@@ -119,22 +167,20 @@
   height: 46px;
   flex-shrink: 0;
 
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-deep),
-    var(--color-accent)
-  );
-  border-radius: 12px;
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3);
+  color: var(--signal-teal);
+
+  border: 1px solid var(--signal-teal-border);
+  border-radius: var(--radius-md);
+  background: var(--signal-teal-soft);
 }
 
 .login-brand-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-accent-deep);
+  color: var(--signal-teal);
   margin-bottom: 4px;
 }
 
@@ -142,9 +188,9 @@
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--text-primary);
   line-height: 1.2;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.02em;
 }
 
 /* ==========================================
@@ -153,7 +199,7 @@
 
 .login-divider {
   height: 1px;
-  background: var(--color-line);
+  background: var(--border-line);
   margin-bottom: 24px;
 }
 
@@ -168,15 +214,15 @@
 .login-heading h2 {
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 700;
-  color: var(--color-ink);
-  letter-spacing: -0.3px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
   margin-bottom: 6px;
 }
 
 .login-heading p {
-  font-size: 13.5px;
-  color: var(--color-ink-soft);
+  font-size: 12.5px;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -187,38 +233,46 @@
 .login-error {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 
-  background: var(--color-vital-soft);
-  color: var(--color-vital);
-  border: 1px solid rgba(220, 79, 79, 0.25);
-
-  padding: 11px 14px;
+  padding: 10px 14px;
   margin-bottom: 18px;
-  border-radius: 10px;
 
+  color: var(--signal-red);
+
+  border: 1px solid var(--signal-red-border);
+  border-radius: var(--radius-sm);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(244, 93, 99, 0.075),
+      rgba(244, 93, 99, 0.025)
+    );
+
+  box-shadow: inset 3px 0 0 rgba(244, 93, 99, 0.65);
+
+  font-family: var(--font-mono);
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 11.5px;
   line-height: 1.4;
 }
 
 .login-error-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--color-vital);
+  background: var(--signal-red);
   flex-shrink: 0;
-  animation: blink 1.2s infinite;
+  box-shadow:
+    0 0 0 3px rgba(244, 93, 99, 0.06),
+    0 0 9px rgba(244, 93, 99, 0.45);
+  animation: blink 1.4s ease-in-out infinite;
 }
 
 @keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
 /* ==========================================
@@ -238,9 +292,12 @@
 }
 
 .form-label {
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   font-weight: 600;
-  color: var(--color-ink);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .form-input {
@@ -249,30 +306,31 @@
 
   font-family: var(--font-body);
   font-size: 14px;
-  color: var(--color-ink);
+  color: var(--text-primary);
 
-  background: var(--color-bg);
-  border: 1.5px solid var(--color-line);
-  border-radius: 10px;
+  background: var(--bg-surface-2);
+  border: 1.5px solid var(--border-line);
+  border-radius: var(--radius-md);
   outline: none;
 
   transition:
     border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    box-shadow 0.15s ease,
+    background 0.15s ease;
 }
 
 .form-input::placeholder {
-  color: #b0afa9;
+  color: var(--text-faint);
 }
 
 .form-input:focus {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
-  background: var(--color-surface);
+  border-color: var(--signal-teal);
+  box-shadow: 0 0 0 3px rgba(53, 210, 189, 0.14);
+  background: var(--bg-surface-3);
 }
 
 .form-input:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -297,7 +355,7 @@
   padding: 4px;
   border-radius: 6px;
 
-  color: var(--color-ink-soft);
+  color: var(--text-faint);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -306,7 +364,7 @@
 }
 
 .form-toggle-pw:hover {
-  color: var(--color-accent);
+  color: var(--signal-teal);
 }
 
 /* ==========================================
@@ -324,20 +382,17 @@
   padding: 13px;
 
   font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #052420;
 
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-deep),
-    var(--color-accent)
-  );
+  background: var(--signal-teal);
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   cursor: pointer;
 
-  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+  box-shadow: 0 10px 26px rgba(53, 210, 189, 0.22);
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease,
@@ -346,7 +401,7 @@
 
 .login-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.34);
+  box-shadow: 0 14px 32px rgba(53, 210, 189, 0.3);
 }
 
 .login-btn:active:not(:disabled) {
@@ -355,7 +410,7 @@
 
 .login-btn:disabled,
 .login-btn--loading {
-  opacity: 0.7;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
@@ -364,16 +419,14 @@
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #ffffff;
+  border: 2px solid rgba(5, 36, 32, 0.35);
+  border-top-color: #052420;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 /* ==========================================
@@ -383,9 +436,12 @@
 .login-footer {
   margin-top: 24px;
   text-align: center;
-  font-size: 12px;
-  color: var(--color-ink-soft);
-  line-height: 1.5;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--text-faint);
+  line-height: 1.6;
 }
 
 /* ==========================================

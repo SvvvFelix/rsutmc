@@ -343,55 +343,53 @@ export default function DashboardPage() {
       </div>
 
       {/* ALERT */}
-{alertMessages.length > 0 && (
-  <section className="dashboard-section">
-    <div className="section-heading-row">
-      <div>
-        <span className="section-eyebrow">Monitoring</span>
+      {alertMessages.length > 0 && (
+        <section className="dashboard-section">
+          <div className="section-heading-row">
+            <div>
+              <span className="section-eyebrow">Monitoring</span>
 
-        <h2 className="section-title">
-          Peringatan Antrian
-        </h2>
+              <h2 className="section-title">
+                Peringatan Antrian
+              </h2>
 
-        <p className="section-description">
-          Poli dengan jumlah pasien menunggu yang perlu diperhatikan
-        </p>
-      </div>
+              <p className="section-description">
+                Poli dengan jumlah pasien menunggu yang perlu diperhatikan
+              </p>
+            </div>
 
-      <span className="alert-count">
-        {alertMessages.length} Peringatan
-      </span>
-    </div>
-
-    <div className="alert-antrian-list">
-      {alertMessages.map((message, index) => (
-        <div
-          className="queue-alert"
-          key={`${message}-${index}`}
-          role="alert"
-        >
-          <div className="queue-alert-icon">
-            <AlertTriangle size={17} />
-          </div>
-
-          <div className="queue-alert-content">
-            <span className="queue-alert-label">
-              ANTRIAN TINGGI
+            <span className="alert-count">
+              {alertMessages.length} Peringatan
             </span>
-
-            <p className="queue-alert-message">
-              {message}
-            </p>
           </div>
 
-          <div className="queue-alert-indicator" />
-        </div>
-      ))}
-    </div>
-  </section>
-)}
+          <div className="alert-antrian-list">
+            {alertMessages.map((message, index) => (
+              <div
+                className="queue-alert"
+                key={`${message}-${index}`}
+                role="alert"
+              >
+                <div className="queue-alert-icon">
+                  <AlertTriangle size={17} />
+                </div>
 
+                <div className="queue-alert-content">
+                  <span className="queue-alert-label">
+                    ANTRIAN TINGGI
+                  </span>
 
+                  <p className="queue-alert-message">
+                    {message}
+                  </p>
+                </div>
+
+                <div className="queue-alert-indicator" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* PASIEN */}
       <section className="dashboard-section">
@@ -454,18 +452,19 @@ export default function DashboardPage() {
           Pendapatan Hari Ini
         </h2>
 
-        <div className="pendapatan-dashboard-grid">
+        <div className="pendapatan-dashboard-grid section-panel">
           <PendapatanHarianCard />
         </div>
       </section>
 
+      {/* KAMAR / BED */}
       <section className="dashboard-section">
         <h2 className="section-title">
-          Pendapatan Hari Ini
+          Ketersediaan Kamar
         </h2>
 
-        <div>
-          <Kamar/>
+        <div className="section-panel">
+          <Kamar />
         </div>
       </section>
 
