@@ -19,7 +19,8 @@ export class PendapatanService{
             },
             stts_daftar: {
                 in: ["Lama", "Baru"],
-            }
+            },
+            status_bayar: 'Sudah_Bayar'
             },
         },
         select: {
@@ -55,7 +56,8 @@ export class PendapatanService{
                 },
                 stts_daftar: {
                     in: ["Lama","Baru"]
-                }
+                },
+                status_bayar: 'Sudah_Bayar'
             }
         },
         select: {
@@ -104,7 +106,8 @@ export class PendapatanService{
             },
             stts_daftar: {
                 in: ["Lama", "Baru"],
-            }
+            },
+            status_bayar: 'Sudah_Bayar'
             },
         },
         select: {
@@ -131,7 +134,8 @@ export class PendapatanService{
             },
             stts_daftar: {
                 in: ["Lama", "Baru"],
-            }
+            },
+            status_bayar: 'Sudah_Bayar' 
             },
         },
         select: {
