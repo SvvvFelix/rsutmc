@@ -28,7 +28,7 @@ export default function Sidebar() {
       </div>
 
       <nav className="sidebar-menu">
-        <span className="sidebar-menu-label">Menu</span>
+        <span className="sidebar-menu-label">Dashboard</span>
 
         <NavLink to="/">
           <LayoutDashboard />

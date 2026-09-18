@@ -84,9 +84,11 @@ export class PendapatanService{
         ])
         
         return {
+            total_pendapatan_harian: {
             rawat_jalan: rawatJalan,
             rawat_inap: rawatInap,
-            total_pendapatan_harian: rawatJalan + rawatInap
+            total_pendapatan_harian: rawatJalan + rawatInap,
+            },
         } 
     }
 
@@ -150,9 +152,11 @@ export class PendapatanService{
             rawatInap = rawatInap + Number(pendapatanBulananRawatInap[i].besarBayar)
         }
 
-        const totalPendapatanBulanan = rawatJalan + rawatInap
-
-        return totalPendapatanBulanan
+        return {
+            total_bulanan_jalan: rawatInap, 
+            total_bulanan_inap: rawatJalan,
+            total_bulanan: rawatInap + rawatJalan
+        }
     }
 
 
