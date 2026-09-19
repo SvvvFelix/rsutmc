@@ -173,23 +173,4 @@ export class PendapatanService{
             total_pendapatan_bulanan: totalBulanan,
         }
     }
-
-
-    async bulananRawatJalan() {
-        const {monthStart, monthEnd} = dateBulanan()
-
-        const rawatJalan = await prisma.detailNotaJalan.findMany({
-            where: {
-                regPeriksa: {
-                    tgl_registrasi: {
-                        gte: monthStart,
-                        lte: monthEnd,
-                    }
-                }
-            },
-            select: besarBayar,
-        })
-
-        console.log(rawatJalan)
-    }
 }
