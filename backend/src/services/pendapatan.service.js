@@ -160,33 +160,10 @@ export class PendapatanService{
     }
 
 
-    async test() {
-        const {monthStart, monthEnd} = dateBulanan()
-        const rawatJalan = await prisma.detailNotaJalan.findMany({
-            where: {
-                regPeriksa: {
-                    tgl_registrasi: {
-                        gte: monthStart,
-                        lte: monthEnd,
-                    },
-                }
-            },
-            select: {
-                noRawat: true,
-                namaBayar: true,
-                besarBayar: true
-            }
-        })
-
-        return rawatJalan
-    }
-
-
     async pendapatan(tanggal) {
-        const [totalHarian, totalBulanan, test] = await Promise.all([
+        const [totalHarian, totalBulanan] = await Promise.all([
             this.totalPendapatanHarian(tanggal),
             this.totalPendapatanBulanan(),
-            this.test(),
         ])
 
         return {
@@ -194,7 +171,6 @@ export class PendapatanService{
             rawat_inap: totalHarian.rawat_inap,
             total_pendapatan_harian: totalHarian.total_pendapatan_harian,
             total_pendapatan_bulanan: totalBulanan,
-            test: test,
         }
     }
 
