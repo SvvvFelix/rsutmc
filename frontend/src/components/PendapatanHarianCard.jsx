@@ -6,7 +6,6 @@ import {
     RefreshCw,
     TrendingDown,
     TrendingUp,
-    Wallet,
 } from "lucide-react";
 
 import axiosInstance from "../utils/axiosInstance";
@@ -15,10 +14,8 @@ import "../styles/PendapatanHarianCard.css";
 const REFRESH_INTERVAL = 30_000;
 
 const INITIAL_DATA = {
-    rawatJalan: 0,
-    rawatInap: 0,
-    totalHarian: 0,
-    totalBulanan: 0,
+    harian: { rawatJalan: 0, rawatInap: 0, total: 0 },
+    bulanan: { rawatJalan: 0, rawatInap: 0, total: 0 },
 };
 
 const rupiahFormatter = new Intl.NumberFormat("id-ID", {
@@ -38,17 +35,90 @@ const formatRupiah = (value) => {
 };
 
 const normalizeData = (data) => {
+    const harian = data?.total_pendapatan_harian ?? {};
+    const bulanan = data?.total_pendapatan_bulanan ?? {};
+
     return {
-        rawatJalan: Number(data?.rawat_jalan) || 0,
-        rawatInap: Number(data?.rawat_inap) || 0,
-        totalHarian: Number(data?.total_pendapatan_harian) || 0,
-        totalBulanan: Number(data?.total_pendapatan_bulanan) || 0,
+        harian: {
+            rawatJalan: Number(harian.rawat_jalan) || 0,
+            rawatInap: Number(harian.rawat_inap) || 0,
+            total: Number(harian.total_pendapatan_harian) || 0,
+        },
+        bulanan: {
+            rawatJalan: Number(bulanan.total_bulanan_jalan) || 0,
+            rawatInap: Number(bulanan.total_bulanan_inap) || 0,
+            total: Number(bulanan.total_bulanan) || 0,
+        },
     };
+};
+
+const getPercentages = (jalan, inap) => {
+    const total = jalan + inap;
+
+    if (total <= 0) {
+        return { jalan: 0, inap: 0 };
+    }
+
+    return {
+        jalan: (jalan / total) * 100,
+        inap: (inap / total) * 100,
+    };
+};
+
+const PendapatanBreakdown = ({ jalan, inap }) => {
+    const pct = getPercentages(jalan, inap);
+
+    return (
+        <div className="pendapatan-breakdown">
+            <div className="pendapatan-ratio-bar">
+                <div
+                    className="pendapatan-ratio-fill is-ralan"
+                    style={{ width: `${pct.jalan}%` }}
+                ></div>
+                <div
+                    className="pendapatan-ratio-fill is-ranap"
+                    style={{ width: `${pct.inap}%` }}
+                ></div>
+            </div>
+
+            <div className="pendapatan-breakdown-grid">
+                <div className="pendapatan-breakdown-item">
+                    <div className="pendapatan-breakdown-icon is-ralan">
+                        <Activity size={15} />
+                    </div>
+
+                    <div className="pendapatan-breakdown-text">
+                        <span>Rawat Jalan</span>
+                        <strong>{formatRupiah(jalan)}</strong>
+                    </div>
+
+                    <span className="pendapatan-share">
+                        {pct.jalan.toFixed(1)}%
+                    </span>
+                </div>
+
+                <div className="pendapatan-breakdown-item">
+                    <div className="pendapatan-breakdown-icon is-ranap">
+                        <Activity size={15} />
+                    </div>
+
+                    <div className="pendapatan-breakdown-text">
+                        <span>Rawat Inap</span>
+                        <strong>{formatRupiah(inap)}</strong>
+                    </div>
+
+                    <span className="pendapatan-share">
+                        {pct.inap.toFixed(1)}%
+                    </span>
+                </div>
+            </div>
+        </div>
+    );
 };
 
 const PendapatanHarianCard = () => {
     const [data, setData] = useState(INITIAL_DATA);
-    const [previousTotal, setPreviousTotal] = useState(null);
+    const [previousHarianTotal, setPreviousHarianTotal] = useState(null);
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState(false);
@@ -79,10 +149,10 @@ const PendapatanHarianCard = () => {
             }
 
             const newData = normalizeData(response.data.data);
-            const oldTotal = dataRef.current.totalHarian;
+            const oldHarianTotal = dataRef.current.harian.total;
 
-            if (oldTotal !== newData.totalHarian) {
-                setPreviousTotal(oldTotal);
+            if (oldHarianTotal !== newData.harian.total) {
+                setPreviousHarianTotal(oldHarianTotal);
             }
 
             dataRef.current = newData;
@@ -124,21 +194,9 @@ const PendapatanHarianCard = () => {
         };
     }, [fetchPendapatan]);
 
-    const totalBreakdown = data.rawatJalan + data.rawatInap;
-
-    const rawatJalanPercentage =
-        totalBreakdown > 0
-            ? (data.rawatJalan / totalBreakdown) * 100
-            : 0;
-
-    const rawatInapPercentage =
-        totalBreakdown > 0
-            ? (data.rawatInap / totalBreakdown) * 100
-            : 0;
-
     const trend =
-        previousTotal !== null && previousTotal > 0
-            ? ((data.totalHarian - previousTotal) / previousTotal) * 100
+        previousHarianTotal !== null && previousHarianTotal > 0
+            ? ((data.harian.total - previousHarianTotal) / previousHarianTotal) * 100
             : 0;
 
     const isTrendDown = trend < 0;
@@ -155,7 +213,6 @@ const PendapatanHarianCard = () => {
     return (
         <section className="pendapatan-card">
             <div className="pendapatan-card-glow"></div>
-
             <div className="pendapatan-card-grid"></div>
 
             <div className="pendapatan-card-header">
@@ -168,12 +225,8 @@ const PendapatanHarianCard = () => {
                         <span className="pendapatan-card-label">
                             Pendapatan
                         </span>
-
-                        <h2>Pendapatan Hari Ini</h2>
-
-                        <p>
-                            Ringkasan pendapatan rawat jalan dan rawat inap
-                        </p>
+                        <h2>Ringkasan Pendapatan</h2>
+                        <p>Rawat jalan &amp; rawat inap</p>
                     </div>
                 </div>
 
@@ -190,132 +243,84 @@ const PendapatanHarianCard = () => {
                 </button>
             </div>
 
-            <div className="pendapatan-main">
-                <div className="pendapatan-main-heading">
-                    <div className="pendapatan-live-badge">
-                        <span className="pendapatan-live-dot"></span>
-                        LIVE
+            {error && (
+                <div className="pendapatan-error">
+                    Gagal mengambil data pendapatan
+                </div>
+            )}
+
+            <div className="pendapatan-body">
+                {/* HARIAN */}
+                <div className="pendapatan-panel">
+                    <div className="pendapatan-panel-heading">
+                        <div className="pendapatan-live-badge">
+                            <span className="pendapatan-live-dot"></span>
+                            LIVE
+                        </div>
+                        <span className="pendapatan-panel-caption">
+                            Pendapatan Hari Ini
+                        </span>
                     </div>
 
-                    <span className="pendapatan-main-caption">
-                        Total pendapatan hari ini
-                    </span>
-                </div>
-
-                {loading ? (
-                    <div className="pendapatan-skeleton-main"></div>
-                ) : (
-                    <div className="pendapatan-main-value-row">
-                        <div className="pendapatan-main-value">
-                            {formatRupiah(data.totalHarian)}
-                        </div>
-
-                        {previousTotal !== null && trend !== 0 && (
-                            <div
-                                className={`pendapatan-trend ${
-                                    isTrendDown ? "is-down" : "is-up"
-                                }`}
-                            >
-                                {isTrendDown ? (
-                                    <TrendingDown size={15} />
-                                ) : (
-                                    <TrendingUp size={15} />
-                                )}
-
-                                <span>
-                                    {Math.abs(trend).toFixed(1)}%
-                                </span>
+                    {loading ? (
+                        <div className="pendapatan-skeleton-main"></div>
+                    ) : (
+                        <div className="pendapatan-main-value-row">
+                            <div className="pendapatan-main-value">
+                                {formatRupiah(data.harian.total)}
                             </div>
-                        )}
-                    </div>
-                )}
 
-                {error && (
-                    <div className="pendapatan-error">
-                        Gagal mengambil data pendapatan
-                    </div>
-                )}
-            </div>
-
-            <div className="pendapatan-monthly">
-                <div className="pendapatan-monthly-icon">
-                    <CalendarDays size={19} />
-                </div>
-
-                <div className="pendapatan-monthly-content">
-                    <span className="pendapatan-monthly-label">
-                        Pendapatan bulan ini
-                    </span>
-
-                    <strong>
-                        {formatRupiah(data.totalBulanan)}
-                    </strong>
-                </div>
-
-                <Wallet
-                    className="pendapatan-monthly-decoration"
-                    size={52}
-                />
-            </div>
-
-            <div className="pendapatan-breakdown">
-                <div className="pendapatan-section-title">
-                    <Activity size={16} />
-                    <span>Breakdown Hari Ini</span>
-                </div>
-
-                <div className="pendapatan-ratio-bar">
-                    <div
-                        className="pendapatan-ratio-fill is-ralan"
-                        style={{
-                            width: `${rawatJalanPercentage}%`,
-                        }}
-                    ></div>
-
-                    <div
-                        className="pendapatan-ratio-fill is-ranap"
-                        style={{
-                            width: `${rawatInapPercentage}%`,
-                        }}
-                    ></div>
-                </div>
-
-                <div className="pendapatan-breakdown-grid">
-                    <div className="pendapatan-breakdown-item">
-                        <div className="pendapatan-breakdown-icon is-ralan">
-                            <Activity size={17} />
+                            {previousHarianTotal !== null && trend !== 0 && (
+                                <div
+                                    className={`pendapatan-trend ${
+                                        isTrendDown ? "is-down" : "is-up"
+                                    }`}
+                                >
+                                    {isTrendDown ? (
+                                        <TrendingDown size={14} />
+                                    ) : (
+                                        <TrendingUp size={14} />
+                                    )}
+                                    <span>{Math.abs(trend).toFixed(1)}%</span>
+                                </div>
+                            )}
                         </div>
+                    )}
 
-                        <div className="pendapatan-breakdown-text">
-                            <span>Rawat Jalan</span>
-                            <strong>
-                                {formatRupiah(data.rawatJalan)}
-                            </strong>
+                    <PendapatanBreakdown
+                        jalan={data.harian.rawatJalan}
+                        inap={data.harian.rawatInap}
+                    />
+                </div>
+
+                <div className="pendapatan-divider"></div>
+
+                {/* BULANAN */}
+                <div className="pendapatan-panel">
+                    <div className="pendapatan-panel-heading">
+                        <div className="pendapatan-badge is-bulanan">
+                            <CalendarDays size={12} />
+                            BULAN INI
                         </div>
-
-                        <span className="pendapatan-share">
-                            {rawatJalanPercentage.toFixed(1)}%
+                        <span className="pendapatan-panel-caption">
+                            Pendapatan Bulan Ini
                         </span>
                     </div>
 
-                    <div className="pendapatan-breakdown-divider"></div>
-
-                    <div className="pendapatan-breakdown-item">
-                        <div className="pendapatan-breakdown-icon is-ranap">
-                            <Activity size={17} />
+                    {loading ? (
+                        <div className="pendapatan-skeleton-main"></div>
+                    ) : (
+                        <div className="pendapatan-main-value-row">
+                            <div className="pendapatan-main-value is-bulanan">
+                                {formatRupiah(data.bulanan.total)}
+                            </div>
                         </div>
+                    )}
 
-                        <div className="pendapatan-breakdown-text">
-                            <span>Rawat Inap</span>
-                            <strong>
-                                {formatRupiah(data.rawatInap)}
-                            </strong>
-                        </div>
-
-                        <span className="pendapatan-share">
-                            {rawatInapPercentage.toFixed(1)}%
-                        </span>
-                    </div>
+                    <PendapatanBreakdown
+                        jalan={data.bulanan.rawatJalan}
+                        inap={data.bulanan.rawatInap}
+                    />
                 </div>
             </div>
 
@@ -324,14 +329,8 @@ const PendapatanHarianCard = () => {
                     <span className="pendapatan-status-dot"></span>
                     <span>Data diperbarui otomatis</span>
                 </div>
-
-                <span className="pendapatan-footer-separator">
-                    •
-                </span>
-
-                <span>
-                    {formattedTime} WITA
-                </span>
+                <span className="pendapatan-footer-separator">•</span>
+                <span>{formattedTime} WITA</span>
             </div>
         </section>
     );

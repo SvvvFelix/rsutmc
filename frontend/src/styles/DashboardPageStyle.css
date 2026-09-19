@@ -881,8 +881,7 @@
 
 .pendapatan-dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(320px, 520px);
-  gap: var(--space-4);
+  grid-template-columns: 1fr;
 }
 
 /* =========================================================
