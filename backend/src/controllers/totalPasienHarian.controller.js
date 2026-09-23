@@ -696,7 +696,7 @@ export const getTotalDataHarian = async (req, res) => {
       poli_vct: totalAntrianVct,
       poli_umum_mcu: totalAntrianUmumMcu,
     }
-
+  
     const alertMessage = []
 
     for (const [key, value] of Object.entries(dataAntrianPasien)) {

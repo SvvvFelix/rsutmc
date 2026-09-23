@@ -2,13 +2,13 @@ import { NavLink } from "react-router-dom";
 
 import {
   LayoutDashboard,
-  Users,
-  Ambulance,
-  Bed,
+  // Users,
+  // Ambulance,
+  // Bed,
   Cross,
-  ClipboardCheck,
-  BedSingle,
-  UserRoundCog,
+  // ClipboardCheck,
+  // BedSingle,
+  // UserRoundCog,
 } from "lucide-react";
 
 import "../styles/Sidebar.css";
@@ -35,35 +35,35 @@ export default function Sidebar() {
           <span>Dashboard</span>
         </NavLink>
 
-        <NavLink to="/pasien">
+        {/* <NavLink to="/pasien">
           <Users />
           <span>Pasien</span>
-        </NavLink>
-
+        </NavLink> */}
+{/* 
         <NavLink to="/igd">
           <Ambulance />
           <span>IGD</span>
-        </NavLink>
+        </NavLink> */}
 
-        <NavLink to="/ranap">
+        {/* <NavLink to="/ranap">
           <BedSingle />
           <span>Rawat Inap</span>
-        </NavLink>
+        </NavLink> */}
 
-        <NavLink to="/presensi">
+        {/* <NavLink to="/presensi">
           <ClipboardCheck />
           <span>Absensi</span>
-        </NavLink>
+        </NavLink> */}
 
-        <NavLink to="/bed">
+        {/* <NavLink to="/bed">
           <Bed />
           <span>Bed</span>
-        </NavLink>
+        </NavLink> */}
 
-        <NavLink to="/petugas">
+        {/* <NavLink to="/petugas">
           <UserRoundCog />
           <span>Petugas</span>
-        </NavLink>
+        </NavLink> */}
       </nav>
 
       <div className="sidebar-footer">

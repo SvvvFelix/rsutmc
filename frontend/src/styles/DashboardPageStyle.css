@@ -1,8 +1,28 @@
 /* =========================================================
    RSU TUMPAAN MEDICAL CENTER
    HOSPITAL OPERATIONAL DASHBOARD
-   Revised — consolidated tokens, fixed duplicate rules
-   + clearer section separation, bigger key numbers
+
+   DAFTAR ISI (cari dengan Ctrl+F pada nomor section):
+     1.  Design tokens (:root)
+     2.  Reset
+     3.  Connection error banner
+     4.  System status banner + pulse indicator
+     5.  Sync info
+     6.  Page header
+     7.  Sections (heading, eyebrow, description, panel wrapper)
+     8.  Main value grid (Ringkasan Pasien)
+     9.  Laboratory grid
+     10. Visit trend chart panel
+     11. Poliklinik table
+     12. Status chips
+     13. Queue alert list
+     14. Skeleton loaders
+     15. Generic grids
+     16. Poli detail grid
+     17. Scrollbar
+     18. Animations
+     19. Responsive breakpoints (1100px / 720px / 480px)
+     20. Reduced motion
    ========================================================= */
 
 :root {
@@ -72,7 +92,7 @@
 }
 
 /* =========================================================
-   RESET
+   2. RESET
    ========================================================= */
 
 * {
@@ -108,7 +128,7 @@
 }
 
 /* =========================================================
-   CONNECTION ERROR
+   3. CONNECTION ERROR
    ========================================================= */
 
 .connection-error {
@@ -138,7 +158,7 @@
 }
 
 /* =========================================================
-   SYSTEM STATUS
+   4. SYSTEM STATUS
    ========================================================= */
 
 .system-banner {
@@ -187,9 +207,7 @@
   font-size: 10.5px;
 }
 
-/* =========================================================
-   SYSTEM PULSE
-   ========================================================= */
+/* System pulse indicator (inside the banner) */
 
 .pulse-indicator {
   position: relative;
@@ -218,7 +236,7 @@
 }
 
 /* =========================================================
-   SYNC INFO
+   5. SYNC INFO
    ========================================================= */
 
 .sync-info {
@@ -239,7 +257,7 @@
 }
 
 /* =========================================================
-   HEADER
+   6. PAGE HEADER
    ========================================================= */
 
 .dashboard-header {
@@ -269,8 +287,9 @@
 }
 
 /* =========================================================
-   SECTIONS — each block is now visually distinct:
-   bigger heading, spacing, and a divider between blocks
+   7. SECTIONS
+   Each block is visually distinct: bigger heading, spacing,
+   and a divider between blocks.
    ========================================================= */
 
 .dashboard-section {
@@ -323,8 +342,6 @@
   text-transform: uppercase;
 }
 
-/* Single consolidated definition — previously duplicated with
-   conflicting margins/sizes further down the file. */
 .section-description {
   margin: -6px 0 var(--space-4) 15px;
   color: var(--text-muted);
@@ -357,10 +374,10 @@
   font-size: 9px;
 }
 
-/* Generic bordered panel used to box sections that don't
-   already have their own card/table wrapper (e.g. Kamar,
-   Pendapatan) so every block reads as a clearly separated
-   unit, same as the chart and table panels. */
+/* Generic bordered panel used to box sections that don't already
+   have their own card/table wrapper (e.g. Kamar, Pendapatan) so
+   every block reads as a clearly separated unit, same as the
+   chart and table panels. */
 .section-panel {
   padding: var(--space-5);
   border: 1px solid var(--border-line);
@@ -370,7 +387,7 @@
 }
 
 /* =========================================================
-   MAIN VALUE GRID
+   8. MAIN VALUE GRID (Ringkasan Pasien)
    ========================================================= */
 
 .dashboard-grid-main {
@@ -408,6 +425,8 @@
   box-shadow: var(--shadow-hover);
 }
 
+/* First card ("Total Pasien") is the hero metric — spans 2
+   columns and gets a bigger number so it reads first. */
 .dashboard-grid-main > :first-child {
   grid-column: span 2;
   min-height: 146px;
@@ -490,7 +509,7 @@
 }
 
 /* =========================================================
-   LABORATORY
+   9. LABORATORY GRID
    ========================================================= */
 
 .dashboard-grid-lab {
@@ -524,7 +543,6 @@
   font-weight: 600;
 }
 
-/* Key numbers — enlarged so they read immediately */
 .dashboard-grid-lab .card-value,
 .dashboard-grid-lab .pasien-card-value,
 .dashboard-grid-lab .value {
@@ -537,7 +555,7 @@
 }
 
 /* =========================================================
-   CHART
+   10. VISIT TREND CHART PANEL
    ========================================================= */
 
 .chart-panel {
@@ -562,7 +580,7 @@
 }
 
 /* =========================================================
-   POLI TABLE
+   11. POLIKLINIK TABLE
    ========================================================= */
 
 .poli-table-wrap {
@@ -649,7 +667,6 @@
   background: var(--signal-teal-soft);
 }
 
-/* Key number — total per poliklinik, enlarged */
 .poli-total-cell {
   color: var(--text-primary);
   font-family: var(--font-mono);
@@ -659,7 +676,7 @@
 }
 
 /* =========================================================
-   STATUS CHIP
+   12. STATUS CHIP
    ========================================================= */
 
 .status-chip {
@@ -693,10 +710,6 @@
   background: var(--signal-red-soft);
 }
 
-/* =========================================================
-   URGENT ROW
-   ========================================================= */
-
 .row-urgent {
   background: rgba(244, 93, 99, 0.03);
 }
@@ -706,7 +719,7 @@
 }
 
 /* =========================================================
-   ALERT LIST / QUEUE ALERT
+   13. QUEUE ALERT LIST
    ========================================================= */
 
 .alert-antrian-list {
@@ -804,7 +817,7 @@
   50% { opacity: 1; }
 }
 
-/* Critical variant — used by kamar-section.css */
+/* Critical variant — shared with the "kamar penuh" alert in Kamar.css */
 .queue-alert-critical {
   border-color: var(--signal-red-border);
   background: linear-gradient(90deg, rgba(244, 93, 99, 0.09), rgba(244, 93, 99, 0.03));
@@ -831,7 +844,7 @@
 }
 
 /* =========================================================
-   SKELETON
+   14. SKELETON LOADERS
    ========================================================= */
 
 .skeleton {
@@ -870,7 +883,7 @@
 .skeleton-number { width: 45%; height: 18px; }
 
 /* =========================================================
-   GENERIC GRIDS
+   15. GENERIC GRIDS
    ========================================================= */
 
 .dashboard-grid {
@@ -885,7 +898,7 @@
 }
 
 /* =========================================================
-   POLI DETAIL
+   16. POLI DETAIL GRID
    ========================================================= */
 
 .poli-detail-group {
@@ -927,7 +940,7 @@
 }
 
 /* =========================================================
-   SCROLLBAR
+   17. SCROLLBAR
    ========================================================= */
 
 .poli-table-wrap::-webkit-scrollbar { height: 5px; }
@@ -941,7 +954,7 @@
 }
 
 /* =========================================================
-   ANIMATIONS
+   18. ANIMATIONS
    ========================================================= */
 
 @keyframes dash-shimmer {
@@ -960,7 +973,7 @@
 }
 
 /* =========================================================
-   TABLET (≤1100px)
+   19. RESPONSIVE — TABLET (≤1100px)
    ========================================================= */
 
 @media (max-width: 1100px) {
@@ -982,7 +995,7 @@
 }
 
 /* =========================================================
-   SMALL TABLET (≤720px)
+   19. RESPONSIVE — SMALL TABLET (≤720px)
    ========================================================= */
 
 @media (max-width: 720px) {
@@ -1032,7 +1045,7 @@
 }
 
 /* =========================================================
-   MOBILE (≤480px)
+   19. RESPONSIVE — MOBILE (≤480px)
    ========================================================= */
 
 @media (max-width: 480px) {
@@ -1098,7 +1111,7 @@
 }
 
 /* =========================================================
-   REDUCED MOTION
+   20. REDUCED MOTION
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {

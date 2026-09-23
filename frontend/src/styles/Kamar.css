@@ -1,165 +1,493 @@
 /* =========================================================
    KETERSEDIAAN TEMPAT TIDUR
-   Revised — uses spacing scale from DashboardPageStyle.css
-   Import DashboardPageStyle.css alongside this file so the
-   --bg / --border / --text / --signal / --space variables resolve.
+   Dark / Glass Dashboard Style
+
+   Depends on the design tokens (--bg-*, --border-*, --text-*,
+   --signal-*, --space-*, --radius-*, --shadow-*) defined in
+   DashboardPageStyle.css — import that file alongside this one.
+
+   Design idea: instead of four identical stat cards, one
+   occupancy gauge carries the headline number, and each ward
+   is drawn as a small bed map (a dot per bed) rather than an
+   abstract progress bar — closer to how a real bed board reads.
+
+   Sections:
+     1. Section header + refresh button
+     2. Connection error banner
+     3. Occupancy hero (gauge + stat rows)
+     4. Alerts
+     5. Ward groups (kelas accent)
+     6. Ward card + bed map
+     7. Loading skeleton
+     8. Responsive
    ========================================================= */
 
 .kamar-section {
   position: relative;
+
+  /* Extra accent tokens used only here, layered on top of the
+     shared design tokens from DashboardPageStyle.css. */
+  --kamar-violet: #a78bfa;
+  --kamar-violet-soft: rgba(167, 139, 250, 0.1);
+  --kamar-violet-border: rgba(167, 139, 250, 0.28);
+  --kamar-slate: #7c8894;
+  --kamar-slate-soft: rgba(124, 136, 148, 0.09);
+  --kamar-slate-border: rgba(124, 136, 148, 0.24);
 }
 
 /* =========================================================
-   SUMMARY GRID
+   1. HEADER
    ========================================================= */
 
-.kamar-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3);
+.kamar-heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
   margin-bottom: var(--space-5);
 }
 
-.kamar-summary-card {
-  position: relative;
+.kamar-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--signal-teal);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kamar-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kamar-description {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.kamar-heading-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 78px;
-  padding: var(--space-4) var(--space-5);
-  overflow: hidden;
+  gap: 8px;
+}
+
+.kamar-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
   border: 1px solid var(--border-line);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, rgba(19, 29, 38, 0.98), rgba(14, 22, 29, 0.98));
-  box-shadow: var(--shadow-card);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
 }
 
-.kamar-summary-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-hover);
+.kamar-count-badge svg {
+  color: var(--signal-teal);
 }
 
-.kamar-summary-icon {
+.kamar-refresh {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border-radius: 9px;
-  color: var(--signal-teal);
-  border: 1px solid var(--signal-teal-border);
-  background: var(--signal-teal-soft);
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
 }
 
-.kamar-summary-text {
+.kamar-refresh:hover {
+  border-color: var(--signal-teal-border);
+  background: var(--signal-teal-soft);
+  color: var(--signal-teal);
+  transform: rotate(15deg);
+}
+
+.kamar-refresh:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.kamar-refresh.is-loading svg {
+  animation: kamar-spin 0.8s linear infinite;
+}
+
+/* =========================================================
+   2. CONNECTION ERROR
+   ========================================================= */
+
+.kamar-connection-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-4);
+  padding: 9px 12px;
+  border: 1px solid var(--signal-red-border);
+  border-radius: 10px;
+  background: rgba(248, 113, 113, 0.06);
+  color: var(--signal-red);
+  font-size: 11px;
+}
+
+.kamar-connection-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--signal-red);
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.6);
+}
+
+/* =========================================================
+   3. OCCUPANCY HERO
+   One wide panel: a radial gauge carries the headline number,
+   three stat rows sit beside it instead of four repeated cards.
+   ========================================================= */
+
+.kamar-hero {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 22px 28px;
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(19, 29, 38, 0.98), rgba(10, 20, 27, 0.98));
+  box-shadow: var(--shadow-card);
+}
+
+.kamar-gauge {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  flex-shrink: 0;
+}
+
+.kamar-gauge-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.kamar-gauge-track {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.12);
+  stroke-width: 9;
+}
+
+.kamar-gauge-value {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 420ms ease, stroke 240ms ease;
+}
+
+.kamar-gauge-normal .kamar-gauge-value {
+  stroke: var(--signal-teal);
+  filter: drop-shadow(0 0 6px rgba(53, 210, 189, 0.4));
+}
+
+.kamar-gauge-warning .kamar-gauge-value {
+  stroke: var(--signal-amber);
+  filter: drop-shadow(0 0 6px rgba(233, 166, 59, 0.4));
+}
+
+.kamar-gauge-critical .kamar-gauge-value {
+  stroke: var(--signal-red);
+  filter: drop-shadow(0 0 6px rgba(244, 93, 99, 0.4));
+}
+
+.kamar-gauge-label {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
 }
 
-.kamar-summary-label {
+.kamar-gauge-label strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kamar-gauge-label span {
   color: var(--text-muted);
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.kamar-summary-value {
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.kamar-summary-success .kamar-summary-icon {
-  color: var(--signal-teal);
-  border-color: var(--signal-teal-border);
-  background: var(--signal-teal-soft);
-}
-
-.kamar-summary-success .kamar-summary-value {
-  color: var(--signal-teal);
-}
-
-.kamar-summary-warning .kamar-summary-icon {
-  color: var(--signal-amber);
-  border-color: var(--signal-amber-border);
-  background: var(--signal-amber-soft);
-}
-
-.kamar-summary-warning .kamar-summary-value {
-  color: var(--signal-amber);
-}
-
-.kamar-summary-okupansi {
+.kamar-hero-stats {
+  display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  gap: 10px;
+  gap: 13px;
+  min-width: 0;
 }
 
-.kamar-okupansi-text {
-  flex-direction: row;
+.kamar-hero-stat {
+  display: flex;
   align-items: baseline;
   justify-content: space-between;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border-soft);
 }
 
-.kamar-okupansi-track {
-  position: relative;
-  width: 100%;
-  height: 6px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.12);
+.kamar-hero-stat:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
-.kamar-okupansi-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--signal-teal), var(--signal-blue));
-  transition: width 240ms ease;
+.kamar-hero-stat-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kamar-hero-stat-value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kamar-hero-stat.is-success .kamar-hero-stat-value {
+  color: var(--signal-teal);
+}
+
+.kamar-hero-stat.is-muted .kamar-hero-stat-value {
+  color: var(--text-secondary);
 }
 
 /* =========================================================
-   ALERT LIST
-   Critical variant (.queue-alert-critical) lives in
-   DashboardPageStyle.css alongside its base .queue-alert.
+   4. ALERTS
    ========================================================= */
 
 .kamar-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-bottom: var(--space-6);
 }
 
+.kamar-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--signal-amber-border);
+  border-radius: var(--radius-md);
+  background: rgba(251, 191, 36, 0.045);
+}
+
+.kamar-alert.is-critical {
+  border-color: var(--signal-red-border);
+  background: rgba(248, 113, 113, 0.045);
+}
+
+.kamar-alert-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--signal-amber-soft);
+  color: var(--signal-amber);
+}
+
+.kamar-alert.is-critical .kamar-alert-icon {
+  background: rgba(248, 113, 113, 0.08);
+  color: var(--signal-red);
+}
+
+.kamar-alert-content {
+  min-width: 0;
+}
+
+.kamar-alert-content > span {
+  color: var(--signal-amber);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.kamar-alert.is-critical .kamar-alert-content > span {
+  color: var(--signal-red);
+}
+
+.kamar-alert-content p {
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.kamar-alert-indicator {
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--signal-amber);
+}
+
+.kamar-alert.is-critical .kamar-alert-indicator {
+  background: var(--signal-red);
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.7);
+}
+
 /* =========================================================
-   KAMAR CARD (used inside .poli-detail-grid)
+   5. WARD GROUPS (kelas accent)
+   Each kelas gets a swatch color, carried through as a thin
+   top stripe on every card in that group via --card-accent.
+   ========================================================= */
+
+.kamar-group {
+  margin-bottom: var(--space-6);
+}
+
+.kamar-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.kamar-group-swatch {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.kamar-group-title {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kamar-group-count {
+  padding: 3px 7px;
+  border: 1px solid var(--border-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-faint);
+  font-size: 9px;
+}
+
+.kamar-group-blue .kamar-group-swatch {
+  background: var(--signal-blue);
+  box-shadow: 0 0 6px rgba(98, 169, 223, 0.6);
+}
+.kamar-group-blue .kamar-card {
+  --card-accent: var(--signal-blue);
+}
+
+.kamar-group-teal .kamar-group-swatch {
+  background: var(--signal-teal);
+  box-shadow: 0 0 6px rgba(53, 210, 189, 0.6);
+}
+.kamar-group-teal .kamar-card {
+  --card-accent: var(--signal-teal);
+}
+
+.kamar-group-amber .kamar-group-swatch {
+  background: var(--signal-amber);
+  box-shadow: 0 0 6px rgba(233, 166, 59, 0.6);
+}
+.kamar-group-amber .kamar-card {
+  --card-accent: var(--signal-amber);
+}
+
+.kamar-group-violet .kamar-group-swatch {
+  background: var(--kamar-violet);
+  box-shadow: 0 0 6px rgba(167, 139, 250, 0.6);
+}
+.kamar-group-violet .kamar-card {
+  --card-accent: var(--kamar-violet);
+}
+
+.kamar-group-slate .kamar-group-swatch {
+  background: var(--kamar-slate);
+}
+.kamar-group-slate .kamar-card {
+  --card-accent: var(--kamar-slate);
+}
+
+.kamar-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* =========================================================
+   6. WARD CARD + BED MAP
    ========================================================= */
 
 .kamar-card {
   position: relative;
-  padding: 13px 14px;
+  padding: 14px 14px 12px;
+  overflow: hidden;
   border: 1px solid var(--border-line);
   border-radius: var(--radius-md);
-  background: rgba(17, 26, 34, 0.9);
-  transition: border-color 160ms ease, transform 160ms ease;
+  background: linear-gradient(145deg, rgba(17, 26, 34, 0.95), rgba(12, 20, 27, 0.95));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* Thin kelas-accent stripe, independent of the status border below. */
+.kamar-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-accent, transparent);
+  opacity: 0.85;
 }
 
 .kamar-card:hover {
   transform: translateY(-1px);
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
 }
 
 .kamar-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
-  margin-bottom: 10px;
+  gap: 10px;
+  margin: 3px 0 10px;
 }
 
 .kamar-card-name {
@@ -170,25 +498,89 @@
   letter-spacing: 0.02em;
 }
 
-.kamar-card-track {
-  position: relative;
+.kamar-status-chip {
+  padding: 4px 7px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.kamar-status-chip.is-normal {
+  border: 1px solid var(--signal-teal-border);
+  background: var(--signal-teal-soft);
+  color: var(--signal-teal);
+}
+
+.kamar-status-chip.is-warning {
+  border: 1px solid var(--signal-amber-border);
+  background: var(--signal-amber-soft);
+  color: var(--signal-amber);
+}
+
+.kamar-status-chip.is-critical {
+  border: 1px solid var(--signal-red-border);
+  background: rgba(248, 113, 113, 0.07);
+  color: var(--signal-red);
+}
+
+/* Bed map — one dot per bed. Available beds pop in teal since
+   that's the number staff actually scan for; occupied beds
+   recede into a muted outline. */
+
+.kamar-bed-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 11px;
+  min-height: 9px;
+}
+
+.kamar-bed-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.kamar-bed-dot.is-available {
+  background: var(--signal-teal);
+  box-shadow: 0 0 4px rgba(53, 210, 189, 0.55);
+}
+
+.kamar-bed-dot.is-occupied {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  opacity: 0.55;
+}
+
+/* Fallback bar for wards with a very large bed count. */
+
+.kamar-bed-fallback {
+  margin-bottom: 11px;
+}
+
+.kamar-bed-fallback-track {
   width: 100%;
   height: 5px;
-  margin-bottom: 9px;
   overflow: hidden;
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.12);
 }
 
-.kamar-card-fill {
+.kamar-bed-fallback-fill {
   height: 100%;
   border-radius: 999px;
+  background: var(--signal-teal);
   transition: width 240ms ease;
 }
 
-.kamar-card-normal .kamar-card-fill { background: var(--signal-teal); }
-.kamar-card-warning .kamar-card-fill { background: var(--signal-amber); }
-.kamar-card-critical .kamar-card-fill { background: var(--signal-red); }
+.kamar-card-warning .kamar-bed-fallback-fill {
+  background: var(--signal-amber);
+}
+
+.kamar-card-critical .kamar-bed-fallback-fill {
+  background: var(--signal-red);
+}
 
 .kamar-card-footer {
   display: flex;
@@ -198,902 +590,151 @@
   font-size: 9.5px;
 }
 
-.kamar-card-critical { border-color: var(--signal-red-border); }
-.kamar-card-warning { border-color: var(--signal-amber-border); }
+.kamar-legend-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.kamar-legend-dot.is-available {
+  background: var(--signal-teal);
+}
+
+.kamar-legend-dot.is-occupied {
+  border: 1px solid var(--border-strong);
+}
+
+/* Status border — overrides the default card border, on top of
+   the kelas accent stripe above. */
+
+.kamar-card-warning {
+  border-color: var(--signal-amber-border);
+}
+
+.kamar-card-warning:hover {
+  border-color: var(--signal-amber);
+}
+
+.kamar-card-critical {
+  border-color: var(--signal-red-border);
+}
+
+.kamar-card-critical:hover {
+  border-color: var(--signal-red);
+}
 
 /* =========================================================
-   RESPONSIVE
+   7. LOADING SKELETON
+   ========================================================= */
+
+.kamar-hero-skeleton {
+  align-items: center;
+}
+
+.kamar-gauge-skeleton {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+}
+
+.kamar-hero-skeleton .kamar-hero-stats {
+  gap: 18px;
+}
+
+.kamar-hero-skeleton .kamar-hero-stat {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.kamar-skeleton-icon,
+.kamar-skeleton-label,
+.kamar-skeleton-value {
+  background: rgba(255, 255, 255, 0.06);
+  animation: kamar-skeleton 1.4s infinite;
+}
+
+.kamar-skeleton-label {
+  width: 70px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.kamar-skeleton-value {
+  width: 60px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+@keyframes kamar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kamar-skeleton {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* =========================================================
+   8. RESPONSIVE
    ========================================================= */
 
 @media (max-width: 1100px) {
-  .kamar-summary-grid {
+  .kamar-detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
-  .kamar-summary-grid {
+@media (max-width: 640px) {
+  .kamar-heading {
+    flex-direction: column;
+  }
+
+  .kamar-heading-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .kamar-hero {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 24px 18px;
+  }
+
+  .kamar-gauge {
+    align-self: center;
+  }
+
+  .kamar-hero-stat {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .kamar-detail-grid {
     grid-template-columns: 1fr;
   }
-  .kamar-summary-card {
-    min-height: 68px;
+
+  .kamar-title {
+    font-size: 18px;
   }
-}/* =========================================================
-   KETERSEDIAAN TEMPAT TIDUR
-   Dark / Glass Dashboard Style
-   ========================================================= */
-
-.kamar-section {
-    position: relative;
-}
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-
-.kamar-heading {
-    position: relative;
-    z-index: 1;
-
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-
-    gap: 20px;
-
-    margin-bottom: var(--space-5);
-}
-
-.kamar-eyebrow {
-    display: block;
-
-    margin-bottom: 4px;
-
-    color: var(--signal-teal);
-
-    font-size: 10px;
-    font-weight: 700;
-
-    letter-spacing: 0.12em;
-
-    text-transform: uppercase;
-}
-
-.kamar-title {
-    margin: 0;
-
-    color: var(--text-primary);
-
-    font-size: 20px;
-    font-weight: 700;
-
-    letter-spacing: -0.02em;
-}
-
-.kamar-description {
-    margin: 5px 0 0;
-
-    color: var(--text-muted);
-
-    font-size: 11px;
-    line-height: 1.5;
-}
-
-.kamar-heading-actions {
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
-}
-
-.kamar-count-badge {
-    display: inline-flex;
-    align-items: center;
-
-    gap: 6px;
-
-    padding: 7px 10px;
-
-    border: 1px solid var(--border-line);
-    border-radius: 999px;
-
-    background: rgba(255, 255, 255, 0.035);
-
-    color: var(--text-secondary);
-
-    font-size: 10px;
-    font-weight: 600;
-}
-
-.kamar-count-badge svg {
-    color: var(--signal-teal);
-}
-
-/* =========================================================
-   REFRESH
-   ========================================================= */
-
-.kamar-refresh {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 34px;
-    height: 34px;
-
-    border: 1px solid var(--border-line);
-    border-radius: 10px;
-
-    background: rgba(255, 255, 255, 0.035);
-
-    color: var(--text-muted);
-
-    cursor: pointer;
-
-    transition:
-        background 180ms ease,
-        color 180ms ease,
-        border-color 180ms ease,
-        transform 180ms ease;
-}
-
-.kamar-refresh:hover {
-    border-color: var(--signal-teal-border);
-
-    background: var(--signal-teal-soft);
-
-    color: var(--signal-teal);
-
-    transform: rotate(15deg);
-}
-
-.kamar-refresh:disabled {
-    cursor: not-allowed;
-
-    opacity: 0.6;
-}
-
-.kamar-refresh.is-loading svg {
-    animation: kamar-spin 0.8s linear infinite;
-}
-
-/* =========================================================
-   CONNECTION ERROR
-   ========================================================= */
-
-.kamar-connection-error {
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
-
-    margin-bottom: var(--space-4);
-
-    padding: 9px 12px;
-
-    border: 1px solid var(--signal-red-border);
-    border-radius: 10px;
-
-    background: rgba(248, 113, 113, 0.06);
-
-    color: var(--signal-red);
-
-    font-size: 11px;
-}
-
-.kamar-connection-dot {
-    width: 6px;
-    height: 6px;
-
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    background: var(--signal-red);
-
-    box-shadow: 0 0 8px rgba(248, 113, 113, 0.6);
-}
-
-/* =========================================================
-   SUMMARY GRID
-   ========================================================= */
-
-.kamar-summary-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    gap: var(--space-3);
-
-    margin-bottom: var(--space-5);
-}
-
-/* =========================================================
-   SUMMARY CARD
-   ========================================================= */
-
-.kamar-summary-card {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-
-    gap: 13px;
-
-    min-height: 88px;
-
-    padding: 17px;
-
-    overflow: hidden;
-
-    border: 1px solid var(--border-line);
-    border-radius: var(--radius-lg);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(19, 29, 38, 0.98),
-            rgba(10, 20, 27, 0.98)
-        );
-
-    box-shadow: var(--shadow-card);
-
-    isolation: isolate;
-
-    transition:
-        transform 180ms ease,
-        border-color 180ms ease,
-        box-shadow 180ms ease;
-}
-
-.kamar-summary-card::before {
-    content: "";
-
-    position: absolute;
-
-    top: -80px;
-    right: -70px;
-
-    width: 170px;
-    height: 170px;
-
-    border-radius: 50%;
-
-    background: var(--signal-teal-soft);
-
-    filter: blur(45px);
-
-    opacity: 0.7;
-
-    pointer-events: none;
-
-    z-index: -1;
-}
-
-.kamar-summary-card:hover {
-    transform: translateY(-2px);
-
-    border-color: var(--border-strong);
-
-    box-shadow: var(--shadow-hover);
-}
-
-/* =========================================================
-   SUMMARY ICON
-   ========================================================= */
-
-.kamar-summary-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 42px;
-    height: 42px;
-
-    flex-shrink: 0;
-
-    border: 1px solid var(--signal-teal-border);
-    border-radius: 12px;
-
-    background: var(--signal-teal-soft);
-
-    color: var(--signal-teal);
-
-    transition: transform 180ms ease;
-}
-
-.kamar-summary-card:hover .kamar-summary-icon {
-    transform: scale(1.05);
-}
-
-/* =========================================================
-   SUMMARY TEXT
-   ========================================================= */
-
-.kamar-summary-text {
-    display: flex;
-    flex-direction: column;
-
-    gap: 5px;
-
-    min-width: 0;
-}
-
-.kamar-summary-label {
-    color: var(--text-muted);
-
-    font-size: 10px;
-    font-weight: 600;
-
-    letter-spacing: 0.06em;
-
-    text-transform: uppercase;
-}
-
-.kamar-summary-value {
-    color: var(--text-primary);
-
-    font-family: var(--font-mono);
-
-    font-size: 25px;
-    font-weight: 600;
-
-    line-height: 1;
-
-    letter-spacing: -0.03em;
-}
-
-/* =========================================================
-   SUCCESS
-   ========================================================= */
-
-.kamar-summary-card.is-success
-    .kamar-summary-icon {
-    color: var(--signal-teal);
-
-    border-color: var(--signal-teal-border);
-
-    background: var(--signal-teal-soft);
-}
-
-.kamar-summary-card.is-success
-    .kamar-summary-value {
-    color: var(--signal-teal);
-}
-
-/* =========================================================
-   WARNING
-   ========================================================= */
-
-.kamar-summary-card.is-warning
-    .kamar-summary-icon {
-    color: var(--signal-amber);
-
-    border-color: var(--signal-amber-border);
-
-    background: var(--signal-amber-soft);
-}
-
-.kamar-summary-card.is-warning
-    .kamar-summary-value {
-    color: var(--signal-amber);
-}
-
-/* =========================================================
-   OCCUPANCY
-   ========================================================= */
-
-.kamar-summary-okupansi {
-    flex-direction: column;
-
-    align-items: stretch;
-    justify-content: center;
-
-    gap: 10px;
-}
-
-.kamar-okupansi-header {
-    display: flex;
-
-    align-items: baseline;
-    justify-content: space-between;
-}
-
-.kamar-okupansi-track {
-    width: 100%;
-    height: 6px;
-
-    overflow: hidden;
-
-    border-radius: 999px;
-
-    background: rgba(148, 163, 184, 0.12);
-}
-
-.kamar-okupansi-fill {
-    height: 100%;
-
-    border-radius: 999px;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--signal-teal),
-            var(--signal-blue)
-        );
-
-    box-shadow:
-        0 0 10px rgba(45, 212, 191, 0.18);
-
-    transition: width 240ms ease;
-}
-
-/* =========================================================
-   ALERT
-   ========================================================= */
-
-.kamar-alert-list {
-    display: flex;
-    flex-direction: column;
-
-    gap: 8px;
-
-    margin-bottom: var(--space-6);
-}
-
-.kamar-alert {
-    display: flex;
-    align-items: center;
-
-    gap: 12px;
-
-    padding: 12px 14px;
-
-    border: 1px solid var(--signal-amber-border);
-    border-radius: var(--radius-md);
-
-    background: rgba(251, 191, 36, 0.045);
-}
-
-.kamar-alert.is-critical {
-    border-color: var(--signal-red-border);
-
-    background: rgba(248, 113, 113, 0.045);
-}
-
-.kamar-alert-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 34px;
-    height: 34px;
-
-    flex-shrink: 0;
-
-    border-radius: 10px;
-
-    background: var(--signal-amber-soft);
-
-    color: var(--signal-amber);
-}
-
-.kamar-alert.is-critical
-    .kamar-alert-icon {
-    background: rgba(248, 113, 113, 0.08);
-
-    color: var(--signal-red);
-}
-
-.kamar-alert-content {
-    min-width: 0;
-}
-
-.kamar-alert-content > span {
-    color: var(--signal-amber);
-
-    font-size: 9px;
-    font-weight: 800;
-
-    letter-spacing: 0.08em;
-}
-
-.kamar-alert.is-critical
-    .kamar-alert-content > span {
-    color: var(--signal-red);
-}
-
-.kamar-alert-content p {
-    margin: 3px 0 0;
-
-    color: var(--text-secondary);
-
-    font-size: 11px;
-}
-
-.kamar-alert-indicator {
-    width: 6px;
-    height: 6px;
-
-    margin-left: auto;
-
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    background: var(--signal-amber);
-}
-
-.kamar-alert.is-critical
-    .kamar-alert-indicator {
-    background: var(--signal-red);
-
-    box-shadow:
-        0 0 8px rgba(248, 113, 113, 0.7);
-}
-
-/* =========================================================
-   GROUP
-   ========================================================= */
-
-.kamar-group {
-    margin-bottom: var(--space-6);
-}
-
-.kamar-group-header {
-    display: flex;
-    align-items: center;
-
-    margin-bottom: 10px;
-}
-
-.kamar-group-header > div {
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
-}
-
-.kamar-group-title {
-    color: var(--text-secondary);
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 0.04em;
-
-    text-transform: uppercase;
-}
-
-.kamar-group-count {
-    padding: 3px 7px;
-
-    border: 1px solid var(--border-line);
-    border-radius: 999px;
-
-    background: rgba(255, 255, 255, 0.03);
-
-    color: var(--text-faint);
-
-    font-size: 9px;
-}
-
-/* =========================================================
-   DETAIL GRID
-   ========================================================= */
-
-.kamar-detail-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 10px;
-}
-
-/* =========================================================
-   KAMAR CARD
-   ========================================================= */
-
-.kamar-card {
-    position: relative;
-
-    padding: 14px;
-
-    overflow: hidden;
-
-    border: 1px solid var(--border-line);
-    border-radius: var(--radius-md);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(17, 26, 34, 0.95),
-            rgba(12, 20, 27, 0.95)
-        );
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.02);
-
-    transition:
-        transform 160ms ease,
-        border-color 160ms ease,
-        box-shadow 160ms ease;
-}
-
-.kamar-card:hover {
-    transform: translateY(-1px);
-
-    border-color: var(--border-strong);
-
-    box-shadow: var(--shadow-hover);
-}
-
-/* =========================================================
-   KAMAR HEADER
-   ========================================================= */
-
-.kamar-card-header {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 10px;
-
-    margin-bottom: 11px;
-}
-
-.kamar-card-name {
-    color: var(--text-secondary);
-
-    font-family: var(--font-mono);
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 0.02em;
-}
-
-.kamar-status-chip {
-    padding: 4px 7px;
-
-    border-radius: 7px;
-
-    font-family: var(--font-mono);
-
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.kamar-status-chip.is-normal {
-    border: 1px solid var(--signal-teal-border);
-
-    background: var(--signal-teal-soft);
-
-    color: var(--signal-teal);
-}
-
-.kamar-status-chip.is-warning {
-    border: 1px solid var(--signal-amber-border);
-
-    background: var(--signal-amber-soft);
-
-    color: var(--signal-amber);
-}
-
-.kamar-status-chip.is-critical {
-    border: 1px solid var(--signal-red-border);
-
-    background: rgba(248, 113, 113, 0.07);
-
-    color: var(--signal-red);
-}
-
-/* =========================================================
-   KAMAR PROGRESS
-   ========================================================= */
-
-.kamar-card-track {
-    width: 100%;
-    height: 5px;
-
-    margin-bottom: 9px;
-
-    overflow: hidden;
-
-    border-radius: 999px;
-
-    background: rgba(148, 163, 184, 0.12);
-}
-
-.kamar-card-fill {
-    height: 100%;
-
-    border-radius: 999px;
-
-    transition:
-        width 240ms ease,
-        background 240ms ease;
-}
-
-.kamar-card-normal
-    .kamar-card-fill {
-    background: var(--signal-teal);
-
-    box-shadow:
-        0 0 8px rgba(45, 212, 191, 0.18);
-}
-
-.kamar-card-warning
-    .kamar-card-fill {
-    background: var(--signal-amber);
-
-    box-shadow:
-        0 0 8px rgba(251, 191, 36, 0.18);
-}
-
-.kamar-card-critical
-    .kamar-card-fill {
-    background: var(--signal-red);
-
-    box-shadow:
-        0 0 8px rgba(248, 113, 113, 0.18);
-}
-
-/* =========================================================
-   KAMAR FOOTER
-   ========================================================= */
-
-.kamar-card-footer {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    color: var(--text-faint);
-
-    font-size: 9.5px;
-}
-
-.kamar-card-warning {
-    border-color: var(--signal-amber-border);
-}
-
-.kamar-card-critical {
-    border-color: var(--signal-red-border);
 }
-
-.kamar-card-warning:hover {
-    border-color: var(--signal-amber);
-}
-
-.kamar-card-critical:hover {
-    border-color: var(--signal-red);
-}
-
-/* =========================================================
-   SKELETON
-   ========================================================= */
-
-.kamar-skeleton-card {
-    min-height: 88px;
-}
-
-.kamar-skeleton-icon {
-    width: 42px;
-    height: 42px;
-
-    flex-shrink: 0;
-
-    border-radius: 12px;
-
-    background: rgba(255, 255, 255, 0.06);
-
-    animation: kamar-skeleton 1.4s infinite;
-}
-
-.kamar-skeleton-content {
-    display: flex;
-    flex-direction: column;
-
-    gap: 8px;
-
-    width: 100%;
-}
-
-.kamar-skeleton-label {
-    width: 70px;
-    height: 8px;
-
-    border-radius: 4px;
-
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.kamar-skeleton-value {
-    width: 45px;
-    height: 22px;
-
-    border-radius: 5px;
-
-    background: rgba(255, 255, 255, 0.09);
-
-    animation: kamar-skeleton 1.4s infinite;
-}
-
-/* =========================================================
-   ANIMATION
-   ========================================================= */
-
-@keyframes kamar-spin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes kamar-skeleton {
-    0% {
-        opacity: 0.5;
-    }
-
-    50% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0.5;
-    }
-}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 1100px) {
-    .kamar-summary-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-
-    .kamar-detail-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 640px) {
-    .kamar-heading {
-        flex-direction: column;
-    }
-
-    .kamar-heading-actions {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    .kamar-summary-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .kamar-detail-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .kamar-summary-card {
-        min-height: 76px;
-    }
-
-    .kamar-summary-value {
-        font-size: 22px;
-    }
 
-    .kamar-title {
-        font-size: 18px;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .kamar-refresh.is-loading svg,
+  .kamar-skeleton-icon,
+  .kamar-skeleton-value {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .kamar-gauge-value {
+    transition: none;
+  }
 }

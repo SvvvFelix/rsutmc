@@ -104,11 +104,7 @@ export default function PetugasPage() {
     }
   }, []);
 
-  // Efek untuk load awal & perpindahan halaman (hanya saat tidak sedang mencari).
-  // Ini pola fetch-on-dependency-change standar; setLoading/setError di dalam
-  // fetchPetugas berjalan sebelum `await` sehingga dianggap "synchronous" oleh
-  // rule set-state-in-effect, padahal ini memang perilaku loading state yang
-  // diinginkan (bukan derived state yang seharusnya dihitung saat render).
+
   useEffect(() => {
     if (isSearchMode) return;
 
@@ -116,8 +112,7 @@ export default function PetugasPage() {
     fetchPetugas(page);
   }, [page, isSearchMode, fetchPetugas]);
 
-  // Debounce nilai query -> hanya setState di dalam callback setTimeout,
-  // jadi tidak berjalan synchronous di badan effect.
+ 
   useEffect(() => {
     const trimmed = query.trim();
 
@@ -134,7 +129,6 @@ export default function PetugasPage() {
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Jalankan pencarian saat debouncedQuery berubah
   useEffect(() => {
     if (!debouncedQuery) return;
 
