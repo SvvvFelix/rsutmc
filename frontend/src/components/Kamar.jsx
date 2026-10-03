@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Bed, RefreshCw } from "lucide-react";
+import { AlertTriangle, Bed, CalendarClock, RefreshCw, Sparkles, Wrench } from "lucide-react";
 
 import axiosInstance from "../utils/axiosInstance";
 import "../styles/Kamar.css";
@@ -30,6 +30,21 @@ const BED_DOT_DISPLAY_LIMIT = 28;
 // Gauge geometry (SVG circle, radius in viewBox units).
 const GAUGE_RADIUS = 46;
 const GAUGE_CIRCUMFERENCE = 2 * Math.PI * GAUGE_RADIUS;
+
+// Default untuk `status_kamar` bila backend tidak mengirimnya.
+const EMPTY_STATUS_KAMAR = {
+  kamar_dibersihkan: 0,
+  kamar_dibooking: 0,
+  kamar_diperbaiki: 0,
+  message: [],
+};
+
+// Konfigurasi kartu status kamar (urutan sama dengan `message[]` dari backend).
+const STATUS_ITEMS = [
+  { key: "kamar_dibersihkan", label: "Dibersihkan", icon: Sparkles, tone: "teal" },
+  { key: "kamar_dibooking", label: "Dibooking", icon: CalendarClock, tone: "blue" },
+  { key: "kamar_diperbaiki", label: "Diperbaiki", icon: Wrench, tone: "amber" },
+];
 
 /* =========================================================
  * HELPERS
@@ -115,6 +130,40 @@ function BedMap({ total, tersedia }) {
   );
 }
 
+/**
+ * Ringkasan status operasional kamar (dibersihkan / dibooking / diperbaiki).
+ * Kartu menyala (is-active) hanya bila jumlahnya > 0; teks penjelas
+ * diambil dari `status_kamar.message[]` sesuai urutan item.
+ */
+function StatusKamar({ status }) {
+  return (
+    <div className="kamar-status-grid">
+      {STATUS_ITEMS.map(({ key, label, icon: Icon, tone }, index) => {
+        const value = Number(status[key]) || 0;
+        const note = status.message?.[index];
+
+        return (
+          <div
+            key={key}
+            className={`kamar-status-card tone-${tone} ${value > 0 ? "is-active" : ""}`}
+          >
+            <div className="kamar-status-icon">
+              <Icon size={16} />
+            </div>
+
+            <div className="kamar-status-body">
+              <span className="kamar-status-label">{label}</span>
+              {note && <p className="kamar-status-note">{note}</p>}
+            </div>
+
+            <strong className="kamar-status-value">{value}</strong>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /* =========================================================
  * COMPONENT
  * ========================================================= */
@@ -122,6 +171,7 @@ function BedMap({ total, tersedia }) {
 export default function Kamar() {
   const [kamar, setKamar] = useState([]);
   const [alert, setAlert] = useState([]);
+  const [statusKamar, setStatusKamar] = useState(EMPTY_STATUS_KAMAR);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [connected, setConnected] = useState(true);
@@ -141,8 +191,12 @@ export default function Kamar() {
         throw new Error("Response backend tidak valid");
       }
 
-      setKamar(response.data.data?.kamar_tersedia ?? []);
-      setAlert(response.data.data?.alert ?? []);
+      const payload = response.data.data;
+      const ketersediaan = payload?.ketersediaan_kamar;
+
+      setKamar(ketersediaan?.kamar_tersedia ?? []);
+      setAlert(ketersediaan?.alert ?? []);
+      setStatusKamar({ ...EMPTY_STATUS_KAMAR, ...(payload?.status_kamar ?? {}) });
       setConnected(true);
       setError("");
     } catch (err) {
@@ -304,6 +358,9 @@ export default function Kamar() {
         </div>
       </div>
 
+      {/* ===== STATUS KAMAR (dibersihkan / dibooking / diperbaiki) ===== */}
+      <StatusKamar status={statusKamar} />
+
       {/* ===== ALERTS ===== */}
       {alert.length > 0 && (
         <div className="kamar-alert-list">
@@ -321,7 +378,10 @@ export default function Kamar() {
                 </div>
 
                 <div className="kamar-alert-content">
-                  <span>{severity === "critical" ? "KAMAR PENUH" : "KAMAR TERBATAS"}</span>
+                  <span>
+                    {severity === "critical" ? "KAMAR PENUH" : "KAMAR TERBATAS"}
+                    {item.kelas ? ` · ${item.kelas}` : ""}
+                  </span>
                   <p>{item.message}</p>
                 </div>
 

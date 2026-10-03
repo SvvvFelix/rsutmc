@@ -5,7 +5,7 @@ const kamarService = new KamarService();
 export async function kamarController(req, res, next) {
 try {
 
-    const kamarTersedia = await kamarService.kamarTersedia()
+    const kamarTersedia = await kamarService.result()
 
     return res.status(200).json({
         success: true,

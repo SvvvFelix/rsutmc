@@ -34,36 +34,10 @@ export default function Sidebar() {
           <LayoutDashboard />
           <span>Dashboard</span>
         </NavLink>
-
-        {/* <NavLink to="/pasien">
-          <Users />
-          <span>Pasien</span>
-        </NavLink> */}
-{/* 
-        <NavLink to="/igd">
-          <Ambulance />
-          <span>IGD</span>
-        </NavLink> */}
-
-        {/* <NavLink to="/ranap">
-          <BedSingle />
-          <span>Rawat Inap</span>
-        </NavLink> */}
-
-        {/* <NavLink to="/presensi">
-          <ClipboardCheck />
-          <span>Absensi</span>
-        </NavLink> */}
-
-        {/* <NavLink to="/bed">
-          <Bed />
+        <NavLink to="/bed">
+          <LayoutDashboard />
           <span>Bed</span>
-        </NavLink> */}
-
-        {/* <NavLink to="/petugas">
-          <UserRoundCog />
-          <span>Petugas</span>
-        </NavLink> */}
+        </NavLink>
       </nav>
 
       <div className="sidebar-footer">
