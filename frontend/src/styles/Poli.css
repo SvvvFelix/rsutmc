@@ -621,6 +621,7 @@
   height: 34px;
   padding: 0 10px;
 
+
   color: var(--ps-text);
   font-family: var(--ps-font);
   font-size: 13px;
@@ -635,6 +636,9 @@
   transition:
     border-color 140ms ease,
     box-shadow 140ms ease;
+
+  border-color: var(--ps-teal);
+
 }
 
 .ps__date input:hover {
@@ -650,9 +654,11 @@
 /* Icon kalender bawaan browser */
 .ps__date input::-webkit-calendar-picker-indicator {
   cursor: pointer;
-  opacity: 0.7;
+  opacity: 1;
+  filter: invert(1);
+  transform: scale(2.1)
 }
 
 .ps__date input::-webkit-calendar-picker-indicator:hover {
-  opacity: 1;
+  opacity: 0.7;
 }

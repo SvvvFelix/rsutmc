@@ -1,41 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AlertTriangle, RefreshCw } from "lucide-react";
 
 import axiosInstance from "../utils/axiosInstance";
 
-import PasienCard from "../components/PasienCard";
 import PendapatanHarianCard from "../components/PendapatanHarianCard";
 import Chart from "../components/Chart";
-
-import {
-  Users,
-  UserRoundCheck,
-  UserRoundPlus,
-  Activity,
-  Bed,
-  HeartPulse,
-  FlaskConical,
-  Microscope,
-  Stethoscope,
-  Siren,
-  Baby,
-  Scissors,
-  Brain,
-  HeartCrack,
-  Heart,
-  Smile,
-  Eye,
-  User,
-  Bug,
-  Volume2,
-  Bone,
-  Droplets,
-  Shield,
-  Ribbon,
-  ClipboardList,
-  AlertTriangle,
-  Clock,
-  CheckCircle2,
-} from "lucide-react";
 
 import "../styles/DashboardPageStyle.css";
 
@@ -46,41 +15,49 @@ import "../styles/DashboardPageStyle.css";
 const REFRESH_INTERVAL_MS = 30_000;
 
 /**
- * Static poliklinik configuration.
- * Moved OUTSIDE the component so it is built once, not re-created
- * on every render.
- *
+ * Konfigurasi poliklinik (dibuat sekali, di luar komponen).
  * `key`   = nama objek di payload API (contoh: "poli_Penyakit_Dalam")
- * `field` = sufiks field total di dalam objek tersebut
- *           (contoh: "penyakit_dalam" -> total_penyakit_dalam)
+ * `field` = sufiks field total di dalam objek (total_<field>)
  */
 const POLI_CONFIG = [
-  { key: "poli_Penyakit_Dalam", title: "Penyakit Dalam", icon: Stethoscope, field: "penyakit_dalam" },
-  { key: "poli_Anak", title: "Pediatri / Anak", icon: Baby, field: "pediatri_anak" },
-  { key: "poli_Bedah", title: "Bedah", icon: Scissors, field: "bedah" },
-  { key: "poli_Kandungan_Kebidanan", title: "Kandungan & Kebidanan", icon: HeartPulse, field: "kandungan_kebidanan" },
-  { key: "poli_Neurologi_Saraf", title: "Neurologi / Saraf", icon: Brain, field: "neurologi_saraf" },
-  { key: "poli_Jantung_Pembuluh_Darah", title: "Jantung & Pembuluh Darah", icon: HeartCrack, field: "jantung_pembuluh_darah" },
-  { key: "poli_Rehabilitasi_Medik", title: "Rehabilitasi Medik", icon: User, field: "rehabilitasi_medik" },
-  { key: "poli_Kulit_Kelamin", title: "Kulit & Kelamin", icon: Bug, field: "kulit_kelamin" },
-  { key: "poli_Tht_Kl", title: "THT - KL", icon: Volume2, field: "tht_kl" },
-  { key: "poli_Mata", title: "Mata", icon: Eye, field: "mata" },
-  { key: "poli_Geriatri", title: "Geriatri", icon: Heart, field: "geriatri" },
-  { key: "poli_Orthopedi", title: "Orthopedi", icon: Bone, field: "orthopedi" },
-  { key: "poli_Urologi", title: "Urologi", icon: Droplets, field: "urologi" },
-  { key: "poli_Gigi_Mulut", title: "Gigi & Mulut", icon: Smile, field: "gigi_mulut" },
-  { key: "poli_Tb_Dots", title: "TB-DOTS", icon: Shield, field: "tb_dots" },
-  { key: "poli_VCT", title: "VCT", icon: Ribbon, field: "vct" },
-  { key: "poli_Umum_Mcu", title: "Umum / MCU", icon: ClipboardList, field: "umum_mcu" },
+  { key: "poli_Penyakit_Dalam", title: "Penyakit Dalam", field: "penyakit_dalam" },
+  { key: "poli_Anak", title: "Pediatri / Anak", field: "pediatri_anak" },
+  { key: "poli_Bedah", title: "Bedah", field: "bedah" },
+  { key: "poli_Kandungan_Kebidanan", title: "Kandungan & Kebidanan", field: "kandungan_kebidanan" },
+  { key: "poli_Neurologi_Saraf", title: "Neurologi / Saraf", field: "neurologi_saraf" },
+  { key: "poli_Jantung_Pembuluh_Darah", title: "Jantung & Pembuluh Darah", field: "jantung_pembuluh_darah" },
+  { key: "poli_Rehabilitasi_Medik", title: "Rehabilitasi Medik", field: "rehabilitasi_medik" },
+  { key: "poli_Kulit_Kelamin", title: "Kulit & Kelamin", field: "kulit_kelamin" },
+  { key: "poli_Tht_Kl", title: "THT - KL", field: "tht_kl" },
+  { key: "poli_Mata", title: "Mata", field: "mata" },
+  { key: "poli_Geriatri", title: "Geriatri", field: "geriatri" },
+  { key: "poli_Orthopedi", title: "Orthopedi", field: "orthopedi" },
+  { key: "poli_Urologi", title: "Urologi", field: "urologi" },
+  { key: "poli_Gigi_Mulut", title: "Gigi & Mulut", field: "gigi_mulut" },
+  { key: "poli_Tb_Dots", title: "TB-DOTS", field: "tb_dots" },
+  { key: "poli_VCT", title: "VCT", field: "vct" },
+  { key: "poli_Umum_Mcu", title: "Umum / MCU", field: "umum_mcu" },
+];
+
+// Daftar laboratorium: field = nama properti di dashboard.laboratorium
+const LAB_CONFIG = [
+  { field: "total_laboratorium_ralan", title: "Lab rawat jalan" },
+  { field: "total_laboratorium_ranap", title: "Lab rawat inap" },
+  { field: "total_laboratorium_pk", title: "Patologi klinik" },
+  { field: "total_laboratorium_pa", title: "Patologi anatomi" },
+  { field: "total_laboratorium_mb", title: "Mikrobiologi" },
 ];
 
 /* =========================================================
  * HELPERS
  * ========================================================= */
 
-/** Mengambil total kunjungan satu poli dari payload dashboard. */
 function getPoliTotal(dashboard, { key, field }) {
-  return dashboard?.[key]?.[`total_${field}`] ?? 0;
+  return Number(dashboard?.[key]?.[`total_${field}`]) || 0;
+}
+
+function toPercent(part, total) {
+  return total > 0 ? Math.round((part / total) * 100) : 0;
 }
 
 function formatSyncTime(date) {
@@ -98,6 +75,45 @@ function formatSyncTime(date) {
 }
 
 /* =========================================================
+ * SUBCOMPONENTS
+ * ========================================================= */
+
+/** Satu baris "label ........ angka" untuk daftar ringkasan. */
+function StatRow({ label, value, tone }) {
+  return (
+    <div className={`ds-row ${tone ? `tone-${tone}` : ""}`}>
+      <dt>{label}</dt>
+      <dd>{value.toLocaleString("id-ID")}</dd>
+    </div>
+  );
+}
+
+/** Bar tersegmentasi dua bagian (mis. lama vs baru). */
+function SplitBar({ a, b, label }) {
+  const total = a + b;
+  const pctA = total > 0 ? (a / total) * 100 : 0;
+
+  return (
+    <div className="ds-split" role="img" aria-label={label}>
+      <span className="ds-split-a" style={{ width: `${pctA}%` }} />
+      <span className="ds-split-b" style={{ width: `${total > 0 ? 100 - pctA : 0}%` }} />
+    </div>
+  );
+}
+
+function SectionHead({ title, description, aside }) {
+  return (
+    <header className="ds-head">
+      <div>
+        <h2 className="section-title">{title}</h2>
+        {description && <p className="section-description">{description}</p>}
+      </div>
+      {aside}
+    </header>
+  );
+}
+
+/* =========================================================
  * COMPONENT
  * ========================================================= */
 
@@ -110,11 +126,16 @@ export default function DashboardPage() {
   const [fetching, setFetching] = useState(false);
   const [poliSort, setPoliSort] = useState("terbanyak"); // "terbanyak" | "asli"
 
+  // Penjaga fetch ganda; pakai ref supaya fetchDashboard stabil
+  // dan interval 30 detik tidak ter-reset tiap fetch.
+  const fetchingRef = useRef(false);
+
   /* ---------- data fetching ---------- */
 
   const fetchDashboard = useCallback(async () => {
-    if (fetching) return;
+    if (fetchingRef.current) return;
 
+    fetchingRef.current = true;
     setFetching(true);
 
     try {
@@ -134,10 +155,11 @@ export default function DashboardPage() {
       setConnected(false);
       setError(!navigator.onLine ? "Internet terputus" : "Koneksi ke server terputus");
     } finally {
+      fetchingRef.current = false;
       setLoading(false);
       setFetching(false);
     }
-  }, [fetching]);
+  }, []);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -170,21 +192,38 @@ export default function DashboardPage() {
 
   const alertMessages = dashboard?.alertAntrianPasien?.alertMessage ?? [];
 
-  // Only recomputed when the payload actually changes, not on every render.
-  const poliRows = useMemo(
+  const pasien = {
+    total: Number(dashboard?.pasien?.total_pasien) || 0,
+    lama: Number(dashboard?.pasien?.total_pasien_lama) || 0,
+    baru: Number(dashboard?.pasien?.total_pasien_baru) || 0,
+    bayar: Number(dashboard?.pasien?.total_bayar_pasien) || 0,
+    belumBayar: Number(dashboard?.pasien?.total_belum_bayar_pasien) || 0,
+  };
+
+  const layanan = {
+    ralan: Number(dashboard?.ringkasan?.total_ralan) || 0,
+    ranap: Number(dashboard?.ringkasan?.total_ranap) || 0,
+    igd: Number(dashboard?.ringkasan?.total_igd) || 0,
+    gawat: Number(dashboard?.ringkasan?.total_gawat_darurat) || 0,
+  };
+
+  const labRows = useMemo(
     () =>
-      POLI_CONFIG.map((config) => ({
-        ...config,
-        total: getPoliTotal(dashboard, config),
+      LAB_CONFIG.map((lab) => ({
+        ...lab,
+        total: Number(dashboard?.laboratorium?.[lab.field]) || 0,
       })),
     [dashboard]
   );
 
-  // Bar dibandingkan dengan poli tersibuk.
-  const poliMax = useMemo(
-    () => Math.max(0, ...poliRows.map((p) => p.total)),
-    [poliRows]
+  const labMax = useMemo(() => Math.max(0, ...labRows.map((l) => l.total)), [labRows]);
+
+  const poliRows = useMemo(
+    () => POLI_CONFIG.map((config) => ({ ...config, total: getPoliTotal(dashboard, config) })),
+    [dashboard]
   );
+
+  const poliMax = useMemo(() => Math.max(0, ...poliRows.map((p) => p.total)), [poliRows]);
 
   const poliGrandTotal = useMemo(
     () => poliRows.reduce((sum, p) => sum + p.total, 0),
@@ -196,12 +235,9 @@ export default function DashboardPage() {
     [poliRows]
   );
 
-  // Array.sort stabil: total yang sama tetap mengikuti urutan POLI_CONFIG.
+  // Array.sort stabil: total sama tetap mengikuti urutan POLI_CONFIG.
   const poliSorted = useMemo(
-    () =>
-      poliSort === "terbanyak"
-        ? [...poliRows].sort((a, b) => b.total - a.total)
-        : poliRows,
+    () => (poliSort === "terbanyak" ? [...poliRows].sort((a, b) => b.total - a.total) : poliRows),
     [poliRows, poliSort]
   );
 
@@ -209,23 +245,16 @@ export default function DashboardPage() {
 
   if (loading && !dashboard) {
     return (
-      <div className="dashboard-page">
-        <div className="dashboard-header">
-          <div className="skeleton skeleton-title" />
-          <div className="skeleton skeleton-subtitle" />
+      <div className="dashboard-page" aria-busy="true">
+        <div className="ds-topbar">
+          <div>
+            <div className="skeleton skeleton-title" />
+            <div className="skeleton skeleton-subtitle" />
+          </div>
         </div>
 
-        <div className="dashboard-grid">
-          {[...Array(10)].map((_, index) => (
-            <div key={index} className="card-skeleton">
-              <div className="skeleton skeleton-icon" />
-              <div className="skeleton-content">
-                <div className="skeleton skeleton-text" />
-                <div className="skeleton skeleton-number" />
-              </div>
-            </div>
-          ))}
-        </div>
+        <div className="skeleton ds-skeleton-summary" />
+        <div className="skeleton ds-skeleton-table" />
       </div>
     );
   }
@@ -234,203 +263,171 @@ export default function DashboardPage() {
 
   return (
     <div className="dashboard-page">
-      {/* ===== CONNECTION STATUS ===== */}
       {!connected && (
-        <div className="connection-error">
+        <div className="connection-error" role="status">
           <span className="dot" />
-          {error}
+          <span>{error}. Data yang tampil adalah data terakhir yang berhasil dimuat.</span>
         </div>
       )}
 
-      <div className="system-banner">
-        <div className="system-banner-content">
-          <div className="pulse-indicator">
-            <span className="ring" />
-            <span className="core" />
-          </div>
-
-          <div>
-            <h3>Sistem Monitoring Rumah Sakit</h3>
-            <p>Data operasional diperbarui otomatis setiap 30 detik</p>
-          </div>
+      {/* ===== TOP BAR ===== */}
+      <header className="ds-topbar">
+        <div>
+          <h1>RSU. Tumpaan Medical Center</h1>
+          <p className="ds-topbar-sub">Monitoring operasional harian</p>
         </div>
 
-        <div className="sync-info">
-          <span style={{ color: "#ffff", fontSize: "15px" }}>Sinkronisasi Terakhir</span>
-          <strong>{formatSyncTime(lastUpdate)}</strong>
+        <div className="ds-sync">
+          <span className={`ds-live ${connected ? "is-on" : "is-off"}`}>
+            {connected ? "Terhubung" : "Terputus"}
+          </span>
+
+          <div className="ds-sync-time">
+            <span>Sinkronisasi terakhir</span>
+            <strong>{formatSyncTime(lastUpdate)}</strong>
+          </div>
+
+          <button
+            type="button"
+            className={`ds-refresh ${fetching ? "is-loading" : ""}`}
+            onClick={fetchDashboard}
+            disabled={fetching}
+            aria-label="Muat ulang data dashboard"
+          >
+            <RefreshCw size={15} />
+          </button>
         </div>
-      </div>
+      </header>
 
-      {/* ===== PAGE TITLE ===== */}
-      <div className="dashboard-header">
-        <span className="eyebrow">Hospital Analytics</span>
-        <h1>RSU. Tumpaan Medical Center</h1>
-      </div>
-
-      {/* ===== QUEUE ALERTS ===== */}
+      {/* ===== ANTRIAN ALERT ===== */}
       {alertMessages.length > 0 && (
         <section className="dashboard-section">
-          <div className="section-heading-row">
-            <div>
-              <span className="section-eyebrow">Monitoring</span>
-              <h2 className="section-title">Peringatan Antrian</h2>
-              <p className="section-description">
-                Poli dengan jumlah pasien menunggu yang perlu diperhatikan
-              </p>
-            </div>
+          <SectionHead
+            title="Peringatan antrian"
+            description="Poli dengan jumlah pasien menunggu yang perlu diperhatikan."
+            aside={<span className="alert-count">{alertMessages.length} peringatan</span>}
+          />
 
-            <span className="alert-count">{alertMessages.length} Peringatan</span>
-          </div>
-
-          <div className="alert-antrian-list">
+          <div className="ds-alerts">
             {alertMessages.map((message, index) => (
-              <div className="queue-alert" key={`${message}-${index}`} role="alert">
-                <div className="queue-alert-icon">
-                  <AlertTriangle size={17} />
-                </div>
-
-                <div className="queue-alert-content">
-                  <span className="queue-alert-label">ANTRIAN TINGGI</span>
-                  <p className="queue-alert-message">{message}</p>
-                </div>
-
-                <div className="queue-alert-indicator" />
+              <div className="ds-alert" key={`${message}-${index}`} role="alert">
+                <AlertTriangle size={16} aria-hidden="true" />
+                <p>{message}</p>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* ===== PATIENT SUMMARY ===== */}
+      {/* ===== RINGKASAN PASIEN ===== */}
       <section className="dashboard-section">
-        <h2 className="section-title">Ringkasan Pasien</h2>
+        <SectionHead title="Ringkasan pasien" description="Data kunjungan hari ini." />
 
-        <div className="dashboard-grid-main">
-          <PasienCard
-            title="Total Pasien"
-            value={dashboard?.pasien?.total_pasien ?? 0}
-            icon={<Users />}
-          />
-          <PasienCard
-            title="Pasien Lama"
-            value={dashboard?.pasien?.total_pasien_lama ?? 0}
-            icon={<UserRoundCheck />}
-          />
-          <PasienCard
-            title="Pasien Baru"
-            value={dashboard?.pasien?.total_pasien_baru ?? 0}
-            icon={<UserRoundPlus />}
-          />
-          <PasienCard
-            title="Sudah Bayar"
-            value={dashboard?.pasien?.total_bayar_pasien ?? 0}
-            icon={<CheckCircle2 />}
-            variant="success"
-          />
-          <PasienCard
-            title="Belum Bayar"
-            value={dashboard?.pasien?.total_belum_bayar_pasien ?? 0}
-            icon={<Clock />}
-            variant="warning"
-          />
-          <PasienCard
-            title="Rawat Jalan"
-            value={dashboard?.ringkasan?.total_ralan ?? 0}
-            icon={<Activity />}
-          />
-          <PasienCard
-            title="Rawat Inap"
-            value={dashboard?.ringkasan?.total_ranap ?? 0}
-            icon={<Bed />}
-          />
-          <PasienCard
-            title="IGD"
-            value={dashboard?.ringkasan?.total_igd ?? 0}
-            icon={<HeartPulse />}
-            variant="vital"
-          />
-          <PasienCard
-            title="Gawat Darurat"
-            value={dashboard?.ringkasan?.total_gawat_darurat ?? 0}
-            icon={<Siren />}
-            variant="vital"
-          />
+        <div className="ds-summary">
+          <div className="ds-summary-col ds-total">
+            <span className="ds-label">Total pasien</span>
+            <strong className="ds-big">{pasien.total.toLocaleString("id-ID")}</strong>
+
+            <SplitBar a={pasien.lama} b={pasien.baru} label="Perbandingan pasien lama dan baru" />
+
+            <dl className="ds-legend">
+              <div>
+                <dt><i className="ds-key ds-key-a" />Pasien lama</dt>
+                <dd>{pasien.lama.toLocaleString("id-ID")}</dd>
+              </div>
+              <div>
+                <dt><i className="ds-key ds-key-b" />Pasien baru</dt>
+                <dd>{pasien.baru.toLocaleString("id-ID")}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="ds-summary-col">
+            <h3 className="ds-col-title">Layanan</h3>
+            <dl className="ds-list">
+              <StatRow label="Rawat jalan" value={layanan.ralan} />
+              <StatRow label="Rawat inap" value={layanan.ranap} />
+              <StatRow label="IGD" value={layanan.igd} tone="red" />
+              <StatRow label="Gawat darurat" value={layanan.gawat} tone="red" />
+            </dl>
+          </div>
+
+          <div className="ds-summary-col">
+            <h3 className="ds-col-title">Pembayaran</h3>
+            <dl className="ds-list">
+              <StatRow label="Sudah bayar" value={pasien.bayar} tone="teal" />
+              <StatRow label="Belum bayar" value={pasien.belumBayar} tone="amber" />
+            </dl>
+
+            <div className="ds-paid">
+              <SplitBar
+                a={pasien.bayar}
+                b={pasien.belumBayar}
+                label="Perbandingan pasien sudah dan belum bayar"
+              />
+              <span>{toPercent(pasien.bayar, pasien.bayar + pasien.belumBayar)}% sudah membayar</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ===== REVENUE ===== */}
+      {/* ===== PENDAPATAN ===== */}
       <section className="dashboard-section">
-        <h2 className="section-title">Pendapatan Hari Ini</h2>
+        <SectionHead title="Pendapatan hari ini" />
 
         <div className="pendapatan-dashboard-grid section-panel">
           <PendapatanHarianCard />
         </div>
       </section>
 
-      {/* ===== VISIT TREND CHART ===== */}
+      {/* ===== TREN ===== */}
       <section className="dashboard-section">
-        <h2 className="section-title">Tren Kunjungan</h2>
+        <SectionHead title="Tren kunjungan" />
 
         <div className="chart-panel">
           <Chart />
         </div>
       </section>
 
-      {/* ===== LABORATORY ===== */}
+      {/* ===== LABORATORIUM ===== */}
       <section className="dashboard-section">
-        <h2 className="section-title">Ringkasan Laboratorium</h2>
+        <SectionHead
+          title="Laboratorium"
+          description="Total pemeriksaan hari ini di setiap laboratorium."
+        />
 
-        <div className="dashboard-grid-lab">
-          <PasienCard
-            title="Lab Rawat Jalan"
-            value={dashboard?.laboratorium?.total_laboratorium_ralan ?? 0}
-            icon={<FlaskConical />}
-            variant="lab"
-          />
-          <PasienCard
-            title="Lab Rawat Inap"
-            value={dashboard?.laboratorium?.total_laboratorium_ranap ?? 0}
-            icon={<FlaskConical />}
-            variant="lab"
-          />
-          <PasienCard
-            title="Patologi Klinik"
-            value={dashboard?.laboratorium?.total_laboratorium_pk ?? 0}
-            icon={<FlaskConical />}
-            variant="lab"
-          />
-          <PasienCard
-            title="Patologi Anatomi"
-            value={dashboard?.laboratorium?.total_laboratorium_pa ?? 0}
-            icon={<Microscope />}
-            variant="lab"
-          />
-          <PasienCard
-            title="Mikrobiologi"
-            value={dashboard?.laboratorium?.total_laboratorium_mb ?? 0}
-            icon={<Microscope />}
-            variant="lab"
-          />
+        <div className="ds-table-wrap">
+          <table className="ds-table">
+            <thead>
+              <tr>
+                <th scope="col">Laboratorium</th>
+                <th scope="col" className="col-bar">Dibanding yang tersibuk</th>
+                <th scope="col" className="col-num">Jumlah</th>
+              </tr>
+            </thead>
+            <tbody>
+              {labRows.map(({ field, title, total }) => (
+                <tr key={field} className={total === 0 ? "is-idle" : ""}>
+                  <th scope="row">{title}</th>
+                  <td className="col-bar">
+                    <span className="ds-bar" aria-hidden="true">
+                      <span style={{ width: `${labMax ? (total / labMax) * 100 : 0}%` }} />
+                    </span>
+                  </td>
+                  <td className="col-num">{total.toLocaleString("id-ID")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
       {/* ===== POLIKLINIK ===== */}
       <section className="dashboard-section">
-        <div className="section-heading-row">
-          <div>
-            <h2 className="section-title">Poliklinik</h2>
-            <p className="section-description">
-              Total kunjungan hari ini di setiap poliklinik.
-            </p>
-          </div>
-
-          <div className="poli-tools">
-            <div className="poli-summary">
-              <span>{poliRows.length} Poli</span>
-              <span>{poliActiveCount} Aktif</span>
-              <span>{poliGrandTotal} Kunjungan</span>
-            </div>
-
+        <SectionHead
+          title="Poliklinik"
+          description={`${poliActiveCount} dari ${poliRows.length} poli ada kunjungan · total ${poliGrandTotal.toLocaleString("id-ID")} kunjungan hari ini.`}
+          aside={
             <div className="poli-sort" role="group" aria-label="Urutkan poliklinik">
               <button
                 type="button"
@@ -449,33 +446,39 @@ export default function DashboardPage() {
                 Urutan asli
               </button>
             </div>
-          </div>
+          }
+        />
+
+        <div className="ds-table-wrap">
+          <table className="ds-table">
+            <thead>
+              <tr>
+                <th scope="col">Poliklinik</th>
+                <th scope="col" className="col-bar">Dibanding yang tersibuk</th>
+                <th scope="col" className="col-num">Kunjungan</th>
+                <th scope="col" className="col-num col-share">Porsi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {poliSorted.map(({ key, title, total }) => (
+                <tr key={key} className={total === 0 ? "is-idle" : ""}>
+                  <th scope="row">{title}</th>
+                  <td className="col-bar">
+                    <span className="ds-bar" aria-hidden="true">
+                      <span
+                        style={{
+                          width: `${poliMax ? Math.max((total / poliMax) * 100, total > 0 ? 3 : 0) : 0}%`,
+                        }}
+                      />
+                    </span>
+                  </td>
+                  <td className="col-num">{total.toLocaleString("id-ID")}</td>
+                  <td className="col-num col-share">{toPercent(total, poliGrandTotal)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-
-        <ul className="poli-rank">
-          {poliSorted.map(({ key, title, icon: Icon, total }) => {
-            const pct = poliMax ? Math.max((total / poliMax) * 100, total > 0 ? 3 : 0) : 0;
-
-            return (
-              <li key={key} className={`poli-rank-item ${total === 0 ? "is-idle" : ""}`}>
-                <span className="poli-icon">
-                  <Icon size={16} />
-                </span>
-
-                <div className="poli-rank-body">
-                  <span className="poli-rank-name" title={title}>
-                    {title}
-                  </span>
-                  <span className="poli-rank-bar" aria-hidden="true">
-                    <span style={{ width: `${pct}%` }} />
-                  </span>
-                </div>
-
-                <span className="poli-rank-total">{total}</span>
-              </li>
-            );
-          })}
-        </ul>
       </section>
     </div>
   );

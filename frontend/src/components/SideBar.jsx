@@ -2,13 +2,9 @@ import { NavLink } from "react-router-dom";
 
 import {
   LayoutDashboard,
-  // Users,
-  // Ambulance,
-  // Bed,
+  Bed,
   Cross,
-  // ClipboardCheck,
-  // BedSingle,
-  // UserRoundCog,
+  Briefcase
 } from "lucide-react";
 
 import "../styles/Sidebar.css";
@@ -22,8 +18,8 @@ export default function Sidebar() {
         </div>
 
         <div className="sidebar-logo-text">
-          <strong>RSU. Tumpaan</strong>
-          <span>Medical Center</span>
+          <strong>RSU. Tumpaan Medical Center</strong>
+          <span><i>Live for a better life</i></span>
         </div>
       </div>
 
@@ -35,11 +31,11 @@ export default function Sidebar() {
           <span>Dashboard</span>
         </NavLink>
         <NavLink to="/bed">
-          <LayoutDashboard />
+          <Bed />
           <span>Bed</span>
         </NavLink>
         <NavLink to="/poli">
-          <LayoutDashboard />
+          <Briefcase />
           <span>PoliKlinik</span>
         </NavLink>
       </nav>

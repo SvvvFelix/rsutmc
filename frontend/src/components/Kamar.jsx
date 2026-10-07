@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Bed, CalendarClock, RefreshCw, Sparkles, Wrench } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AlertTriangle, CalendarClock, RefreshCw, Sparkles, Wrench } from "lucide-react";
 
 import axiosInstance from "../utils/axiosInstance";
 import "../styles/Kamar.css";
@@ -11,25 +11,16 @@ import "../styles/Kamar.css";
 const REFRESH_INTERVAL_MS = 30_000;
 const KELAS_ORDER = ["Kelas 1", "Kelas 2", "Kelas 3", "Kelas VIP"];
 
-// Occupancy thresholds used to color-code each room card.
-const OCCUPANCY_WARNING_RATIO = 0.3; // <= 30% tersedia -> warning
+// Rasio kamar kosong (<=) yang dianggap "Terbatas".
+const OCCUPANCY_WARNING_RATIO = 0.3;
 
-// One accent per kelas so the ward groups are scannable at a glance.
-// Unmapped / custom kelas names fall back to "slate".
+// Warna aksen per kelas. Kelas lain otomatis "slate".
 const KELAS_ACCENT = {
   "Kelas 1": "blue",
   "Kelas 2": "teal",
   "Kelas 3": "amber",
   "Kelas VIP": "violet",
 };
-
-// Above this bed count a ward's bed-map switches from individual dots
-// to a compact ratio + bar, so one huge ward doesn't dominate the grid.
-const BED_DOT_DISPLAY_LIMIT = 28;
-
-// Gauge geometry (SVG circle, radius in viewBox units).
-const GAUGE_RADIUS = 46;
-const GAUGE_CIRCUMFERENCE = 2 * Math.PI * GAUGE_RADIUS;
 
 // Default untuk `status_kamar` bila backend tidak mengirimnya.
 const EMPTY_STATUS_KAMAR = {
@@ -39,12 +30,18 @@ const EMPTY_STATUS_KAMAR = {
   message: [],
 };
 
-// Konfigurasi kartu status kamar (urutan sama dengan `message[]` dari backend).
+// Urutan sama dengan `message[]` dari backend.
 const STATUS_ITEMS = [
   { key: "kamar_dibersihkan", label: "Dibersihkan", icon: Sparkles, tone: "teal" },
   { key: "kamar_dibooking", label: "Dibooking", icon: CalendarClock, tone: "blue" },
   { key: "kamar_diperbaiki", label: "Diperbaiki", icon: Wrench, tone: "amber" },
 ];
+
+const WARD_STATUS_LABEL = {
+  normal: "Tersedia",
+  warning: "Terbatas",
+  critical: "Penuh",
+};
 
 /* =========================================================
  * HELPERS
@@ -54,7 +51,7 @@ function getAlertSeverity(message) {
   return message?.toLowerCase().includes("penuh") ? "critical" : "warning";
 }
 
-function getOccupancyStatus(tersedia, total) {
+function getWardStatus(tersedia, total) {
   if (!total) return "normal";
 
   const ratio = tersedia / total;
@@ -65,102 +62,178 @@ function getOccupancyStatus(tersedia, total) {
   return "normal";
 }
 
+function getTotalStatus(percent) {
+  if (percent >= 90) return "critical";
+  if (percent >= 70) return "warning";
+  return "normal";
+}
+
 function getKelasAccent(kelas) {
   return KELAS_ACCENT[kelas] ?? "slate";
+}
+
+function toPercent(part, total) {
+  return total > 0 ? Math.round((part / total) * 100) : 0;
+}
+
+function formatTime(date) {
+  return date.toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
 }
 
 /* =========================================================
  * SUBCOMPONENTS
  * ========================================================= */
 
-function OccupancyGauge({ percent }) {
-  const clamped = Math.min(100, Math.max(0, percent));
-  const offset = GAUGE_CIRCUMFERENCE * (1 - clamped / 100);
-  const status = clamped >= 90 ? "critical" : clamped >= 70 ? "warning" : "normal";
+/** Ringkasan seluruh rumah sakit: satu angka utama + satu bar + rincian. */
+function Overview({ summary, okupansi }) {
+  const status = getTotalStatus(okupansi);
 
   return (
-    <div className={`kamar-gauge kamar-gauge-${status}`}>
-      <svg viewBox="0 0 120 120" className="kamar-gauge-svg">
-        <circle className="kamar-gauge-track" cx="60" cy="60" r={GAUGE_RADIUS} />
-        <circle
-          className="kamar-gauge-value"
-          cx="60"
-          cy="60"
-          r={GAUGE_RADIUS}
-          strokeDasharray={GAUGE_CIRCUMFERENCE}
-          strokeDashoffset={offset}
-        />
-      </svg>
+    <div className="kamar-overview">
+      <div className="kamar-overview-main">
+        <span className="kamar-overview-label">Kamar kosong saat ini</span>
 
-      <div className="kamar-gauge-label">
-        <strong>{clamped}%</strong>
-        <span>Okupansi</span>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Renders each bed in a ward as an individual dot — filled/muted for
- * occupied, outlined and glowing teal for available — so the shape a
- * ward is in reads instantly, the way a real bed board would.
- * Falls back to a compact ratio for very large wards.
- */
-function BedMap({ total, tersedia }) {
-  if (total > BED_DOT_DISPLAY_LIMIT) {
-    const persen = total > 0 ? Math.round(((total - tersedia) / total) * 100) : 0;
-
-    return (
-      <div className="kamar-bed-fallback">
-        <div className="kamar-bed-fallback-track">
-          <div className="kamar-bed-fallback-fill" style={{ width: `${persen}%` }} />
+        <div className="kamar-overview-figure">
+          <strong>{summary.tersedia}</strong>
+          <span>dari {summary.total} kamar</span>
         </div>
+
+        <div
+          className={`kamar-meter is-${status}`}
+          role="img"
+          aria-label={`Okupansi ${okupansi} persen`}
+        >
+          <div className="kamar-meter-fill" style={{ width: `${okupansi}%` }} />
+        </div>
+
+        <span className="kamar-overview-caption">Okupansi {okupansi}%</span>
       </div>
-    );
-  }
 
-  const beds = Array.from({ length: total }, (_, index) => index < total - tersedia);
-
-  return (
-    <div className="kamar-bed-map" role="img" aria-label={`${tersedia} dari ${total} tempat tidur tersedia`}>
-      {beds.map((isOccupied, index) => (
-        <span key={index} className={`kamar-bed-dot ${isOccupied ? "is-occupied" : "is-available"}`} />
-      ))}
+      <dl className="kamar-overview-facts">
+        <div>
+          <dt>Total kamar</dt>
+          <dd>{summary.total}</dd>
+        </div>
+        <div>
+          <dt>Terisi</dt>
+          <dd>{summary.terisi}</dd>
+        </div>
+        <div className="is-available">
+          <dt>Kosong</dt>
+          <dd>{summary.tersedia}</dd>
+        </div>
+      </dl>
     </div>
   );
 }
 
 /**
- * Ringkasan status operasional kamar (dibersihkan / dibooking / diperbaiki).
- * Kartu menyala (is-active) hanya bila jumlahnya > 0; teks penjelas
- * diambil dari `status_kamar.message[]` sesuai urutan item.
+ * Status operasional kamar (dibersihkan / dibooking / diperbaiki).
+ * Baris menyala hanya bila jumlahnya > 0; catatan dari `status_kamar.message[]`.
  */
 function StatusKamar({ status }) {
   return (
-    <div className="kamar-status-grid">
-      {STATUS_ITEMS.map(({ key, label, icon: Icon, tone }, index) => {
-        const value = Number(status[key]) || 0;
-        const note = status.message?.[index];
+    <div className="kamar-ops">
+      <h3 className="kamar-ops-title">Kamar belum siap pakai</h3>
 
-        return (
-          <div
-            key={key}
-            className={`kamar-status-card tone-${tone} ${value > 0 ? "is-active" : ""}`}
-          >
-            <div className="kamar-status-icon">
-              <Icon size={16} />
-            </div>
+      <ul className="kamar-ops-list">
+        {STATUS_ITEMS.map(({ key, label, icon: Icon, tone }, index) => {
+          const value = Number(status[key]) || 0;
+          const note = status.message?.[index];
 
-            <div className="kamar-status-body">
-              <span className="kamar-status-label">{label}</span>
-              {note && <p className="kamar-status-note">{note}</p>}
-            </div>
+          return (
+            <li key={key} className={`kamar-ops-item tone-${tone} ${value > 0 ? "is-active" : ""}`}>
+              <Icon size={16} aria-hidden="true" />
 
-            <strong className="kamar-status-value">{value}</strong>
-          </div>
-        );
-      })}
+              <div className="kamar-ops-text">
+                <span>{label}</span>
+                {note && <p>{note}</p>}
+              </div>
+
+              <strong>{value}</strong>
+            </li>
+          );
+        })}
+      </ul>
     </div>
+  );
+}
+
+function WardTable({ kelas, rows }) {
+  const accent = getKelasAccent(kelas);
+
+  const totals = rows.reduce(
+    (acc, row) => {
+      acc.total += Number(row.total_kamar) || 0;
+      acc.tersedia += Number(row.kamar_tersedia) || 0;
+      return acc;
+    },
+    { total: 0, tersedia: 0 }
+  );
+
+  return (
+    <section className={`kamar-group kamar-group-${accent}`} aria-label={kelas}>
+      <header className="kamar-group-header">
+        <h3 className="kamar-group-title">{kelas}</h3>
+        <p className="kamar-group-summary">
+          <strong>{totals.tersedia}</strong> kosong dari {totals.total} kamar · {rows.length} bangsal
+        </p>
+      </header>
+
+      <div className="kamar-table-wrap">
+        <table className="kamar-table">
+          <thead>
+            <tr>
+              <th scope="col">Bangsal</th>
+              <th scope="col" className="col-bar">Okupansi</th>
+              <th scope="col" className="col-num col-terisi">Terisi</th>
+              <th scope="col" className="col-num">Kosong</th>
+              <th scope="col" className="col-status">Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {rows.map((row) => {
+              const total = Number(row.total_kamar) || 0;
+              const tersedia = Number(row.kamar_tersedia) || 0;
+              const terisi = Number(row.kamar_terisi) || 0;
+              const status = getWardStatus(tersedia, total);
+              const percent = toPercent(terisi, total);
+
+              return (
+                <tr key={row.kd_bangsal} className={`is-${status}`}>
+                  <th scope="row" className="kamar-ward-name">{row.kd_bangsal}</th>
+
+                  <td className="col-bar">
+                    <div className="kamar-bar">
+                      <div className="kamar-bar-track" role="img" aria-label={`Terisi ${percent} persen`}>
+                        <div className="kamar-bar-fill" style={{ width: `${percent}%` }} />
+                      </div>
+                      <span>{percent}%</span>
+                    </div>
+                  </td>
+
+                  <td className="col-num col-terisi">{terisi}</td>
+
+                  <td className="col-num kamar-free">
+                    {tersedia}
+                    <small>/{total}</small>
+                  </td>
+
+                  <td className="col-status">
+                    <span className={`kamar-pill is-${status}`}>{WARD_STATUS_LABEL[status]}</span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 
@@ -176,12 +249,17 @@ export default function Kamar() {
   const [error, setError] = useState("");
   const [connected, setConnected] = useState(true);
   const [fetching, setFetching] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState(null);
+
+  // Ref dipakai sebagai penjaga agar fetchKamar stabil dan interval tidak ter-reset.
+  const fetchingRef = useRef(false);
 
   /* ---------- data fetching ---------- */
 
   const fetchKamar = useCallback(async () => {
-    if (fetching) return;
+    if (fetchingRef.current) return;
 
+    fetchingRef.current = true;
     setFetching(true);
 
     try {
@@ -197,6 +275,7 @@ export default function Kamar() {
       setKamar(ketersediaan?.kamar_tersedia ?? []);
       setAlert(ketersediaan?.alert ?? []);
       setStatusKamar({ ...EMPTY_STATUS_KAMAR, ...(payload?.status_kamar ?? {}) });
+      setLastUpdated(new Date());
       setConnected(true);
       setError("");
     } catch (err) {
@@ -205,10 +284,11 @@ export default function Kamar() {
       setConnected(false);
       setError(!navigator.onLine ? "Internet terputus" : "Koneksi ke server terputus");
     } finally {
+      fetchingRef.current = false;
       setLoading(false);
       setFetching(false);
     }
-  }, [fetching]);
+  }, []);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -251,7 +331,7 @@ export default function Kamar() {
     );
   }, [kamar]);
 
-  const okupansi = summary.total > 0 ? Math.round((summary.terisi / summary.total) * 100) : 0;
+  const okupansi = toPercent(summary.terisi, summary.total);
 
   const groupedByKelas = useMemo(() => {
     const groups = {};
@@ -273,26 +353,16 @@ export default function Kamar() {
 
   if (loading && kamar.length === 0) {
     return (
-      <section className="dashboard-section kamar-section">
+      <section className="dashboard-section kamar-section" aria-busy="true">
         <div className="kamar-heading">
           <div>
-            <span className="kamar-eyebrow">Rawat Inap</span>
             <h2 className="kamar-title">Ketersediaan Tempat Tidur</h2>
-            <p className="kamar-description">Memuat data kamar dan tempat tidur...</p>
+            <p className="kamar-description">Memuat data kamar...</p>
           </div>
         </div>
 
-        <div className="kamar-hero kamar-hero-skeleton">
-          <div className="kamar-skeleton-icon kamar-gauge-skeleton" />
-          <div className="kamar-hero-stats">
-            {[0, 1, 2].map((item) => (
-              <div key={item} className="kamar-hero-stat">
-                <div className="kamar-skeleton-label" />
-                <div className="kamar-skeleton-value" />
-              </div>
-            ))}
-          </div>
-        </div>
+        <div className="kamar-skeleton kamar-skeleton-overview" />
+        <div className="kamar-skeleton kamar-skeleton-table" />
       </section>
     );
   }
@@ -302,64 +372,36 @@ export default function Kamar() {
   return (
     <section className="dashboard-section kamar-section">
       {!connected && (
-        <div className="kamar-connection-error">
+        <div className="kamar-connection-error" role="status">
           <span className="kamar-connection-dot" />
-          <span>{error}</span>
+          <span>{error}. Data yang tampil adalah data terakhir yang berhasil dimuat.</span>
         </div>
       )}
 
       {/* ===== HEADER ===== */}
       <div className="kamar-heading">
         <div>
-          <span className="kamar-eyebrow">Rawat Inap</span>
           <h2 className="kamar-title">Ketersediaan Tempat Tidur</h2>
           <p className="kamar-description">
-            Kapasitas kamar per kelas dan bangsal, diperbarui otomatis setiap 30 detik
+            Rawat inap · {kamar.length} bangsal · diperbarui otomatis tiap 30 detik
           </p>
         </div>
 
         <div className="kamar-heading-actions">
-          <div className="kamar-count-badge">
-            <Bed size={14} />
-            <span>{kamar.length} Bangsal</span>
-          </div>
+          {lastUpdated && <span className="kamar-updated">Update {formatTime(lastUpdated)}</span>}
 
           <button
             type="button"
             className={`kamar-refresh ${fetching ? "is-loading" : ""}`}
             onClick={fetchKamar}
             disabled={fetching}
-            aria-label="Refresh kamar"
+            aria-label="Muat ulang data kamar"
           >
-            <RefreshCw size={16} />
+            <RefreshCw size={15} />
+            <span>Muat ulang</span>
           </button>
         </div>
       </div>
-
-      {/* ===== OCCUPANCY HERO ===== */}
-      <div className="kamar-hero">
-        <OccupancyGauge percent={okupansi} />
-
-        <div className="kamar-hero-stats">
-          <div className="kamar-hero-stat">
-            <span className="kamar-hero-stat-label">Total Kamar</span>
-            <strong className="kamar-hero-stat-value">{summary.total}</strong>
-          </div>
-
-          <div className="kamar-hero-stat is-success">
-            <span className="kamar-hero-stat-label">Tersedia</span>
-            <strong className="kamar-hero-stat-value">{summary.tersedia}</strong>
-          </div>
-
-          <div className="kamar-hero-stat is-muted">
-            <span className="kamar-hero-stat-label">Terisi</span>
-            <strong className="kamar-hero-stat-value">{summary.terisi}</strong>
-          </div>
-        </div>
-      </div>
-
-      {/* ===== STATUS KAMAR (dibersihkan / dibooking / diperbaiki) ===== */}
-      <StatusKamar status={statusKamar} />
 
       {/* ===== ALERTS ===== */}
       {alert.length > 0 && (
@@ -373,68 +415,31 @@ export default function Kamar() {
                 className={`kamar-alert ${severity === "critical" ? "is-critical" : "is-warning"}`}
                 role="alert"
               >
-                <div className="kamar-alert-icon">
-                  <AlertTriangle size={17} />
-                </div>
+                <AlertTriangle size={16} aria-hidden="true" />
 
-                <div className="kamar-alert-content">
-                  <span>
-                    {severity === "critical" ? "KAMAR PENUH" : "KAMAR TERBATAS"}
-                    {item.kelas ? ` · ${item.kelas}` : ""}
-                  </span>
-                  <p>{item.message}</p>
-                </div>
-
-                <div className="kamar-alert-indicator" />
+                <p>
+                  <strong>
+                    {severity === "critical" ? "Kamar penuh" : "Kamar terbatas"}
+                    {item.kelas ? ` (${item.kelas})` : ""}
+                  </strong>
+                  {item.message}
+                </p>
               </div>
             );
           })}
         </div>
       )}
 
-      {/* ===== WARDS GROUPED BY KELAS ===== */}
-      {groupedByKelas.map(({ kelas, rows }) => {
-        const accent = getKelasAccent(kelas);
+      {/* ===== RINGKASAN + STATUS ===== */}
+      <div className="kamar-top">
+        <Overview summary={summary} okupansi={okupansi} />
+        <StatusKamar status={statusKamar} />
+      </div>
 
-        return (
-          <div className={`kamar-group kamar-group-${accent}`} key={kelas}>
-            <div className="kamar-group-header">
-              <span className="kamar-group-swatch" />
-              <span className="kamar-group-title">{kelas}</span>
-              <span className="kamar-group-count">{rows.length} Bangsal</span>
-            </div>
-
-            <div className="kamar-detail-grid">
-              {rows.map((row) => {
-                const status = getOccupancyStatus(row.kamar_tersedia, row.total_kamar);
-
-                return (
-                  <div className={`kamar-card kamar-card-${status}`} key={row.kd_bangsal}>
-                    <div className="kamar-card-header">
-                      <span className="kamar-card-name">{row.kd_bangsal}</span>
-
-                      <span className={`kamar-status-chip is-${status}`}>
-                        {row.kamar_tersedia}/{row.total_kamar}
-                      </span>
-                    </div>
-
-                    <BedMap total={row.total_kamar} tersedia={row.kamar_tersedia} />
-
-                    <div className="kamar-card-footer">
-                      <span>
-                        <span className="kamar-legend-dot is-occupied" /> {row.kamar_terisi} terisi
-                      </span>
-                      <span>
-                        <span className="kamar-legend-dot is-available" /> {row.kamar_tersedia} kosong
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
+      {/* ===== BANGSAL PER KELAS ===== */}
+      {groupedByKelas.map(({ kelas, rows }) => (
+        <WardTable key={kelas} kelas={kelas} rows={rows} />
+      ))}
     </section>
   );
 }
