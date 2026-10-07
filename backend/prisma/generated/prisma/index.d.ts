@@ -44,6 +44,11 @@ export type PeriksaLab = $Result.DefaultSelection<Prisma.$PeriksaLabPayload>
  */
 export type Petugas = $Result.DefaultSelection<Prisma.$PetugasPayload>
 /**
+ * Model Poliklinik
+ * 
+ */
+export type Poliklinik = $Result.DefaultSelection<Prisma.$PoliklinikPayload>
+/**
  * Model RegPeriksa
  * 
  */
@@ -174,6 +179,14 @@ export const StatusPetugas: {
 export type StatusPetugas = (typeof StatusPetugas)[keyof typeof StatusPetugas]
 
 
+export const PoliklinikStatus: {
+  NONAKTIF: 'NONAKTIF',
+  AKTIF: 'AKTIF'
+};
+
+export type PoliklinikStatus = (typeof PoliklinikStatus)[keyof typeof PoliklinikStatus]
+
+
 export const StatusRegPeriksa: {
   Belum: 'Belum',
   Sudah: 'Sudah',
@@ -278,6 +291,10 @@ export const StatusNikah: typeof $Enums.StatusNikah
 export type StatusPetugas = $Enums.StatusPetugas
 
 export const StatusPetugas: typeof $Enums.StatusPetugas
+
+export type PoliklinikStatus = $Enums.PoliklinikStatus
+
+export const PoliklinikStatus: typeof $Enums.PoliklinikStatus
 
 export type StatusRegPeriksa = $Enums.StatusRegPeriksa
 
@@ -483,6 +500,16 @@ export class PrismaClient<
     * ```
     */
   get petugas(): Prisma.PetugasDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.poliklinik`: Exposes CRUD operations for the **Poliklinik** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Polikliniks
+    * const polikliniks = await prisma.poliklinik.findMany()
+    * ```
+    */
+  get poliklinik(): Prisma.PoliklinikDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.regPeriksa`: Exposes CRUD operations for the **RegPeriksa** model.
@@ -933,6 +960,7 @@ export namespace Prisma {
     Kamar: 'Kamar',
     PeriksaLab: 'PeriksaLab',
     Petugas: 'Petugas',
+    Poliklinik: 'Poliklinik',
     RegPeriksa: 'RegPeriksa'
   };
 
@@ -949,7 +977,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "kamar" | "periksaLab" | "petugas" | "regPeriksa"
+      modelProps: "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "kamar" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1349,6 +1377,72 @@ export namespace Prisma {
           }
         }
       }
+      Poliklinik: {
+        payload: Prisma.$PoliklinikPayload<ExtArgs>
+        fields: Prisma.PoliklinikFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PoliklinikFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PoliklinikPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PoliklinikFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PoliklinikPayload>
+          }
+          findFirst: {
+            args: Prisma.PoliklinikFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PoliklinikPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PoliklinikFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PoliklinikPayload>
+          }
+          findMany: {
+            args: Prisma.PoliklinikFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PoliklinikPayload>[]
+          }
+          create: {
+            args: Prisma.PoliklinikCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PoliklinikPayload>
+          }
+          createMany: {
+            args: Prisma.PoliklinikCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PoliklinikDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PoliklinikPayload>
+          }
+          update: {
+            args: Prisma.PoliklinikUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PoliklinikPayload>
+          }
+          deleteMany: {
+            args: Prisma.PoliklinikDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PoliklinikUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PoliklinikUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PoliklinikPayload>
+          }
+          aggregate: {
+            args: Prisma.PoliklinikAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePoliklinik>
+          }
+          groupBy: {
+            args: Prisma.PoliklinikGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PoliklinikGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PoliklinikCountArgs<ExtArgs>
+            result: $Utils.Optional<PoliklinikCountAggregateOutputType> | number
+          }
+        }
+      }
       RegPeriksa: {
         payload: Prisma.$RegPeriksaPayload<ExtArgs>
         fields: Prisma.RegPeriksaFieldRefs
@@ -1529,6 +1623,7 @@ export namespace Prisma {
     kamar?: KamarOmit
     periksaLab?: PeriksaLabOmit
     petugas?: PetugasOmit
+    poliklinik?: PoliklinikOmit
     regPeriksa?: RegPeriksaOmit
   }
 
@@ -7535,6 +7630,931 @@ export namespace Prisma {
 
 
   /**
+   * Model Poliklinik
+   */
+
+  export type AggregatePoliklinik = {
+    _count: PoliklinikCountAggregateOutputType | null
+    _avg: PoliklinikAvgAggregateOutputType | null
+    _sum: PoliklinikSumAggregateOutputType | null
+    _min: PoliklinikMinAggregateOutputType | null
+    _max: PoliklinikMaxAggregateOutputType | null
+  }
+
+  export type PoliklinikAvgAggregateOutputType = {
+    registrasi: number | null
+    registrasilama: number | null
+  }
+
+  export type PoliklinikSumAggregateOutputType = {
+    registrasi: number | null
+    registrasilama: number | null
+  }
+
+  export type PoliklinikMinAggregateOutputType = {
+    kd_poli: string | null
+    nm_poli: string | null
+    registrasi: number | null
+    registrasilama: number | null
+    status: $Enums.PoliklinikStatus | null
+  }
+
+  export type PoliklinikMaxAggregateOutputType = {
+    kd_poli: string | null
+    nm_poli: string | null
+    registrasi: number | null
+    registrasilama: number | null
+    status: $Enums.PoliklinikStatus | null
+  }
+
+  export type PoliklinikCountAggregateOutputType = {
+    kd_poli: number
+    nm_poli: number
+    registrasi: number
+    registrasilama: number
+    status: number
+    _all: number
+  }
+
+
+  export type PoliklinikAvgAggregateInputType = {
+    registrasi?: true
+    registrasilama?: true
+  }
+
+  export type PoliklinikSumAggregateInputType = {
+    registrasi?: true
+    registrasilama?: true
+  }
+
+  export type PoliklinikMinAggregateInputType = {
+    kd_poli?: true
+    nm_poli?: true
+    registrasi?: true
+    registrasilama?: true
+    status?: true
+  }
+
+  export type PoliklinikMaxAggregateInputType = {
+    kd_poli?: true
+    nm_poli?: true
+    registrasi?: true
+    registrasilama?: true
+    status?: true
+  }
+
+  export type PoliklinikCountAggregateInputType = {
+    kd_poli?: true
+    nm_poli?: true
+    registrasi?: true
+    registrasilama?: true
+    status?: true
+    _all?: true
+  }
+
+  export type PoliklinikAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Poliklinik to aggregate.
+     */
+    where?: PoliklinikWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Polikliniks to fetch.
+     */
+    orderBy?: PoliklinikOrderByWithRelationInput | PoliklinikOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PoliklinikWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Polikliniks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Polikliniks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Polikliniks
+    **/
+    _count?: true | PoliklinikCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PoliklinikAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PoliklinikSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PoliklinikMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PoliklinikMaxAggregateInputType
+  }
+
+  export type GetPoliklinikAggregateType<T extends PoliklinikAggregateArgs> = {
+        [P in keyof T & keyof AggregatePoliklinik]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePoliklinik[P]>
+      : GetScalarType<T[P], AggregatePoliklinik[P]>
+  }
+
+
+
+
+  export type PoliklinikGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PoliklinikWhereInput
+    orderBy?: PoliklinikOrderByWithAggregationInput | PoliklinikOrderByWithAggregationInput[]
+    by: PoliklinikScalarFieldEnum[] | PoliklinikScalarFieldEnum
+    having?: PoliklinikScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PoliklinikCountAggregateInputType | true
+    _avg?: PoliklinikAvgAggregateInputType
+    _sum?: PoliklinikSumAggregateInputType
+    _min?: PoliklinikMinAggregateInputType
+    _max?: PoliklinikMaxAggregateInputType
+  }
+
+  export type PoliklinikGroupByOutputType = {
+    kd_poli: string
+    nm_poli: string
+    registrasi: number
+    registrasilama: number
+    status: $Enums.PoliklinikStatus
+    _count: PoliklinikCountAggregateOutputType | null
+    _avg: PoliklinikAvgAggregateOutputType | null
+    _sum: PoliklinikSumAggregateOutputType | null
+    _min: PoliklinikMinAggregateOutputType | null
+    _max: PoliklinikMaxAggregateOutputType | null
+  }
+
+  type GetPoliklinikGroupByPayload<T extends PoliklinikGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PoliklinikGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PoliklinikGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PoliklinikGroupByOutputType[P]>
+            : GetScalarType<T[P], PoliklinikGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PoliklinikSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    kd_poli?: boolean
+    nm_poli?: boolean
+    registrasi?: boolean
+    registrasilama?: boolean
+    status?: boolean
+  }, ExtArgs["result"]["poliklinik"]>
+
+
+
+  export type PoliklinikSelectScalar = {
+    kd_poli?: boolean
+    nm_poli?: boolean
+    registrasi?: boolean
+    registrasilama?: boolean
+    status?: boolean
+  }
+
+  export type PoliklinikOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"kd_poli" | "nm_poli" | "registrasi" | "registrasilama" | "status", ExtArgs["result"]["poliklinik"]>
+
+  export type $PoliklinikPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Poliklinik"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      kd_poli: string
+      nm_poli: string
+      registrasi: number
+      registrasilama: number
+      status: $Enums.PoliklinikStatus
+    }, ExtArgs["result"]["poliklinik"]>
+    composites: {}
+  }
+
+  type PoliklinikGetPayload<S extends boolean | null | undefined | PoliklinikDefaultArgs> = $Result.GetResult<Prisma.$PoliklinikPayload, S>
+
+  type PoliklinikCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PoliklinikFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PoliklinikCountAggregateInputType | true
+    }
+
+  export interface PoliklinikDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Poliklinik'], meta: { name: 'Poliklinik' } }
+    /**
+     * Find zero or one Poliklinik that matches the filter.
+     * @param {PoliklinikFindUniqueArgs} args - Arguments to find a Poliklinik
+     * @example
+     * // Get one Poliklinik
+     * const poliklinik = await prisma.poliklinik.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PoliklinikFindUniqueArgs>(args: SelectSubset<T, PoliklinikFindUniqueArgs<ExtArgs>>): Prisma__PoliklinikClient<$Result.GetResult<Prisma.$PoliklinikPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Poliklinik that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PoliklinikFindUniqueOrThrowArgs} args - Arguments to find a Poliklinik
+     * @example
+     * // Get one Poliklinik
+     * const poliklinik = await prisma.poliklinik.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PoliklinikFindUniqueOrThrowArgs>(args: SelectSubset<T, PoliklinikFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PoliklinikClient<$Result.GetResult<Prisma.$PoliklinikPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Poliklinik that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PoliklinikFindFirstArgs} args - Arguments to find a Poliklinik
+     * @example
+     * // Get one Poliklinik
+     * const poliklinik = await prisma.poliklinik.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PoliklinikFindFirstArgs>(args?: SelectSubset<T, PoliklinikFindFirstArgs<ExtArgs>>): Prisma__PoliklinikClient<$Result.GetResult<Prisma.$PoliklinikPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Poliklinik that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PoliklinikFindFirstOrThrowArgs} args - Arguments to find a Poliklinik
+     * @example
+     * // Get one Poliklinik
+     * const poliklinik = await prisma.poliklinik.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PoliklinikFindFirstOrThrowArgs>(args?: SelectSubset<T, PoliklinikFindFirstOrThrowArgs<ExtArgs>>): Prisma__PoliklinikClient<$Result.GetResult<Prisma.$PoliklinikPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Polikliniks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PoliklinikFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Polikliniks
+     * const polikliniks = await prisma.poliklinik.findMany()
+     * 
+     * // Get first 10 Polikliniks
+     * const polikliniks = await prisma.poliklinik.findMany({ take: 10 })
+     * 
+     * // Only select the `kd_poli`
+     * const poliklinikWithKd_poliOnly = await prisma.poliklinik.findMany({ select: { kd_poli: true } })
+     * 
+     */
+    findMany<T extends PoliklinikFindManyArgs>(args?: SelectSubset<T, PoliklinikFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PoliklinikPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Poliklinik.
+     * @param {PoliklinikCreateArgs} args - Arguments to create a Poliklinik.
+     * @example
+     * // Create one Poliklinik
+     * const Poliklinik = await prisma.poliklinik.create({
+     *   data: {
+     *     // ... data to create a Poliklinik
+     *   }
+     * })
+     * 
+     */
+    create<T extends PoliklinikCreateArgs>(args: SelectSubset<T, PoliklinikCreateArgs<ExtArgs>>): Prisma__PoliklinikClient<$Result.GetResult<Prisma.$PoliklinikPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Polikliniks.
+     * @param {PoliklinikCreateManyArgs} args - Arguments to create many Polikliniks.
+     * @example
+     * // Create many Polikliniks
+     * const poliklinik = await prisma.poliklinik.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PoliklinikCreateManyArgs>(args?: SelectSubset<T, PoliklinikCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Poliklinik.
+     * @param {PoliklinikDeleteArgs} args - Arguments to delete one Poliklinik.
+     * @example
+     * // Delete one Poliklinik
+     * const Poliklinik = await prisma.poliklinik.delete({
+     *   where: {
+     *     // ... filter to delete one Poliklinik
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PoliklinikDeleteArgs>(args: SelectSubset<T, PoliklinikDeleteArgs<ExtArgs>>): Prisma__PoliklinikClient<$Result.GetResult<Prisma.$PoliklinikPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Poliklinik.
+     * @param {PoliklinikUpdateArgs} args - Arguments to update one Poliklinik.
+     * @example
+     * // Update one Poliklinik
+     * const poliklinik = await prisma.poliklinik.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PoliklinikUpdateArgs>(args: SelectSubset<T, PoliklinikUpdateArgs<ExtArgs>>): Prisma__PoliklinikClient<$Result.GetResult<Prisma.$PoliklinikPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Polikliniks.
+     * @param {PoliklinikDeleteManyArgs} args - Arguments to filter Polikliniks to delete.
+     * @example
+     * // Delete a few Polikliniks
+     * const { count } = await prisma.poliklinik.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PoliklinikDeleteManyArgs>(args?: SelectSubset<T, PoliklinikDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Polikliniks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PoliklinikUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Polikliniks
+     * const poliklinik = await prisma.poliklinik.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PoliklinikUpdateManyArgs>(args: SelectSubset<T, PoliklinikUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Poliklinik.
+     * @param {PoliklinikUpsertArgs} args - Arguments to update or create a Poliklinik.
+     * @example
+     * // Update or create a Poliklinik
+     * const poliklinik = await prisma.poliklinik.upsert({
+     *   create: {
+     *     // ... data to create a Poliklinik
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Poliklinik we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PoliklinikUpsertArgs>(args: SelectSubset<T, PoliklinikUpsertArgs<ExtArgs>>): Prisma__PoliklinikClient<$Result.GetResult<Prisma.$PoliklinikPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Polikliniks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PoliklinikCountArgs} args - Arguments to filter Polikliniks to count.
+     * @example
+     * // Count the number of Polikliniks
+     * const count = await prisma.poliklinik.count({
+     *   where: {
+     *     // ... the filter for the Polikliniks we want to count
+     *   }
+     * })
+    **/
+    count<T extends PoliklinikCountArgs>(
+      args?: Subset<T, PoliklinikCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PoliklinikCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Poliklinik.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PoliklinikAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PoliklinikAggregateArgs>(args: Subset<T, PoliklinikAggregateArgs>): Prisma.PrismaPromise<GetPoliklinikAggregateType<T>>
+
+    /**
+     * Group by Poliklinik.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PoliklinikGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PoliklinikGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PoliklinikGroupByArgs['orderBy'] }
+        : { orderBy?: PoliklinikGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PoliklinikGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPoliklinikGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Poliklinik model
+   */
+  readonly fields: PoliklinikFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Poliklinik.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PoliklinikClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Poliklinik model
+   */
+  interface PoliklinikFieldRefs {
+    readonly kd_poli: FieldRef<"Poliklinik", 'String'>
+    readonly nm_poli: FieldRef<"Poliklinik", 'String'>
+    readonly registrasi: FieldRef<"Poliklinik", 'Float'>
+    readonly registrasilama: FieldRef<"Poliklinik", 'Float'>
+    readonly status: FieldRef<"Poliklinik", 'PoliklinikStatus'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Poliklinik findUnique
+   */
+  export type PoliklinikFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+    /**
+     * Filter, which Poliklinik to fetch.
+     */
+    where: PoliklinikWhereUniqueInput
+  }
+
+  /**
+   * Poliklinik findUniqueOrThrow
+   */
+  export type PoliklinikFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+    /**
+     * Filter, which Poliklinik to fetch.
+     */
+    where: PoliklinikWhereUniqueInput
+  }
+
+  /**
+   * Poliklinik findFirst
+   */
+  export type PoliklinikFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+    /**
+     * Filter, which Poliklinik to fetch.
+     */
+    where?: PoliklinikWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Polikliniks to fetch.
+     */
+    orderBy?: PoliklinikOrderByWithRelationInput | PoliklinikOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Polikliniks.
+     */
+    cursor?: PoliklinikWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Polikliniks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Polikliniks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Polikliniks.
+     */
+    distinct?: PoliklinikScalarFieldEnum | PoliklinikScalarFieldEnum[]
+  }
+
+  /**
+   * Poliklinik findFirstOrThrow
+   */
+  export type PoliklinikFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+    /**
+     * Filter, which Poliklinik to fetch.
+     */
+    where?: PoliklinikWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Polikliniks to fetch.
+     */
+    orderBy?: PoliklinikOrderByWithRelationInput | PoliklinikOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Polikliniks.
+     */
+    cursor?: PoliklinikWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Polikliniks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Polikliniks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Polikliniks.
+     */
+    distinct?: PoliklinikScalarFieldEnum | PoliklinikScalarFieldEnum[]
+  }
+
+  /**
+   * Poliklinik findMany
+   */
+  export type PoliklinikFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+    /**
+     * Filter, which Polikliniks to fetch.
+     */
+    where?: PoliklinikWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Polikliniks to fetch.
+     */
+    orderBy?: PoliklinikOrderByWithRelationInput | PoliklinikOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Polikliniks.
+     */
+    cursor?: PoliklinikWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Polikliniks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Polikliniks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Polikliniks.
+     */
+    distinct?: PoliklinikScalarFieldEnum | PoliklinikScalarFieldEnum[]
+  }
+
+  /**
+   * Poliklinik create
+   */
+  export type PoliklinikCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Poliklinik.
+     */
+    data: XOR<PoliklinikCreateInput, PoliklinikUncheckedCreateInput>
+  }
+
+  /**
+   * Poliklinik createMany
+   */
+  export type PoliklinikCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Polikliniks.
+     */
+    data: PoliklinikCreateManyInput | PoliklinikCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Poliklinik update
+   */
+  export type PoliklinikUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Poliklinik.
+     */
+    data: XOR<PoliklinikUpdateInput, PoliklinikUncheckedUpdateInput>
+    /**
+     * Choose, which Poliklinik to update.
+     */
+    where: PoliklinikWhereUniqueInput
+  }
+
+  /**
+   * Poliklinik updateMany
+   */
+  export type PoliklinikUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Polikliniks.
+     */
+    data: XOR<PoliklinikUpdateManyMutationInput, PoliklinikUncheckedUpdateManyInput>
+    /**
+     * Filter which Polikliniks to update
+     */
+    where?: PoliklinikWhereInput
+    /**
+     * Limit how many Polikliniks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Poliklinik upsert
+   */
+  export type PoliklinikUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Poliklinik to update in case it exists.
+     */
+    where: PoliklinikWhereUniqueInput
+    /**
+     * In case the Poliklinik found by the `where` argument doesn't exist, create a new Poliklinik with this data.
+     */
+    create: XOR<PoliklinikCreateInput, PoliklinikUncheckedCreateInput>
+    /**
+     * In case the Poliklinik was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PoliklinikUpdateInput, PoliklinikUncheckedUpdateInput>
+  }
+
+  /**
+   * Poliklinik delete
+   */
+  export type PoliklinikDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+    /**
+     * Filter which Poliklinik to delete.
+     */
+    where: PoliklinikWhereUniqueInput
+  }
+
+  /**
+   * Poliklinik deleteMany
+   */
+  export type PoliklinikDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Polikliniks to delete
+     */
+    where?: PoliklinikWhereInput
+    /**
+     * Limit how many Polikliniks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Poliklinik without action
+   */
+  export type PoliklinikDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Poliklinik
+     */
+    select?: PoliklinikSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Poliklinik
+     */
+    omit?: PoliklinikOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model RegPeriksa
    */
 
@@ -8821,6 +9841,17 @@ export namespace Prisma {
   export type PetugasScalarFieldEnum = (typeof PetugasScalarFieldEnum)[keyof typeof PetugasScalarFieldEnum]
 
 
+  export const PoliklinikScalarFieldEnum: {
+    kd_poli: 'kd_poli',
+    nm_poli: 'nm_poli',
+    registrasi: 'registrasi',
+    registrasilama: 'registrasilama',
+    status: 'status'
+  };
+
+  export type PoliklinikScalarFieldEnum = (typeof PoliklinikScalarFieldEnum)[keyof typeof PoliklinikScalarFieldEnum]
+
+
   export const RegPeriksaScalarFieldEnum: {
     no_reg: 'no_reg',
     no_rawat: 'no_rawat',
@@ -8924,6 +9955,14 @@ export namespace Prisma {
   };
 
   export type PetugasOrderByRelevanceFieldEnum = (typeof PetugasOrderByRelevanceFieldEnum)[keyof typeof PetugasOrderByRelevanceFieldEnum]
+
+
+  export const PoliklinikOrderByRelevanceFieldEnum: {
+    kd_poli: 'kd_poli',
+    nm_poli: 'nm_poli'
+  };
+
+  export type PoliklinikOrderByRelevanceFieldEnum = (typeof PoliklinikOrderByRelevanceFieldEnum)[keyof typeof PoliklinikOrderByRelevanceFieldEnum]
 
 
   export const RegPeriksaOrderByRelevanceFieldEnum: {
@@ -9048,6 +10087,13 @@ export namespace Prisma {
    * Reference to a field of type 'StatusPetugas'
    */
   export type EnumStatusPetugasFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusPetugas'>
+    
+
+
+  /**
+   * Reference to a field of type 'PoliklinikStatus'
+   */
+  export type EnumPoliklinikStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PoliklinikStatus'>
     
 
 
@@ -9571,6 +10617,61 @@ export namespace Prisma {
     noTelp?: StringNullableWithAggregatesFilter<"Petugas"> | string | null
     email?: StringNullableWithAggregatesFilter<"Petugas"> | string | null
     status?: EnumStatusPetugasNullableWithAggregatesFilter<"Petugas"> | $Enums.StatusPetugas | null
+  }
+
+  export type PoliklinikWhereInput = {
+    AND?: PoliklinikWhereInput | PoliklinikWhereInput[]
+    OR?: PoliklinikWhereInput[]
+    NOT?: PoliklinikWhereInput | PoliklinikWhereInput[]
+    kd_poli?: StringFilter<"Poliklinik"> | string
+    nm_poli?: StringFilter<"Poliklinik"> | string
+    registrasi?: FloatFilter<"Poliklinik"> | number
+    registrasilama?: FloatFilter<"Poliklinik"> | number
+    status?: EnumPoliklinikStatusFilter<"Poliklinik"> | $Enums.PoliklinikStatus
+  }
+
+  export type PoliklinikOrderByWithRelationInput = {
+    kd_poli?: SortOrder
+    nm_poli?: SortOrder
+    registrasi?: SortOrder
+    registrasilama?: SortOrder
+    status?: SortOrder
+    _relevance?: PoliklinikOrderByRelevanceInput
+  }
+
+  export type PoliklinikWhereUniqueInput = Prisma.AtLeast<{
+    kd_poli?: string
+    AND?: PoliklinikWhereInput | PoliklinikWhereInput[]
+    OR?: PoliklinikWhereInput[]
+    NOT?: PoliklinikWhereInput | PoliklinikWhereInput[]
+    nm_poli?: StringFilter<"Poliklinik"> | string
+    registrasi?: FloatFilter<"Poliklinik"> | number
+    registrasilama?: FloatFilter<"Poliklinik"> | number
+    status?: EnumPoliklinikStatusFilter<"Poliklinik"> | $Enums.PoliklinikStatus
+  }, "kd_poli">
+
+  export type PoliklinikOrderByWithAggregationInput = {
+    kd_poli?: SortOrder
+    nm_poli?: SortOrder
+    registrasi?: SortOrder
+    registrasilama?: SortOrder
+    status?: SortOrder
+    _count?: PoliklinikCountOrderByAggregateInput
+    _avg?: PoliklinikAvgOrderByAggregateInput
+    _max?: PoliklinikMaxOrderByAggregateInput
+    _min?: PoliklinikMinOrderByAggregateInput
+    _sum?: PoliklinikSumOrderByAggregateInput
+  }
+
+  export type PoliklinikScalarWhereWithAggregatesInput = {
+    AND?: PoliklinikScalarWhereWithAggregatesInput | PoliklinikScalarWhereWithAggregatesInput[]
+    OR?: PoliklinikScalarWhereWithAggregatesInput[]
+    NOT?: PoliklinikScalarWhereWithAggregatesInput | PoliklinikScalarWhereWithAggregatesInput[]
+    kd_poli?: StringWithAggregatesFilter<"Poliklinik"> | string
+    nm_poli?: StringWithAggregatesFilter<"Poliklinik"> | string
+    registrasi?: FloatWithAggregatesFilter<"Poliklinik"> | number
+    registrasilama?: FloatWithAggregatesFilter<"Poliklinik"> | number
+    status?: EnumPoliklinikStatusWithAggregatesFilter<"Poliklinik"> | $Enums.PoliklinikStatus
   }
 
   export type RegPeriksaWhereInput = {
@@ -10225,6 +11326,62 @@ export namespace Prisma {
     noTelp?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableEnumStatusPetugasFieldUpdateOperationsInput | $Enums.StatusPetugas | null
+  }
+
+  export type PoliklinikCreateInput = {
+    kd_poli: string
+    nm_poli: string
+    registrasi: number
+    registrasilama: number
+    status: $Enums.PoliklinikStatus
+  }
+
+  export type PoliklinikUncheckedCreateInput = {
+    kd_poli: string
+    nm_poli: string
+    registrasi: number
+    registrasilama: number
+    status: $Enums.PoliklinikStatus
+  }
+
+  export type PoliklinikUpdateInput = {
+    kd_poli?: StringFieldUpdateOperationsInput | string
+    nm_poli?: StringFieldUpdateOperationsInput | string
+    registrasi?: FloatFieldUpdateOperationsInput | number
+    registrasilama?: FloatFieldUpdateOperationsInput | number
+    status?: EnumPoliklinikStatusFieldUpdateOperationsInput | $Enums.PoliklinikStatus
+  }
+
+  export type PoliklinikUncheckedUpdateInput = {
+    kd_poli?: StringFieldUpdateOperationsInput | string
+    nm_poli?: StringFieldUpdateOperationsInput | string
+    registrasi?: FloatFieldUpdateOperationsInput | number
+    registrasilama?: FloatFieldUpdateOperationsInput | number
+    status?: EnumPoliklinikStatusFieldUpdateOperationsInput | $Enums.PoliklinikStatus
+  }
+
+  export type PoliklinikCreateManyInput = {
+    kd_poli: string
+    nm_poli: string
+    registrasi: number
+    registrasilama: number
+    status: $Enums.PoliklinikStatus
+  }
+
+  export type PoliklinikUpdateManyMutationInput = {
+    kd_poli?: StringFieldUpdateOperationsInput | string
+    nm_poli?: StringFieldUpdateOperationsInput | string
+    registrasi?: FloatFieldUpdateOperationsInput | number
+    registrasilama?: FloatFieldUpdateOperationsInput | number
+    status?: EnumPoliklinikStatusFieldUpdateOperationsInput | $Enums.PoliklinikStatus
+  }
+
+  export type PoliklinikUncheckedUpdateManyInput = {
+    kd_poli?: StringFieldUpdateOperationsInput | string
+    nm_poli?: StringFieldUpdateOperationsInput | string
+    registrasi?: FloatFieldUpdateOperationsInput | number
+    registrasilama?: FloatFieldUpdateOperationsInput | number
+    status?: EnumPoliklinikStatusFieldUpdateOperationsInput | $Enums.PoliklinikStatus
   }
 
   export type RegPeriksaCreateInput = {
@@ -11101,6 +12258,63 @@ export namespace Prisma {
     _max?: NestedEnumStatusPetugasNullableFilter<$PrismaModel>
   }
 
+  export type EnumPoliklinikStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PoliklinikStatus | EnumPoliklinikStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PoliklinikStatus[]
+    notIn?: $Enums.PoliklinikStatus[]
+    not?: NestedEnumPoliklinikStatusFilter<$PrismaModel> | $Enums.PoliklinikStatus
+  }
+
+  export type PoliklinikOrderByRelevanceInput = {
+    fields: PoliklinikOrderByRelevanceFieldEnum | PoliklinikOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PoliklinikCountOrderByAggregateInput = {
+    kd_poli?: SortOrder
+    nm_poli?: SortOrder
+    registrasi?: SortOrder
+    registrasilama?: SortOrder
+    status?: SortOrder
+  }
+
+  export type PoliklinikAvgOrderByAggregateInput = {
+    registrasi?: SortOrder
+    registrasilama?: SortOrder
+  }
+
+  export type PoliklinikMaxOrderByAggregateInput = {
+    kd_poli?: SortOrder
+    nm_poli?: SortOrder
+    registrasi?: SortOrder
+    registrasilama?: SortOrder
+    status?: SortOrder
+  }
+
+  export type PoliklinikMinOrderByAggregateInput = {
+    kd_poli?: SortOrder
+    nm_poli?: SortOrder
+    registrasi?: SortOrder
+    registrasilama?: SortOrder
+    status?: SortOrder
+  }
+
+  export type PoliklinikSumOrderByAggregateInput = {
+    registrasi?: SortOrder
+    registrasilama?: SortOrder
+  }
+
+  export type EnumPoliklinikStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PoliklinikStatus | EnumPoliklinikStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PoliklinikStatus[]
+    notIn?: $Enums.PoliklinikStatus[]
+    not?: NestedEnumPoliklinikStatusWithAggregatesFilter<$PrismaModel> | $Enums.PoliklinikStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPoliklinikStatusFilter<$PrismaModel>
+    _max?: NestedEnumPoliklinikStatusFilter<$PrismaModel>
+  }
+
   export type EnumStatusRegPeriksaFilter<$PrismaModel = never> = {
     equals?: $Enums.StatusRegPeriksa | EnumStatusRegPeriksaFieldRefInput<$PrismaModel>
     in?: $Enums.StatusRegPeriksa[]
@@ -11438,6 +12652,10 @@ export namespace Prisma {
 
   export type NullableEnumStatusPetugasFieldUpdateOperationsInput = {
     set?: $Enums.StatusPetugas | null
+  }
+
+  export type EnumPoliklinikStatusFieldUpdateOperationsInput = {
+    set?: $Enums.PoliklinikStatus
   }
 
   export type DetailNotaJalanCreateNestedManyWithoutRegPeriksaInput = {
@@ -11950,6 +13168,23 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumStatusPetugasNullableFilter<$PrismaModel>
     _max?: NestedEnumStatusPetugasNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPoliklinikStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PoliklinikStatus | EnumPoliklinikStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PoliklinikStatus[]
+    notIn?: $Enums.PoliklinikStatus[]
+    not?: NestedEnumPoliklinikStatusFilter<$PrismaModel> | $Enums.PoliklinikStatus
+  }
+
+  export type NestedEnumPoliklinikStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PoliklinikStatus | EnumPoliklinikStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PoliklinikStatus[]
+    notIn?: $Enums.PoliklinikStatus[]
+    not?: NestedEnumPoliklinikStatusWithAggregatesFilter<$PrismaModel> | $Enums.PoliklinikStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPoliklinikStatusFilter<$PrismaModel>
+    _max?: NestedEnumPoliklinikStatusFilter<$PrismaModel>
   }
 
   export type NestedEnumStatusRegPeriksaFilter<$PrismaModel = never> = {

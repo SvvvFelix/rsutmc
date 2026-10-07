@@ -195,6 +195,14 @@ exports.Prisma.PetugasScalarFieldEnum = {
   status: 'status'
 };
 
+exports.Prisma.PoliklinikScalarFieldEnum = {
+  kd_poli: 'kd_poli',
+  nm_poli: 'nm_poli',
+  registrasi: 'registrasi',
+  registrasilama: 'registrasilama',
+  status: 'status'
+};
+
 exports.Prisma.RegPeriksaScalarFieldEnum = {
   no_reg: 'no_reg',
   no_rawat: 'no_rawat',
@@ -271,6 +279,11 @@ exports.Prisma.PetugasOrderByRelevanceFieldEnum = {
   kdJbtn: 'kdJbtn',
   noTelp: 'noTelp',
   email: 'email'
+};
+
+exports.Prisma.PoliklinikOrderByRelevanceFieldEnum = {
+  kd_poli: 'kd_poli',
+  nm_poli: 'nm_poli'
 };
 
 exports.Prisma.RegPeriksaOrderByRelevanceFieldEnum = {
@@ -369,6 +382,11 @@ exports.StatusPetugas = exports.$Enums.StatusPetugas = {
   NONAKTIF: 'NONAKTIF'
 };
 
+exports.PoliklinikStatus = exports.$Enums.PoliklinikStatus = {
+  NONAKTIF: 'NONAKTIF',
+  AKTIF: 'AKTIF'
+};
+
 exports.StatusRegPeriksa = exports.$Enums.StatusRegPeriksa = {
   Belum: 'Belum',
   Sudah: 'Sudah',
@@ -414,6 +432,7 @@ exports.Prisma.ModelName = {
   Kamar: 'Kamar',
   PeriksaLab: 'PeriksaLab',
   Petugas: 'Petugas',
+  Poliklinik: 'Poliklinik',
   RegPeriksa: 'RegPeriksa'
 };
 

@@ -194,6 +194,21 @@ enum StatusPetugas {
   NONAKTIF @map("0")
 }
 
+model Poliklinik {
+  kd_poli        String           @id @db.Char(5)
+  nm_poli        String           @db.VarChar(50)
+  registrasi     Float            @db.Double
+  registrasilama Float            @db.Double
+  status         PoliklinikStatus
+
+  @@map("poliklinik")
+}
+
+enum PoliklinikStatus {
+  NONAKTIF @map("0")
+  AKTIF    @map("1")
+}
+
 model RegPeriksa {
   no_reg   String @db.VarChar(8)
   no_rawat String @id @db.VarChar(17)

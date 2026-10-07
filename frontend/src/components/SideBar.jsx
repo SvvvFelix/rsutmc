@@ -38,6 +38,10 @@ export default function Sidebar() {
           <LayoutDashboard />
           <span>Bed</span>
         </NavLink>
+        <NavLink to="/poli">
+          <LayoutDashboard />
+          <span>PoliKlinik</span>
+        </NavLink>
       </nav>
 
       <div className="sidebar-footer">

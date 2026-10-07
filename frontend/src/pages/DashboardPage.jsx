@@ -8,6 +8,8 @@ import Chart from "../components/Chart";
 
 import {
   Users,
+  UserRoundCheck,
+  UserRoundPlus,
   Activity,
   Bed,
   HeartPulse,
@@ -42,53 +44,43 @@ import "../styles/DashboardPageStyle.css";
  * ========================================================= */
 
 const REFRESH_INTERVAL_MS = 30_000;
-const ANTRIAN_ALERT_THRESHOLD = 5;
 
 /**
  * Static poliklinik configuration.
  * Moved OUTSIDE the component so it is built once, not re-created
- * on every render. It only describes *where* to find each poli's
- * numbers inside the API payload — the live numbers are looked up
- * with `getPoliStats()` at render time.
+ * on every render.
+ *
+ * `key`   = nama objek di payload API (contoh: "poli_Penyakit_Dalam")
+ * `field` = sufiks field total di dalam objek tersebut
+ *           (contoh: "penyakit_dalam" -> total_penyakit_dalam)
  */
 const POLI_CONFIG = [
-  { key: "Poli_Penyakit_Dalam", title: "Penyakit Dalam", icon: Stethoscope, field: "penyakit_dalam" },
-  // NOTE: API tidak konsisten di sini — field "total" memakai
-  // "pediatri_anak", tapi "antrian" & "periksa" memakai "anak".
-  { key: "Poli_Anak", title: "Pediatri / Anak", icon: Baby, field: "anak", totalField: "pediatri_anak" },
-  { key: "Poli_Bedah", title: "Bedah", icon: Scissors, field: "bedah" },
-  { key: "Poli_Kandungan_Kebidanan", title: "Kandungan & Kebidanan", icon: HeartPulse, field: "kandungan_kebidanan" },
-  { key: "Poli_Neurologi_Saraf", title: "Neurologi / Saraf", icon: Brain, field: "neurologi_saraf" },
-  { key: "Poli_Jantung_Pembuluh_Darah", title: "Jantung & Pembuluh Darah", icon: HeartCrack, field: "jantung_pembuluh_darah" },
-  { key: "Poli_Rehabilitas_Medik", title: "Rehabilitasi Medik", icon: User, field: "rehabilitasi_medik" },
-  { key: "Poli_Kulit_Kelamin", title: "Kulit & Kelamin", icon: Bug, field: "kulit_kelamin" },
-  { key: "Poli_Tht_Kl", title: "THT - KL", icon: Volume2, field: "tht_kl" },
-  { key: "Poli_Mata", title: "Mata", icon: Eye, field: "mata" },
-  { key: "Poli_Geriatri", title: "Geriatri", icon: Heart, field: "geriatri" },
-  { key: "Poli_Orthopedi", title: "Orthopedi", icon: Bone, field: "orthopedi" },
-  { key: "Poli_Urologi", title: "Urologi", icon: Droplets, field: "urologi" },
-  { key: "Poli_Gigi_Mulut", title: "Gigi & Mulut", icon: Smile, field: "gigi_mulut" },
-  { key: "Poli_Tb_Dots", title: "TB-DOTS", icon: Shield, field: "tb_dots" },
-  { key: "Poli_VCT", title: "VCT", icon: Ribbon, field: "vct" },
-  { key: "Poli_Umum_Mcu", title: "Umum / MCU", icon: ClipboardList, field: "umum_mcu" },
+  { key: "poli_Penyakit_Dalam", title: "Penyakit Dalam", icon: Stethoscope, field: "penyakit_dalam" },
+  { key: "poli_Anak", title: "Pediatri / Anak", icon: Baby, field: "pediatri_anak" },
+  { key: "poli_Bedah", title: "Bedah", icon: Scissors, field: "bedah" },
+  { key: "poli_Kandungan_Kebidanan", title: "Kandungan & Kebidanan", icon: HeartPulse, field: "kandungan_kebidanan" },
+  { key: "poli_Neurologi_Saraf", title: "Neurologi / Saraf", icon: Brain, field: "neurologi_saraf" },
+  { key: "poli_Jantung_Pembuluh_Darah", title: "Jantung & Pembuluh Darah", icon: HeartCrack, field: "jantung_pembuluh_darah" },
+  { key: "poli_Rehabilitasi_Medik", title: "Rehabilitasi Medik", icon: User, field: "rehabilitasi_medik" },
+  { key: "poli_Kulit_Kelamin", title: "Kulit & Kelamin", icon: Bug, field: "kulit_kelamin" },
+  { key: "poli_Tht_Kl", title: "THT - KL", icon: Volume2, field: "tht_kl" },
+  { key: "poli_Mata", title: "Mata", icon: Eye, field: "mata" },
+  { key: "poli_Geriatri", title: "Geriatri", icon: Heart, field: "geriatri" },
+  { key: "poli_Orthopedi", title: "Orthopedi", icon: Bone, field: "orthopedi" },
+  { key: "poli_Urologi", title: "Urologi", icon: Droplets, field: "urologi" },
+  { key: "poli_Gigi_Mulut", title: "Gigi & Mulut", icon: Smile, field: "gigi_mulut" },
+  { key: "poli_Tb_Dots", title: "TB-DOTS", icon: Shield, field: "tb_dots" },
+  { key: "poli_VCT", title: "VCT", icon: Ribbon, field: "vct" },
+  { key: "poli_Umum_Mcu", title: "Umum / MCU", icon: ClipboardList, field: "umum_mcu" },
 ];
 
 /* =========================================================
  * HELPERS
  * ========================================================= */
 
-/**
- * Pulls this poli's three numbers (total / antrian / periksa) out of
- * the dashboard payload for a given POLI_CONFIG entry.
- */
-function getPoliStats(dashboard, { key, field, totalField }) {
-  const data = dashboard?.[key];
-
-  return {
-    total: data?.[`total_${totalField ?? field}`] ?? 0,
-    antrian: data?.[`total_antrian_${field}`] ?? 0,
-    periksa: data?.[`total_periksa_${field}`] ?? 0,
-  };
+/** Mengambil total kunjungan satu poli dari payload dashboard. */
+function getPoliTotal(dashboard, { key, field }) {
+  return dashboard?.[key]?.[`total_${field}`] ?? 0;
 }
 
 function formatSyncTime(date) {
@@ -116,6 +108,7 @@ export default function DashboardPage() {
   const [connected, setConnected] = useState(true);
   const [lastUpdate, setLastUpdate] = useState(null);
   const [fetching, setFetching] = useState(false);
+  const [poliSort, setPoliSort] = useState("terbanyak"); // "terbanyak" | "asli"
 
   /* ---------- data fetching ---------- */
 
@@ -182,9 +175,34 @@ export default function DashboardPage() {
     () =>
       POLI_CONFIG.map((config) => ({
         ...config,
-        ...getPoliStats(dashboard, config),
+        total: getPoliTotal(dashboard, config),
       })),
     [dashboard]
+  );
+
+  // Bar dibandingkan dengan poli tersibuk.
+  const poliMax = useMemo(
+    () => Math.max(0, ...poliRows.map((p) => p.total)),
+    [poliRows]
+  );
+
+  const poliGrandTotal = useMemo(
+    () => poliRows.reduce((sum, p) => sum + p.total, 0),
+    [poliRows]
+  );
+
+  const poliActiveCount = useMemo(
+    () => poliRows.filter((p) => p.total > 0).length,
+    [poliRows]
+  );
+
+  // Array.sort stabil: total yang sama tetap mengikuti urutan POLI_CONFIG.
+  const poliSorted = useMemo(
+    () =>
+      poliSort === "terbanyak"
+        ? [...poliRows].sort((a, b) => b.total - a.total)
+        : poliRows,
+    [poliRows, poliSort]
   );
 
   /* ---------- loading skeleton ---------- */
@@ -290,18 +308,28 @@ export default function DashboardPage() {
         <div className="dashboard-grid-main">
           <PasienCard
             title="Total Pasien"
-            value={dashboard?.Pasien?.total_pasien ?? 0}
+            value={dashboard?.pasien?.total_pasien ?? 0}
             icon={<Users />}
           />
           <PasienCard
+            title="Pasien Lama"
+            value={dashboard?.pasien?.total_pasien_lama ?? 0}
+            icon={<UserRoundCheck />}
+          />
+          <PasienCard
+            title="Pasien Baru"
+            value={dashboard?.pasien?.total_pasien_baru ?? 0}
+            icon={<UserRoundPlus />}
+          />
+          <PasienCard
             title="Sudah Bayar"
-            value={dashboard?.Pasien?.total_bayar_pasien ?? 0}
+            value={dashboard?.pasien?.total_bayar_pasien ?? 0}
             icon={<CheckCircle2 />}
             variant="success"
           />
           <PasienCard
             title="Belum Bayar"
-            value={dashboard?.Pasien?.total_belum_bayar_pasien ?? 0}
+            value={dashboard?.pasien?.total_belum_bayar_pasien ?? 0}
             icon={<Clock />}
             variant="warning"
           />
@@ -350,7 +378,7 @@ export default function DashboardPage() {
 
       {/* ===== LABORATORY ===== */}
       <section className="dashboard-section">
-        <h2 className="section-title">Laboratorium</h2>
+        <h2 className="section-title">Ringkasan Laboratorium</h2>
 
         <div className="dashboard-grid-lab">
           <PasienCard
@@ -386,68 +414,68 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* ===== POLIKLINIK TABLE ===== */}
+      {/* ===== POLIKLINIK ===== */}
       <section className="dashboard-section">
         <div className="section-heading-row">
           <div>
             <h2 className="section-title">Poliklinik</h2>
             <p className="section-description">
-              Monitoring kunjungan, pasien menunggu, dan pasien selesai diperiksa.
+              Total kunjungan hari ini di setiap poliklinik.
             </p>
           </div>
 
-          <div className="poli-summary">
-            <span>{poliRows.length} Poli</span>
+          <div className="poli-tools">
+            <div className="poli-summary">
+              <span>{poliRows.length} Poli</span>
+              <span>{poliActiveCount} Aktif</span>
+              <span>{poliGrandTotal} Kunjungan</span>
+            </div>
+
+            <div className="poli-sort" role="group" aria-label="Urutkan poliklinik">
+              <button
+                type="button"
+                className={poliSort === "terbanyak" ? "is-active" : ""}
+                aria-pressed={poliSort === "terbanyak"}
+                onClick={() => setPoliSort("terbanyak")}
+              >
+                Terbanyak
+              </button>
+              <button
+                type="button"
+                className={poliSort === "asli" ? "is-active" : ""}
+                aria-pressed={poliSort === "asli"}
+                onClick={() => setPoliSort("asli")}
+              >
+                Urutan asli
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="poli-table-wrap">
-          <table className="poli-table">
-            <thead>
-              <tr>
-                <th scope="col">Poliklinik</th>
-                <th scope="col">Total</th>
-                <th scope="col">Menunggu</th>
-                <th scope="col">Selesai</th>
-              </tr>
-            </thead>
+        <ul className="poli-rank">
+          {poliSorted.map(({ key, title, icon: Icon, total }) => {
+            const pct = poliMax ? Math.max((total / poliMax) * 100, total > 0 ? 3 : 0) : 0;
 
-            <tbody>
-              {poliRows.map(({ key, title, icon: Icon, total, antrian, periksa }) => (
-                <tr key={key}>
-                  <th scope="row">
-                    <span className="poli-name-cell">
-                      <span className="poli-icon">
-                        <Icon size={16} />
-                      </span>
-                      <span>{title}</span>
-                    </span>
-                  </th>
+            return (
+              <li key={key} className={`poli-rank-item ${total === 0 ? "is-idle" : ""}`}>
+                <span className="poli-icon">
+                  <Icon size={16} />
+                </span>
 
-                  <td className="poli-total-cell">{total}</td>
+                <div className="poli-rank-body">
+                  <span className="poli-rank-name" title={title}>
+                    {title}
+                  </span>
+                  <span className="poli-rank-bar" aria-hidden="true">
+                    <span style={{ width: `${pct}%` }} />
+                  </span>
+                </div>
 
-                  <td>
-                    <span
-                      className={`status-chip ${
-                        antrian > ANTRIAN_ALERT_THRESHOLD ? "status-chip-red" : "status-chip-amber"
-                      }`}
-                    >
-                      <Clock size={12} />
-                      {antrian}
-                    </span>
-                  </td>
-
-                  <td>
-                    <span className="status-chip status-chip-green">
-                      <CheckCircle2 size={12} />
-                      {periksa}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                <span className="poli-rank-total">{total}</span>
+              </li>
+            );
+          })}
+        </ul>
       </section>
     </div>
   );

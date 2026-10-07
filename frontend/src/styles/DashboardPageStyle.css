@@ -580,86 +580,100 @@
 }
 
 /* =========================================================
-   11. POLIKLINIK TABLE
+   11. POLIKLINIK — DAFTAR PERINGKAT
+   Gantikan seluruh isi section "11. POLIKLINIK TABLE" lama
+   (dari komentar section 11 sampai sebelum "12. STATUS CHIP")
+   dengan blok ini. Memakai design tokens yang sudah ada.
    ========================================================= */
 
-.poli-table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--border-line);
-  border-radius: var(--radius-lg);
-  background: rgba(14, 21, 29, 0.96);
-  box-shadow: var(--shadow-card);
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
-}
+/* ---------- Toolbar di kanan heading ---------- */
 
-.poli-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-
-.poli-table thead {
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.poli-table th,
-.poli-table td {
-  padding: var(--space-3) 15px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.07);
-  vertical-align: middle;
-}
-
-.poli-table thead th {
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-align: left;
-  text-transform: uppercase;
-}
-
-.poli-table thead th:nth-child(1) { width: 40%; }
-.poli-table thead th:nth-child(2) { width: 20%; }
-.poli-table thead th:nth-child(3) { width: 20%; }
-.poli-table thead th:nth-child(4) { width: 20%; }
-
-.poli-table tbody tr {
-  transition: background 140ms ease;
-}
-
-.poli-table tbody tr:hover {
-  background: rgba(53, 210, 189, 0.03);
-}
-
-.poli-table tbody tr:last-child th,
-.poli-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.poli-name-cell {
+.poli-tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.poli-tools .poli-summary {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
-  min-width: 0;
-  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.poli-tools .poli-summary span {
+  min-height: 26px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.poli-sort {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+.poli-sort button {
+  padding: 5px 10px;
+  color: var(--text-muted);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
+  cursor: pointer;
+  transition: color 140ms ease, background 140ms ease;
 }
 
-.poli-name-cell > span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.poli-sort button:hover {
+  color: var(--text-secondary);
+}
+
+.poli-sort button.is-active {
+  color: var(--signal-teal);
+  background: var(--signal-teal-soft);
+}
+
+.poli-sort button:focus-visible {
+  outline: 2px solid var(--signal-teal);
+  outline-offset: 1px;
+}
+
+/* ---------- Panel daftar: 2 kolom, dibaca atas ke bawah ---------- */
+
+.poli-rank {
+  column-count: 2;
+  column-gap: var(--space-10);
+  margin: 0;
+  padding: var(--space-3) var(--space-6);
+  list-style: none;
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(18, 30, 39, 0.97), rgba(13, 20, 27, 0.98));
+  box-shadow: var(--shadow-card);
+}
+
+.poli-rank-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  padding: var(--space-3) 0;
+  break-inside: avoid;
 }
 
 .poli-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 29px;
-  height: 29px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   color: var(--signal-teal);
   border: 1px solid var(--signal-teal-border);
@@ -667,12 +681,90 @@
   background: var(--signal-teal-soft);
 }
 
-.poli-total-cell {
+.poli-rank-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.poli-rank-name {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Bar dibandingkan dengan poli tersibuk */
+.poli-rank-bar {
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.poli-rank-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--signal-teal);
+  box-shadow: 0 0 8px rgba(53, 210, 189, 0.35);
+  transition: width 400ms ease;
+}
+
+.poli-rank-total {
+  min-width: 36px;
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Poli tanpa kunjungan dibuat redup agar yang aktif menonjol */
+.poli-rank-item.is-idle .poli-icon {
+  color: var(--text-muted);
+  border-color: var(--border-line);
+  background: transparent;
+}
+
+.poli-rank-item.is-idle .poli-rank-name {
+  color: var(--text-muted);
+}
+
+.poli-rank-item.is-idle .poli-rank-total {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .poli-tools {
+    justify-content: flex-start;
+  }
+
+  .poli-rank {
+    column-count: 1;
+    padding: var(--space-2) var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .poli-rank-total {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poli-rank-bar > span {
+    transition: none;
+  }
 }
 
 /* =========================================================

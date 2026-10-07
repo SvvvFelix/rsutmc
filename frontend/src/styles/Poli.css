@@ -1,0 +1,658 @@
+/* =========================================================
+   POLI SUMMARY
+   Sepenuhnya mandiri: semua class berawalan .ps, token warna
+   dan font didefinisikan di sini, tanpa @import, tanpa class
+   atau variabel dari CSS lain. Font memakai IBM Plex bila
+   terpasang, jika tidak otomatis jatuh ke font sistem.
+   ========================================================= */
+
+.ps {
+  --ps-surface: #111a22;
+  --ps-line: #253340;
+  --ps-line-soft: rgba(148, 163, 184, 0.1);
+
+  --ps-text: #edf3f5;
+  --ps-text-2: #c5d0d6;
+  --ps-muted: #8b9aa4;
+
+  --ps-teal: #35d2bd;
+  --ps-teal-soft: rgba(53, 210, 189, 0.1);
+  --ps-teal-line: rgba(53, 210, 189, 0.28);
+
+  --ps-amber: #e9a63b;
+  --ps-amber-soft: rgba(233, 166, 59, 0.1);
+  --ps-amber-line: rgba(233, 166, 59, 0.28);
+  --ps-amber-track: rgba(233, 166, 59, 0.22);
+
+  --ps-red: #f45d63;
+  --ps-red-soft: rgba(244, 93, 99, 0.1);
+  --ps-red-line: rgba(244, 93, 99, 0.32);
+  --ps-red-track: rgba(244, 93, 99, 0.25);
+
+  --ps-font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ps-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  width: 100%;
+  padding: 18px;
+  color: var(--ps-text);
+  font-family: var(--ps-font);
+  border: 1px solid var(--ps-line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #121e27, #0d141b);
+}
+
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+
+.ps ul,
+.ps dl,
+.ps dd,
+.ps h2,
+.ps h3,
+.ps p {
+  margin: 0;
+  padding: 0;
+}
+
+.ps ul {
+  list-style: none;
+}
+
+.ps__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+
+.ps__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.ps__title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ps__updated {
+  margin-top: 2px;
+  color: var(--ps-muted);
+  font-family: var(--ps-mono);
+  font-size: 12px;
+}
+
+.ps__tools {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ps__search {
+  position: relative;
+  flex: 1 1 200px;
+  max-width: 280px;
+  color: var(--ps-muted);
+}
+
+.ps__search svg {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ps__search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px 0 32px;
+  color: var(--ps-text);
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--ps-line);
+  border-radius: 8px;
+  background: var(--ps-surface);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ps__search input::placeholder {
+  color: var(--ps-muted);
+}
+
+.ps__search input:focus-visible {
+  outline: none;
+  border-color: var(--ps-teal-line);
+  box-shadow: 0 0 0 3px var(--ps-teal-soft);
+}
+
+.ps__refresh,
+.ps__error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  color: var(--ps-text-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--ps-line);
+  border-radius: 8px;
+  background: var(--ps-surface);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.ps__refresh:hover:not(:disabled) {
+  color: var(--ps-teal);
+  border-color: var(--ps-teal-line);
+}
+
+.ps__refresh:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.ps__refresh[data-busy="true"] svg {
+  animation: ps-spin 0.9s linear infinite;
+}
+
+.ps button:focus-visible {
+  outline: 2px solid var(--ps-teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Error & alert ---------- */
+
+.ps__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  color: var(--ps-red);
+  font-size: 13px;
+  border: 1px solid var(--ps-red-line);
+  border-radius: 8px;
+  background: var(--ps-red-soft);
+}
+
+.ps__error button {
+  height: 28px;
+  margin-left: auto;
+  color: var(--ps-red);
+  border-color: var(--ps-red-line);
+  background: transparent;
+}
+
+.ps__error button:hover {
+  background: var(--ps-red-soft);
+}
+
+.ps__alerts {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.ps__alerts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid var(--ps-amber-line);
+  border-radius: 8px;
+  background: var(--ps-amber-soft);
+}
+
+.ps__alerts svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ps-amber);
+}
+
+/* ---------- Ringkasan ---------- */
+
+.ps__overview {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--ps-line);
+  border-radius: 12px;
+  background: var(--ps-surface);
+}
+
+.ps__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ps__stat {
+  padding: 0 16px;
+  border-left: 1px solid var(--ps-line-soft);
+}
+
+.ps__stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.ps__stat dt {
+  color: var(--ps-muted);
+  font-size: 12px;
+}
+
+.ps__stat dd {
+  margin-top: 2px;
+  font-family: var(--ps-mono);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps__stat dd small {
+  margin-left: 2px;
+  color: var(--ps-muted);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.ps__stat--wait dd {
+  color: var(--ps-amber);
+}
+
+.ps__stat--done dd {
+  color: var(--ps-teal);
+}
+
+.ps__meter {
+  display: flex;
+  height: 8px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.ps__meter-done {
+  background: var(--ps-teal);
+  transition: width 0.4s ease;
+}
+
+.ps__meter-wait {
+  background: var(--ps-amber);
+  transition: width 0.4s ease;
+}
+
+.ps__meter-note {
+  margin-top: 6px;
+  color: var(--ps-muted);
+  font-size: 12px;
+}
+
+/* ---------- Grup ---------- */
+
+.ps__group + .ps__group,
+.ps__overview + .ps__group {
+  margin-top: 0;
+}
+
+.ps__group + .ps__group {
+  margin-top: 18px;
+}
+
+.ps__group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--ps-text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ps__badge {
+  padding: 1px 7px;
+  color: var(--ps-muted);
+  font-family: var(--ps-mono);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+}
+
+/* ---------- Kartu poli aktif ---------- */
+
+/* flex + grow: kartu melebar mengisi sisa baris, tidak ada ruang kosong */
+.ps-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ps-card {
+  display: flex;
+  flex: 1 1 230px;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 560px;
+  padding: 12px 14px;
+  border: 1px solid var(--ps-line);
+  border-radius: 12px;
+  background: var(--ps-surface);
+}
+
+.ps-card--urgent {
+  border-color: var(--ps-red-line);
+  background: linear-gradient(145deg, rgba(244, 93, 99, 0.09), var(--ps-surface));
+}
+
+.ps-card--clear {
+  border-color: var(--ps-teal-line);
+}
+
+.ps-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--ps-teal);
+  font-family: var(--ps-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--ps-teal-line);
+  border-radius: 8px;
+  background: var(--ps-teal-soft);
+}
+
+.ps-card--urgent .ps-badge {
+  color: var(--ps-red);
+  border-color: var(--ps-red-line);
+  background: var(--ps-red-soft);
+}
+
+.ps-card__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.ps-card__name strong {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-card__name span {
+  display: block;
+  color: var(--ps-muted);
+  font-family: var(--ps-mono);
+  font-size: 11px;
+}
+
+.ps-pill {
+  flex: none;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.ps-pill--urgent {
+  color: var(--ps-red);
+  border: 1px solid var(--ps-red-line);
+  background: var(--ps-red-soft);
+}
+
+.ps-pill--clear {
+  color: var(--ps-teal);
+  border: 1px solid var(--ps-teal-line);
+  background: var(--ps-teal-soft);
+}
+
+/* Isi = sudah diperiksa, sisa track = belum diperiksa */
+.ps-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ps-amber-track);
+}
+
+.ps-card--urgent .ps-bar {
+  background: var(--ps-red-track);
+}
+
+.ps-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ps-teal);
+  transition: width 0.4s ease;
+}
+
+.ps-card__foot {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  color: var(--ps-muted);
+  font-size: 12px;
+}
+
+.ps-count strong {
+  margin-right: 4px;
+  font-family: var(--ps-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-count--wait strong {
+  color: var(--ps-amber);
+}
+
+.ps-card--urgent .ps-count--wait strong {
+  color: var(--ps-red);
+}
+
+.ps-count--done strong {
+  color: var(--ps-teal);
+}
+
+.ps-card__pct {
+  margin-left: auto;
+  font-family: var(--ps-mono);
+}
+
+/* ---------- Chip poli kosong ---------- */
+
+.ps-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ps-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 5px;
+  color: var(--ps-text-2);
+  font-size: 12.5px;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+  background: var(--ps-surface);
+}
+
+.ps-chip__mono {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--ps-muted);
+  font-family: var(--ps-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+/* ---------- Empty & skeleton ---------- */
+
+.ps__empty {
+  padding: 24px 16px;
+  color: var(--ps-muted);
+  font-size: 13px;
+  text-align: center;
+  border: 1px dashed var(--ps-line);
+  border-radius: 12px;
+}
+
+.ps-card--skeleton {
+  height: 104px;
+  background: linear-gradient(90deg, var(--ps-surface) 0%, #182430 50%, var(--ps-surface) 100%);
+  background-size: 200% 100%;
+  animation: ps-shimmer 1.4s linear infinite;
+}
+
+/* ---------- Animasi ---------- */
+
+@keyframes ps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ps-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .ps {
+    padding: 14px;
+  }
+
+  .ps__tools {
+    flex-basis: 100%;
+    justify-content: stretch;
+  }
+
+  .ps__search {
+    max-width: none;
+  }
+
+  .ps__overview {
+    padding: 12px;
+  }
+
+  .ps__stat {
+    padding: 0 10px;
+  }
+
+  .ps__stat dd {
+    font-size: 24px;
+  }
+
+  .ps-card {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps__refresh[data-busy="true"] svg,
+  .ps-card--skeleton {
+    animation: none;
+  }
+
+  .ps__meter-done,
+  .ps__meter-wait,
+  .ps-bar > span {
+    transition: none;
+  }
+}
+
+/* ---------- Date filter ---------- */
+
+.ps__date {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.ps__date input {
+  width: 150px;
+  height: 34px;
+  padding: 0 10px;
+
+  color: var(--ps-text);
+  font-family: var(--ps-font);
+  font-size: 13px;
+
+  border: 1px solid var(--ps-line);
+  border-radius: 8px;
+
+  background: var(--ps-surface);
+
+  cursor: pointer;
+
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.ps__date input:hover {
+  border-color: var(--ps-teal-line);
+}
+
+.ps__date input:focus-visible {
+  outline: none;
+  border-color: var(--ps-teal-line);
+  box-shadow: 0 0 0 3px var(--ps-teal-soft);
+}
+
+/* Icon kalender bawaan browser */
+.ps__date input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.ps__date input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}

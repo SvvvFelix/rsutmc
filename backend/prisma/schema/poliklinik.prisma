@@ -1,0 +1,15 @@
+
+model Poliklinik {
+  kd_poli        String            @id @db.Char(5)
+  nm_poli        String            @db.VarChar(50)
+  registrasi     Float             @db.Double
+  registrasilama Float             @db.Double
+  status         PoliklinikStatus
+
+  @@map("poliklinik")
+}
+
+enum PoliklinikStatus {
+  NONAKTIF @map("0")
+  AKTIF    @map("1")
+}
