@@ -76,17 +76,56 @@ function toPercent(part, total) {
   return total > 0 ? Math.round((part / total) * 100) : 0;
 }
 
-function formatTime(date) {
-  return date.toLocaleTimeString("id-ID", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
+function formatSyncTime(date) {
+  if (!date) return "-";
+
+  return (
+    date.toLocaleString("id-ID", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }) + " WITA"
+  );
 }
 
 /* =========================================================
  * SUBCOMPONENTS
  * ========================================================= */
+
+/** Top bar halaman: judul, status koneksi, sinkronisasi, tombol muat ulang. */
+function Topbar({ subtitle, connected, lastUpdate, fetching, onRefresh }) {
+  return (
+    <header className="kamar-topbar">
+      <div>
+        <h1>RSU. Tumpaan Medical Center</h1>
+        <p className="kamar-topbar-sub">{subtitle}</p>
+      </div>
+
+      <div className="kamar-topbar-sync">
+        <span className={`kamar-topbar-live ${connected ? "is-on" : "is-off"}`}>
+          {connected ? "Terhubung" : "Terputus"}
+        </span>
+
+        <div className="kamar-topbar-time">
+          <span>Sinkronisasi terakhir</span>
+          <strong>{formatSyncTime(lastUpdate)}</strong>
+        </div>
+
+        <button
+          type="button"
+          className={`kamar-topbar-refresh ${fetching ? "is-loading" : ""}`}
+          onClick={onRefresh}
+          disabled={fetching}
+          aria-label="Muat ulang data kamar"
+        >
+          <RefreshCw size={15} />
+        </button>
+      </div>
+    </header>
+  );
+}
 
 /** Ringkasan seluruh rumah sakit: satu angka utama + satu bar + rincian. */
 function Overview({ summary, okupansi }) {
@@ -354,12 +393,13 @@ export default function Kamar() {
   if (loading && kamar.length === 0) {
     return (
       <section className="dashboard-section kamar-section" aria-busy="true">
-        <div className="kamar-heading">
-          <div>
-            <h2 className="kamar-title">Ketersediaan Tempat Tidur</h2>
-            <p className="kamar-description">Memuat data kamar...</p>
-          </div>
-        </div>
+        <Topbar
+          subtitle="Memuat data kamar..."
+          connected={connected}
+          lastUpdate={lastUpdated}
+          fetching={fetching}
+          onRefresh={fetchKamar}
+        />
 
         <div className="kamar-skeleton kamar-skeleton-overview" />
         <div className="kamar-skeleton kamar-skeleton-table" />
@@ -371,37 +411,21 @@ export default function Kamar() {
 
   return (
     <section className="dashboard-section kamar-section">
+      {/* ===== TOP BAR ===== */}
+      <Topbar
+        subtitle={`Rawat inap · ${kamar.length} bangsal · diperbarui otomatis tiap 30 detik`}
+        connected={connected}
+        lastUpdate={lastUpdated}
+        fetching={fetching}
+        onRefresh={fetchKamar}
+      />
+
       {!connected && (
         <div className="kamar-connection-error" role="status">
           <span className="kamar-connection-dot" />
           <span>{error}. Data yang tampil adalah data terakhir yang berhasil dimuat.</span>
         </div>
       )}
-
-      {/* ===== HEADER ===== */}
-      <div className="kamar-heading">
-        <div>
-          <h2 className="kamar-title">Ketersediaan Tempat Tidur</h2>
-          <p className="kamar-description">
-            Rawat inap · {kamar.length} bangsal · diperbarui otomatis tiap 30 detik
-          </p>
-        </div>
-
-        <div className="kamar-heading-actions">
-          {lastUpdated && <span className="kamar-updated">Update {formatTime(lastUpdated)}</span>}
-
-          <button
-            type="button"
-            className={`kamar-refresh ${fetching ? "is-loading" : ""}`}
-            onClick={fetchKamar}
-            disabled={fetching}
-            aria-label="Muat ulang data kamar"
-          >
-            <RefreshCw size={15} />
-            <span>Muat ulang</span>
-          </button>
-        </div>
-      </div>
 
       {/* ===== ALERTS ===== */}
       {alert.length > 0 && (

@@ -4,7 +4,136 @@
    dan font didefinisikan di sini, tanpa @import, tanpa class
    atau variabel dari CSS lain. Font memakai IBM Plex bila
    terpasang, jika tidak otomatis jatuh ke font sistem.
+
+   Top bar (.ps-topbar) berada di luar .ps, jadi memakai nilai
+   warna langsung, bukan variabel --ps-*.
    ========================================================= */
+
+/* ---------- Top bar ---------- */
+
+.ps-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  border-bottom: 1px solid #253340;
+}
+
+.ps-topbar *,
+.ps-topbar *::before,
+.ps-topbar *::after {
+  box-sizing: border-box;
+}
+
+.ps-topbar h1 {
+  margin: 0;
+  color: #edf3f5;
+  font-family: "Manrope", "IBM Plex Sans", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.ps-topbar-sub {
+  margin: 4px 0 0;
+  color: #8b9aa4;
+  font-size: 13px;
+}
+
+.ps-topbar-sync {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ps-topbar-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c5d0d6;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ps-topbar-live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ps-topbar-live.is-on { color: #35d2bd; }
+.ps-topbar-live.is-off { color: #f45d63; }
+
+.ps-topbar-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 1px solid #253340;
+}
+
+.ps-topbar-time span {
+  color: #8b9aa4;
+  font-size: 11px;
+}
+
+.ps-topbar-time strong {
+  color: #edf3f5;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.ps-topbar-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #c5d0d6;
+  border: 1px solid #253340;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.ps-topbar-refresh:hover:not(:disabled) {
+  color: #35d2bd;
+  border-color: rgba(53, 210, 189, 0.28);
+  background: rgba(53, 210, 189, 0.1);
+}
+
+.ps-topbar-refresh:focus-visible {
+  outline: 2px solid #35d2bd;
+  outline-offset: 2px;
+}
+
+.ps-topbar-refresh:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.ps-topbar-refresh svg {
+  flex-shrink: 0;
+}
+
+.ps-topbar-refresh[data-busy="true"] svg {
+  animation: ps-spin 0.8s linear infinite;
+}
+
+@keyframes ps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 .ps {
   --ps-surface: #111a22;
@@ -88,13 +217,6 @@
   letter-spacing: -0.01em;
 }
 
-.ps__updated {
-  margin-top: 2px;
-  color: var(--ps-muted);
-  font-family: var(--ps-mono);
-  font-size: 12px;
-}
-
 .ps__tools {
   display: flex;
   flex: 1 1 280px;
@@ -141,42 +263,52 @@
   box-shadow: 0 0 0 3px var(--ps-teal-soft);
 }
 
-.ps__refresh,
-.ps__error button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 12px;
-  color: var(--ps-text-2);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 1px solid var(--ps-line);
-  border-radius: 8px;
-  background: var(--ps-surface);
-  cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease;
-}
-
-.ps__refresh:hover:not(:disabled) {
-  color: var(--ps-teal);
-  border-color: var(--ps-teal-line);
-}
-
-.ps__refresh:disabled {
-  cursor: progress;
-  opacity: 0.7;
-}
-
-.ps__refresh[data-busy="true"] svg {
-  animation: ps-spin 0.9s linear infinite;
-}
-
 .ps button:focus-visible {
   outline: 2px solid var(--ps-teal);
   outline-offset: 2px;
+}
+
+/* ---------- Filter tanggal ---------- */
+
+.ps__date {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.ps__date input {
+  width: 150px;
+  height: 34px;
+  padding: 0 10px;
+  color: var(--ps-text);
+  font-family: var(--ps-font);
+  font-size: 13px;
+  border: 1px solid var(--ps-teal);
+  border-radius: 8px;
+  background: var(--ps-surface);
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ps__date input:hover {
+  border-color: var(--ps-teal-line);
+}
+
+.ps__date input:focus-visible {
+  outline: none;
+  border-color: var(--ps-teal-line);
+  box-shadow: 0 0 0 3px var(--ps-teal-soft);
+}
+
+/* Ikon kalender bawaan browser */
+.ps__date input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+  filter: invert(1);
+  transform: scale(2.1);
+}
+
+.ps__date input::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.7;
 }
 
 /* ---------- Error & alert ---------- */
@@ -196,11 +328,22 @@
 }
 
 .ps__error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   height: 28px;
   margin-left: auto;
+  padding: 0 12px;
   color: var(--ps-red);
-  border-color: var(--ps-red-line);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--ps-red-line);
+  border-radius: 8px;
   background: transparent;
+  cursor: pointer;
+  transition: background 140ms ease;
 }
 
 .ps__error button:hover {
@@ -313,11 +456,6 @@
 }
 
 /* ---------- Grup ---------- */
-
-.ps__group + .ps__group,
-.ps__overview + .ps__group {
-  margin-top: 0;
-}
 
 .ps__group + .ps__group {
   margin-top: 18px;
@@ -550,12 +688,6 @@
 
 /* ---------- Animasi ---------- */
 
-@keyframes ps-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes ps-shimmer {
   to {
     background-position: -200% 0;
@@ -564,7 +696,30 @@
 
 /* ---------- Responsive ---------- */
 
+@media (max-width: 720px) {
+  .ps-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .ps-topbar-sync {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .ps-topbar-time {
+    align-items: flex-start;
+    padding-left: 12px;
+  }
+}
+
 @media (max-width: 640px) {
+  .ps-topbar h1 {
+    font-size: 22px;
+  }
+
   .ps {
     padding: 14px;
   }
@@ -597,7 +752,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ps__refresh[data-busy="true"] svg,
+  .ps-topbar-refresh[data-busy="true"] svg,
   .ps-card--skeleton {
     animation: none;
   }
@@ -607,58 +762,4 @@
   .ps-bar > span {
     transition: none;
   }
-}
-
-/* ---------- Date filter ---------- */
-
-.ps__date {
-  position: relative;
-  flex: 0 0 auto;
-}
-
-.ps__date input {
-  width: 150px;
-  height: 34px;
-  padding: 0 10px;
-
-
-  color: var(--ps-text);
-  font-family: var(--ps-font);
-  font-size: 13px;
-
-  border: 1px solid var(--ps-line);
-  border-radius: 8px;
-
-  background: var(--ps-surface);
-
-  cursor: pointer;
-
-  transition:
-    border-color 140ms ease,
-    box-shadow 140ms ease;
-
-  border-color: var(--ps-teal);
-
-}
-
-.ps__date input:hover {
-  border-color: var(--ps-teal-line);
-}
-
-.ps__date input:focus-visible {
-  outline: none;
-  border-color: var(--ps-teal-line);
-  box-shadow: 0 0 0 3px var(--ps-teal-soft);
-}
-
-/* Icon kalender bawaan browser */
-.ps__date input::-webkit-calendar-picker-indicator {
-  cursor: pointer;
-  opacity: 1;
-  filter: invert(1);
-  transform: scale(2.1)
-}
-
-.ps__date input::-webkit-calendar-picker-indicator:hover {
-  opacity: 0.7;
 }

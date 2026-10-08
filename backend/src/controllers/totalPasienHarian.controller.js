@@ -7,6 +7,12 @@ export const getTotalDataHarian = async (req, res) => {
 
     const [
       dataPasien,
+      dataPasienDiperiksa,
+      dataPasienBelumDiperiksa,
+      dataPasienDirujuk,
+      dataPasienPulangPaksa,
+      dataPasienMeninggal,
+      dataPasienBatalPeriksa,
       dataPasienLama,
       dataPasienBaru,
       dataBayarPasien,
@@ -20,7 +26,6 @@ export const getTotalDataHarian = async (req, res) => {
       dataLabPk,
       dataLabMb,
       dataGawatDarurat,
-
       dataPenyakitDalam,
       dataPediatriAnak,
       dataBedah,
@@ -45,6 +50,65 @@ export const getTotalDataHarian = async (req, res) => {
         WHERE tgl_registrasi >= ${start}
         AND tgl_registrasi < ${end}
         AND stts != 'Batal'
+        AND stts_daftar IN ('Lama', 'Baru')
+      `,
+
+      prisma.$queryRaw`
+        SELECT COUNT(*) AS total_diperiksa
+        FROM reg_periksa
+        WHERE tgl_registrasi >= ${start}
+        AND tgl_registrasi < ${end}
+        AND stts != 'Batal'
+        AND stts = 'Sudah'
+        AND stts_daftar IN ('Lama', 'Baru')
+      `,
+
+      prisma.$queryRaw`
+        SELECT COUNT(*) AS total_belum_diperiksa
+        FROM reg_periksa
+        WHERE tgl_registrasi >= ${start}
+        AND tgl_registrasi < ${end}
+        AND stts != 'Batal'
+        AND stts = 'Belum'
+        AND stts_daftar IN ('Lama', 'Baru')
+      `,
+
+      prisma.$queryRaw`
+        SELECT COUNT(*) AS total_dirujuk
+        FROM reg_periksa
+        WHERE tgl_registrasi >= ${start}
+        AND tgl_registrasi < ${end}
+        AND stts != 'Batal'
+        AND stts = 'Dirujuk'
+        AND stts_daftar IN ('Lama', 'Baru')
+      `,
+
+      prisma.$queryRaw`
+        SELECT COUNT(*) AS total_pulang_paksa
+        FROM reg_periksa
+        WHERE tgl_registrasi >= ${start}
+        AND tgl_registrasi < ${end}
+        AND stts != 'Batal'
+        AND stts = 'Pulang_Paksa'
+        AND stts_daftar IN ('Lama', 'Baru')
+      `,
+
+      prisma.$queryRaw`
+        SELECT COUNT(*) AS total_meninggal
+        FROM reg_periksa
+        WHERE tgl_registrasi >= ${start}
+        AND tgl_registrasi < ${end}
+        AND stts != 'Batal'
+        AND stts = 'Meninggal'
+        AND stts_daftar IN ('Lama', 'Baru')
+      `,
+
+      prisma.$queryRaw`
+        SELECT COUNT(*) AS total_batal_periksa
+        FROM reg_periksa
+        WHERE tgl_registrasi >= ${start}
+        AND tgl_registrasi < ${end}
+        AND stts = 'Batal'
         AND stts_daftar IN ('Lama', 'Baru')
       `,
 
@@ -366,6 +430,30 @@ export const getTotalDataHarian = async (req, res) => {
       dataPasien[0]?.total_pasien ?? 0,
     );
 
+    const totalPasienDiperiksa = Number(
+      dataPasienDiperiksa[0]?.total_diperiksa ?? 0,
+    );
+
+    const totalPasienBelumDiperiksa = Number(
+      dataPasienBelumDiperiksa[0]?.total_belum_diperiksa ?? 0,
+    );
+
+    const totalPasienDirujuk = Number(
+      dataPasienDirujuk[0]?.total_dirujuk ?? 0,
+    );
+
+    const totalPasienPulangPaksa = Number(
+      dataPasienPulangPaksa[0]?.total_pulang_paksa ?? 0,
+    );
+
+    const totalPasienMeninggal = Number(
+      dataPasienMeninggal[0]?.total_meninggal ?? 0,
+    );
+
+    const totalPasienBatalPeriksa = Number(
+      dataPasienBatalPeriksa[0]?.total_batal_periksa ?? 0,
+    );
+
     const totalPasienLama = Number(
       dataPasienLama[0]?.total_pasien_lama ?? 0,
     );
@@ -498,6 +586,12 @@ export const getTotalDataHarian = async (req, res) => {
           total_pasien_baru: totalPasienBaru,
           total_bayar_pasien: totalBayarPasien,
           total_belum_bayar_pasien: totalBelumBayarPasien,
+          total_pasien_diperiksa: totalPasienDiperiksa,
+          total_pasien_belum_diperiksa: totalPasienBelumDiperiksa,
+          total_pasien_dirujuk: totalPasienDirujuk,
+          total_pasien_pulang_paksa: totalPasienPulangPaksa,
+          total_pasien_meninggal: totalPasienMeninggal,
+          total_pasien_batal_periksa: totalPasienBatalPeriksa,
         },
 
         ringkasan: {

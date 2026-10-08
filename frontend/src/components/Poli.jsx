@@ -38,12 +38,19 @@ const getAlertText = (alert) =>
     ? alert
     : alert?.message || alert?.pesan || "";
 
-const formatTime = (date) =>
-  date.toLocaleTimeString("id-ID", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  }) + " WITA";
+const formatSyncTime = (date) => {
+  if (!date) return "-";
+
+  return (
+    date.toLocaleString("id-ID", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }) + " WITA"
+  );
+};
 
 /* ---------- inline icons ---------- */
 
@@ -91,7 +98,7 @@ export default function Poli({ hideTitle = false }) {
   const [query, setQuery] = useState("");
   const [updatedAt, setUpdatedAt] = useState(null);
 
-  // Tambahan: tanggal yang dipilih
+  // Tanggal yang dipilih
   const [tanggal, setTanggal] = useState(getToday());
 
   /* ---------- fetch data ---------- */
@@ -116,13 +123,8 @@ export default function Poli({ hideTitle = false }) {
         const ringkasanPoli = poli?.ringkasan_poli ?? [];
 
         const rows = ringkasanPoli.map((poli) => {
-          const sudahDiperiksa = toNumber(
-            poli.sudah_diperiksa
-          );
-
-          const belumDiperiksa = toNumber(
-            poli.belum_diperiksa
-          );
+          const sudahDiperiksa = toNumber(poli.sudah_diperiksa);
+          const belumDiperiksa = toNumber(poli.belum_diperiksa);
 
           return {
             kd_poli: poli.kd_poli,
@@ -154,7 +156,6 @@ export default function Poli({ hideTitle = false }) {
     [tanggal]
   );
 
-
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchPoli();
@@ -185,13 +186,9 @@ export default function Poli({ hideTitle = false }) {
 
     const total = sudah + belum;
 
-    const donePct = total
-      ? (sudah / total) * 100
-      : 0;
+    const donePct = total ? (sudah / total) * 100 : 0;
 
-    const activeCount = poliList.filter(
-      (poli) => poli.total > 0
-    ).length;
+    const activeCount = poliList.filter((poli) => poli.total > 0).length;
 
     return {
       sudah,
@@ -238,203 +235,173 @@ export default function Poli({ hideTitle = false }) {
 
   /* ---------- alert ---------- */
 
-  const alertTexts = alerts
-    .map(getAlertText)
-    .filter(Boolean);
+  const alertTexts = alerts.map(getAlertText).filter(Boolean);
 
   /* ---------- render ---------- */
 
   return (
-    <section className="ps" aria-labelledby="ps-title">
-
-      {/* Header */}
-      <header className="ps__head">
+    <>
+      {/* Top bar */}
+      <header className="ps-topbar">
         <div>
-          <h2
-            id="ps-title"
-            className={hideTitle ? "ps__sr" : "ps__title"}
-          >
-            Antrean poliklinik hari ini
-          </h2>
-
-          <p className="ps__updated">
-            {updatedAt
-              ? `Diperbarui ${formatTime(updatedAt)}`
-              : "Memuat data..."}
-          </p>
+          <h1>RSU. Tumpaan Medical Center</h1>
+          <p className="ps-topbar-sub">Antrean poliklinik</p>
         </div>
 
-        <div className="ps__tools">
+        <div className="ps-topbar-sync">
+          <span className={`ps-topbar-live ${error ? "is-off" : "is-on"}`}>
+            {error ? "Terputus" : "Terhubung"}
+          </span>
 
-          {/* Tambahan: tanggal */}
-          <label className="ps__date">
-            <span className="ps__sr">
-              Pilih tanggal
-            </span>
+          <div className="ps-topbar-time">
+            <span>Sinkronisasi terakhir</span>
+            <strong>{formatSyncTime(updatedAt)}</strong>
+          </div>
 
-            <input
-              type="date"
-              value={tanggal}
-              onChange={(event) =>
-                setTanggal(event.target.value)
-              }
-            />
-          </label>
-
-          {/* Search */}
-          <label className="ps__search">
-            <span className="ps__sr">
-              Cari poli
-            </span>
-
-            <SearchIcon />
-
-            <input
-              type="search"
-              placeholder="Cari poli"
-              value={query}
-              onChange={(event) =>
-                setQuery(event.target.value)
-              }
-            />
-          </label>
-
-          {/* Refresh */}
           <button
             type="button"
-            className="ps__refresh"
+            className="ps-topbar-refresh"
             data-busy={loading || refreshing}
-            onClick={() =>
-              fetchPoli({
-                silent: !loading,
-              })
-            }
+            onClick={() => fetchPoli({ silent: !loading })}
             disabled={loading || refreshing}
+            aria-label="Muat ulang data poli"
           >
             <RefreshIcon />
-            Muat ulang
           </button>
-
         </div>
       </header>
 
-      {/* Error */}
-      {error && !loading && (
-        <div className="ps__error" role="alert">
-          <span>{error}</span>
-
-          <button
-            type="button"
-            onClick={() => fetchPoli()}
-          >
-            Coba lagi
-          </button>
-        </div>
-      )}
-
-      {/* Alert dari backend */}
-      {alertTexts.length > 0 && (
-        <ul className="ps__alerts" role="alert">
-          {alertTexts.map((text, index) => (
-            <li key={index}>
-              <AlertIcon />
-              <span>{text}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {/* Ringkasan */}
-      <div className="ps__overview">
-
-        <dl className="ps__stats">
-
-          <div className="ps__stat ps__stat--wait">
-            <dt>Belum diperiksa</dt>
-            <dd>{totals.belum}</dd>
+      <section className="ps" aria-labelledby="ps-title">
+        {/* Header */}
+        <header className="ps__head">
+          <div>
+            <h2
+              id="ps-title"
+              className={hideTitle ? "ps__sr" : "ps__title"}
+            >
+              Antrean poliklinik hari ini
+            </h2>
           </div>
 
-          <div className="ps__stat ps__stat--done">
-            <dt>Sudah diperiksa</dt>
-            <dd>{totals.sudah}</dd>
-          </div>
+          <div className="ps__tools">
+            {/* Tanggal */}
+            <label className="ps__date">
+              <span className="ps__sr">Pilih tanggal</span>
 
-          <div className="ps__stat">
-            <dt>Poli aktif</dt>
-
-            <dd>
-              {totals.activeCount}
-              <small>
-                /{poliList.length}
-              </small>
-            </dd>
-          </div>
-
-        </dl>
-
-        {/* Progress */}
-        <div
-          className="ps__meter"
-          role="img"
-          aria-label={
-            totals.total
-              ? `${Math.round(
-                  totals.donePct
-                )}% pasien sudah diperiksa`
-              : "Belum ada pasien"
-          }
-        >
-          <span
-            className="ps__meter-done"
-            style={{
-              width: `${totals.donePct}%`,
-            }}
-          />
-
-          <span
-            className="ps__meter-wait"
-            style={{
-              width: `${
-                totals.total
-                  ? 100 - totals.donePct
-                  : 0
-              }%`,
-            }}
-          />
-        </div>
-
-        <p className="ps__meter-note">
-          {totals.total
-            ? `${Math.round(
-                totals.donePct
-              )}% dari ${totals.total} pasien sudah diperiksa`
-            : "Belum ada pasien terdaftar hari ini"}
-        </p>
-
-      </div>
-
-      {/* Loading */}
-      {loading && (
-        <ul
-          className="ps-cards"
-          aria-busy="true"
-          aria-label="Memuat data poli"
-        >
-          {Array.from({ length: 6 }).map(
-            (_, index) => (
-              <li
-                key={index}
-                className="ps-card ps-card--skeleton"
+              <input
+                type="date"
+                value={tanggal}
+                onChange={(event) => setTanggal(event.target.value)}
               />
-            )
-          )}
-        </ul>
-      )}
+            </label>
 
-      {/* Empty */}
-      {!loading &&
-        !error &&
-        visible.length === 0 && (
+            {/* Search */}
+            <label className="ps__search">
+              <span className="ps__sr">Cari poli</span>
+
+              <SearchIcon />
+
+              <input
+                type="search"
+                placeholder="Cari poli"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </label>
+          </div>
+        </header>
+
+        {/* Error */}
+        {error && !loading && (
+          <div className="ps__error" role="alert">
+            <span>{error}</span>
+
+            <button type="button" onClick={() => fetchPoli()}>
+              Coba lagi
+            </button>
+          </div>
+        )}
+
+        {/* Alert dari backend */}
+        {alertTexts.length > 0 && (
+          <ul className="ps__alerts" role="alert">
+            {alertTexts.map((text, index) => (
+              <li key={index}>
+                <AlertIcon />
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {/* Ringkasan */}
+        <div className="ps__overview">
+          <dl className="ps__stats">
+            <div className="ps__stat ps__stat--wait">
+              <dt>Belum diperiksa</dt>
+              <dd>{totals.belum}</dd>
+            </div>
+
+            <div className="ps__stat ps__stat--done">
+              <dt>Sudah diperiksa</dt>
+              <dd>{totals.sudah}</dd>
+            </div>
+
+            <div className="ps__stat">
+              <dt>Poli aktif</dt>
+
+              <dd>
+                {totals.activeCount}
+                <small>/{poliList.length}</small>
+              </dd>
+            </div>
+          </dl>
+
+          {/* Progress */}
+          <div
+            className="ps__meter"
+            role="img"
+            aria-label={
+              totals.total
+                ? `${Math.round(totals.donePct)}% pasien sudah diperiksa`
+                : "Belum ada pasien"
+            }
+          >
+            <span
+              className="ps__meter-done"
+              style={{ width: `${totals.donePct}%` }}
+            />
+
+            <span
+              className="ps__meter-wait"
+              style={{
+                width: `${totals.total ? 100 - totals.donePct : 0}%`,
+              }}
+            />
+          </div>
+
+          <p className="ps__meter-note">
+            {totals.total
+              ? `${Math.round(totals.donePct)}% dari ${totals.total} pasien sudah diperiksa`
+              : "Belum ada pasien terdaftar hari ini"}
+          </p>
+        </div>
+
+        {/* Loading */}
+        {loading && (
+          <ul
+            className="ps-cards"
+            aria-busy="true"
+            aria-label="Memuat data poli"
+          >
+            {Array.from({ length: 6 }).map((_, index) => (
+              <li key={index} className="ps-card ps-card--skeleton" />
+            ))}
+          </ul>
+        )}
+
+        {/* Empty */}
+        {!loading && !error && visible.length === 0 && (
           <div className="ps__empty">
             {poliList.length === 0
               ? "Belum ada data poliklinik."
@@ -442,166 +409,101 @@ export default function Poli({ hideTitle = false }) {
           </div>
         )}
 
-      {/* Poli dengan pasien */}
-      {!loading && active.length > 0 && (
-        <div className="ps__group">
+        {/* Poli dengan pasien */}
+        {!loading && active.length > 0 && (
+          <div className="ps__group">
+            <h3 className="ps__group-title">
+              Ada pasien <span className="ps__badge">{active.length}</span>
+            </h3>
 
-          <h3 className="ps__group-title">
-            Ada pasien{" "}
-            <span className="ps__badge">
-              {active.length}
-            </span>
-          </h3>
+            <ul className="ps-cards">
+              {active.map((poli) => {
+                const pct = poli.total
+                  ? Math.round((poli.sudah_diperiksa / poli.total) * 100)
+                  : 0;
 
-          <ul className="ps-cards">
+                const urgent = poli.belum_diperiksa >= URGENT_THRESHOLD;
 
-            {active.map((poli) => {
-              const pct = poli.total
-                ? Math.round(
-                    (poli.sudah_diperiksa /
-                      poli.total) *
-                      100
-                  )
-                : 0;
+                const clear = poli.belum_diperiksa === 0;
 
-              const urgent =
-                poli.belum_diperiksa >=
-                URGENT_THRESHOLD;
+                const state = urgent ? "urgent" : clear ? "clear" : "busy";
 
-              const clear =
-                poli.belum_diperiksa === 0;
-
-              const state = urgent
-                ? "urgent"
-                : clear
-                  ? "clear"
-                  : "busy";
-
-              return (
-                <li
-                  key={poli.kd_poli}
-                  className={`ps-card ps-card--${state}`}
-                >
-
-                  <div className="ps-card__top">
-
-                    <span
-                      className="ps-badge"
-                      aria-hidden="true"
-                    >
-                      {getInitials(
-                        poli.nama_poli
-                      )}
-                    </span>
-
-                    <div className="ps-card__name">
-
-                      <strong
-                        title={poli.nama_poli}
-                      >
-                        {poli.nama_poli}
-                      </strong>
-
-                      <span>
-                        {poli.kd_poli}
+                return (
+                  <li
+                    key={poli.kd_poli}
+                    className={`ps-card ps-card--${state}`}
+                  >
+                    <div className="ps-card__top">
+                      <span className="ps-badge" aria-hidden="true">
+                        {getInitials(poli.nama_poli)}
                       </span>
 
+                      <div className="ps-card__name">
+                        <strong title={poli.nama_poli}>{poli.nama_poli}</strong>
+
+                        <span>{poli.kd_poli}</span>
+                      </div>
+
+                      {urgent && (
+                        <span className="ps-pill ps-pill--urgent">Padat</span>
+                      )}
+
+                      {clear && (
+                        <span className="ps-pill ps-pill--clear">Selesai</span>
+                      )}
                     </div>
 
-                    {urgent && (
-                      <span className="ps-pill ps-pill--urgent">
-                        Padat
+                    {/* Progress pemeriksaan */}
+                    <div
+                      className="ps-bar"
+                      role="img"
+                      aria-label={`${pct}% dari ${poli.total} pasien sudah diperiksa`}
+                    >
+                      <span style={{ width: `${pct}%` }} />
+                    </div>
+
+                    {/* Detail */}
+                    <div className="ps-card__foot">
+                      <span className="ps-count ps-count--wait">
+                        <strong>{poli.belum_diperiksa}</strong>
+                        belum
                       </span>
-                    )}
 
-                    {clear && (
-                      <span className="ps-pill ps-pill--clear">
-                        Selesai
+                      <span className="ps-count ps-count--done">
+                        <strong>{poli.sudah_diperiksa}</strong>
+                        sudah
                       </span>
-                    )}
 
-                  </div>
+                      <span className="ps-card__pct">{pct}%</span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
 
-                  {/* Progress pemeriksaan */}
-                  <div
-                    className="ps-bar"
-                    role="img"
-                    aria-label={`${pct}% dari ${poli.total} pasien sudah diperiksa`}
-                  >
-                    <span
-                      style={{
-                        width: `${pct}%`,
-                      }}
-                    />
-                  </div>
+        {/* Poli tanpa pasien */}
+        {!loading && idle.length > 0 && (
+          <div className="ps__group">
+            <h3 className="ps__group-title">
+              Belum ada pasien <span className="ps__badge">{idle.length}</span>
+            </h3>
 
-                  {/* Detail */}
-                  <div className="ps-card__foot">
+            <ul className="ps-chips">
+              {idle.map((poli) => (
+                <li key={poli.kd_poli} className="ps-chip" title={poli.kd_poli}>
+                  <span className="ps-chip__mono" aria-hidden="true">
+                    {getInitials(poli.nama_poli)}
+                  </span>
 
-                    <span className="ps-count ps-count--wait">
-                      <strong>
-                        {poli.belum_diperiksa}
-                      </strong>
-                      belum
-                    </span>
-
-                    <span className="ps-count ps-count--done">
-                      <strong>
-                        {poli.sudah_diperiksa}
-                      </strong>
-                      sudah
-                    </span>
-
-                    <span className="ps-card__pct">
-                      {pct}%
-                    </span>
-
-                  </div>
-
+                  {poli.nama_poli}
                 </li>
-              );
-            })}
-
-          </ul>
-        </div>
-      )}
-
-      {/* Poli tanpa pasien */}
-      {!loading && idle.length > 0 && (
-        <div className="ps__group">
-
-          <h3 className="ps__group-title">
-            Belum ada pasien{" "}
-            <span className="ps__badge">
-              {idle.length}
-            </span>
-          </h3>
-
-          <ul className="ps-chips">
-
-            {idle.map((poli) => (
-              <li
-                key={poli.kd_poli}
-                className="ps-chip"
-                title={poli.kd_poli}
-              >
-                <span
-                  className="ps-chip__mono"
-                  aria-hidden="true"
-                >
-                  {getInitials(
-                    poli.nama_poli
-                  )}
-                </span>
-
-                {poli.nama_poli}
-              </li>
-            ))}
-
-          </ul>
-        </div>
-      )}
-
-    </section>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    </>
   );
 }

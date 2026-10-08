@@ -48,16 +48,32 @@ const LAB_CONFIG = [
   { field: "total_laboratorium_mb", title: "Mikrobiologi" },
 ];
 
+// Status pemeriksaan: field = nama properti di dashboard.pasien
+const STATUS_CONFIG = [
+  { field: "total_pasien_diperiksa", title: "Sudah diperiksa", tone: "teal" },
+  { field: "total_pasien_belum_diperiksa", title: "Belum diperiksa", tone: "amber" },
+  { field: "total_pasien_dirujuk", title: "Dirujuk", tone: "blue" },
+  { field: "total_pasien_batal_periksa", title: "Batal periksa", tone: "muted" },
+  { field: "total_pasien_pulang_paksa", title: "Pulang paksa", tone: "red" },
+  { field: "total_pasien_meninggal", title: "Meninggal", tone: "red" },
+];
+
 /* =========================================================
  * HELPERS
  * ========================================================= */
 
-function getPoliTotal(dashboard, { key, field }) {
-  return Number(dashboard?.[key]?.[`total_${field}`]) || 0;
-}
+const num = (value) => Number(value) || 0;
+
+const formatNumber = (value) => value.toLocaleString("id-ID");
 
 function toPercent(part, total) {
   return total > 0 ? Math.round((part / total) * 100) : 0;
+}
+
+/** Lebar bar dalam persen; nilai > 0 selalu tampak (min 3%). */
+function barWidth(value, base) {
+  if (!base || value <= 0) return 0;
+  return Math.min(Math.max((value / base) * 100, 3), 100);
 }
 
 function formatSyncTime(date) {
@@ -83,7 +99,7 @@ function StatRow({ label, value, tone }) {
   return (
     <div className={`ds-row ${tone ? `tone-${tone}` : ""}`}>
       <dt>{label}</dt>
-      <dd>{value.toLocaleString("id-ID")}</dd>
+      <dd>{formatNumber(value)}</dd>
     </div>
   );
 }
@@ -110,6 +126,55 @@ function SectionHead({ title, description, aside }) {
       </div>
       {aside}
     </header>
+  );
+}
+
+/**
+ * Tabel dengan bar proporsional, dipakai oleh status, laboratorium, dan poli.
+ *
+ * rows      : [{ id, title, total, tone? }]
+ * barBase   : nilai yang dianggap 100% untuk bar
+ * shareBase : jika diisi, tampilkan kolom "Porsi" terhadap nilai ini
+ */
+function BarTable({ labelHead, valueHead, rows, barBase, shareBase }) {
+  const showShare = shareBase !== undefined;
+
+  return (
+    <div className="ds-table-wrap">
+      <table className="ds-table">
+        <thead>
+          <tr>
+            <th scope="col">{labelHead}</th>
+            <th scope="col" className="col-bar">
+              <span className="visually-hidden">Perbandingan</span>
+            </th>
+            <th scope="col" className="col-num">{valueHead}</th>
+            {showShare && (
+              <th scope="col" className="col-num col-share">Porsi</th>
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ id, title, total, tone }) => (
+            <tr
+              key={id}
+              className={[tone && `tone-${tone}`, total === 0 && "is-idle"].filter(Boolean).join(" ")}
+            >
+              <th scope="row">{title}</th>
+              <td className="col-bar">
+                <span className="ds-bar" aria-hidden="true">
+                  <span style={{ width: `${barWidth(total, barBase)}%` }} />
+                </span>
+              </td>
+              <td className="col-num col-value">{formatNumber(total)}</td>
+              {showShare && (
+                <td className="col-num col-share">{toPercent(total, shareBase)}%</td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -193,25 +258,37 @@ export default function DashboardPage() {
   const alertMessages = dashboard?.alertAntrianPasien?.alertMessage ?? [];
 
   const pasien = {
-    total: Number(dashboard?.pasien?.total_pasien) || 0,
-    lama: Number(dashboard?.pasien?.total_pasien_lama) || 0,
-    baru: Number(dashboard?.pasien?.total_pasien_baru) || 0,
-    bayar: Number(dashboard?.pasien?.total_bayar_pasien) || 0,
-    belumBayar: Number(dashboard?.pasien?.total_belum_bayar_pasien) || 0,
+    total: num(dashboard?.pasien?.total_pasien),
+    lama: num(dashboard?.pasien?.total_pasien_lama),
+    baru: num(dashboard?.pasien?.total_pasien_baru),
+    bayar: num(dashboard?.pasien?.total_bayar_pasien),
+    belumBayar: num(dashboard?.pasien?.total_belum_bayar_pasien),
   };
 
   const layanan = {
-    ralan: Number(dashboard?.ringkasan?.total_ralan) || 0,
-    ranap: Number(dashboard?.ringkasan?.total_ranap) || 0,
-    igd: Number(dashboard?.ringkasan?.total_igd) || 0,
-    gawat: Number(dashboard?.ringkasan?.total_gawat_darurat) || 0,
+    ralan: num(dashboard?.ringkasan?.total_ralan),
+    ranap: num(dashboard?.ringkasan?.total_ranap),
+    igd: num(dashboard?.ringkasan?.total_igd),
+    gawat: num(dashboard?.ringkasan?.total_gawat_darurat),
   };
+
+  const statusRows = useMemo(
+    () =>
+      STATUS_CONFIG.map(({ field, title, tone }) => ({
+        id: field,
+        title,
+        tone,
+        total: num(dashboard?.pasien?.[field]),
+      })),
+    [dashboard]
+  );
 
   const labRows = useMemo(
     () =>
-      LAB_CONFIG.map((lab) => ({
-        ...lab,
-        total: Number(dashboard?.laboratorium?.[lab.field]) || 0,
+      LAB_CONFIG.map(({ field, title }) => ({
+        id: field,
+        title,
+        total: num(dashboard?.laboratorium?.[field]),
       })),
     [dashboard]
   );
@@ -219,7 +296,12 @@ export default function DashboardPage() {
   const labMax = useMemo(() => Math.max(0, ...labRows.map((l) => l.total)), [labRows]);
 
   const poliRows = useMemo(
-    () => POLI_CONFIG.map((config) => ({ ...config, total: getPoliTotal(dashboard, config) })),
+    () =>
+      POLI_CONFIG.map(({ key, title, field }) => ({
+        id: key,
+        title,
+        total: num(dashboard?.[key]?.[`total_${field}`]),
+      })),
     [dashboard]
   );
 
@@ -326,18 +408,18 @@ export default function DashboardPage() {
         <div className="ds-summary">
           <div className="ds-summary-col ds-total">
             <span className="ds-label">Total pasien</span>
-            <strong className="ds-big">{pasien.total.toLocaleString("id-ID")}</strong>
+            <strong className="ds-big">{formatNumber(pasien.total)}</strong>
 
             <SplitBar a={pasien.lama} b={pasien.baru} label="Perbandingan pasien lama dan baru" />
 
             <dl className="ds-legend">
               <div>
                 <dt><i className="ds-key ds-key-a" />Pasien lama</dt>
-                <dd>{pasien.lama.toLocaleString("id-ID")}</dd>
+                <dd>{formatNumber(pasien.lama)}</dd>
               </div>
               <div>
                 <dt><i className="ds-key ds-key-b" />Pasien baru</dt>
-                <dd>{pasien.baru.toLocaleString("id-ID")}</dd>
+                <dd>{formatNumber(pasien.baru)}</dd>
               </div>
             </dl>
           </div>
@@ -371,6 +453,32 @@ export default function DashboardPage() {
         </div>
       </section>
 
+      {/* ===== STATUS PEMERIKSAAN + LABORATORIUM (berdampingan) ===== */}
+      <div className="ds-grid-2">
+        <section className="dashboard-section">
+          <SectionHead title="Status pemeriksaan" description="Posisi pasien hari ini." />
+
+          <BarTable
+            labelHead="Status"
+            valueHead="Pasien"
+            rows={statusRows}
+            barBase={pasien.total}
+            shareBase={pasien.total}
+          />
+        </section>
+
+        <section className="dashboard-section">
+          <SectionHead title="Laboratorium" description="Pemeriksaan hari ini per laboratorium." />
+
+          <BarTable
+            labelHead="Laboratorium"
+            valueHead="Jumlah"
+            rows={labRows}
+            barBase={labMax}
+          />
+        </section>
+      </div>
+
       {/* ===== PENDAPATAN ===== */}
       <section className="dashboard-section">
         <SectionHead title="Pendapatan hari ini" />
@@ -389,44 +497,11 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* ===== LABORATORIUM ===== */}
-      <section className="dashboard-section">
-        <SectionHead
-          title="Laboratorium"
-          description="Total pemeriksaan hari ini di setiap laboratorium."
-        />
-
-        <div className="ds-table-wrap">
-          <table className="ds-table">
-            <thead>
-              <tr>
-                <th scope="col">Laboratorium</th>
-                <th scope="col" className="col-bar">Dibanding yang tersibuk</th>
-                <th scope="col" className="col-num">Jumlah</th>
-              </tr>
-            </thead>
-            <tbody>
-              {labRows.map(({ field, title, total }) => (
-                <tr key={field} className={total === 0 ? "is-idle" : ""}>
-                  <th scope="row">{title}</th>
-                  <td className="col-bar">
-                    <span className="ds-bar" aria-hidden="true">
-                      <span style={{ width: `${labMax ? (total / labMax) * 100 : 0}%` }} />
-                    </span>
-                  </td>
-                  <td className="col-num">{total.toLocaleString("id-ID")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       {/* ===== POLIKLINIK ===== */}
       <section className="dashboard-section">
         <SectionHead
           title="Poliklinik"
-          description={`${poliActiveCount} dari ${poliRows.length} poli ada kunjungan · total ${poliGrandTotal.toLocaleString("id-ID")} kunjungan hari ini.`}
+          description={`${poliActiveCount} dari ${poliRows.length} poli ada kunjungan · total ${formatNumber(poliGrandTotal)} kunjungan hari ini.`}
           aside={
             <div className="poli-sort" role="group" aria-label="Urutkan poliklinik">
               <button
@@ -449,36 +524,13 @@ export default function DashboardPage() {
           }
         />
 
-        <div className="ds-table-wrap">
-          <table className="ds-table">
-            <thead>
-              <tr>
-                <th scope="col">Poliklinik</th>
-                <th scope="col" className="col-bar">Dibanding yang tersibuk</th>
-                <th scope="col" className="col-num">Kunjungan</th>
-                <th scope="col" className="col-num col-share">Porsi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {poliSorted.map(({ key, title, total }) => (
-                <tr key={key} className={total === 0 ? "is-idle" : ""}>
-                  <th scope="row">{title}</th>
-                  <td className="col-bar">
-                    <span className="ds-bar" aria-hidden="true">
-                      <span
-                        style={{
-                          width: `${poliMax ? Math.max((total / poliMax) * 100, total > 0 ? 3 : 0) : 0}%`,
-                        }}
-                      />
-                    </span>
-                  </td>
-                  <td className="col-num">{total.toLocaleString("id-ID")}</td>
-                  <td className="col-num col-share">{toPercent(total, poliGrandTotal)}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <BarTable
+          labelHead="Poliklinik"
+          valueHead="Kunjungan"
+          rows={poliSorted}
+          barBase={poliMax}
+          shareBase={poliGrandTotal}
+        />
       </section>
     </div>
   );

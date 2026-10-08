@@ -13,7 +13,7 @@
      6.  Alert antrian
      7.  Ringkasan pasien
      8.  Panel (pendapatan & chart)
-     9.  Tabel (laboratorium & poliklinik)
+     9.  Tabel (status, laboratorium & poliklinik)
      10. Skeleton
      11. Responsive
      12. Reduced motion
@@ -518,7 +518,7 @@
 }
 
 /* =========================================================
-   9. TABEL (laboratorium & poliklinik)
+   9. TABEL (status pemeriksaan, laboratorium & poliklinik)
    ========================================================= */
 
 .ds-table-wrap {
@@ -611,6 +611,56 @@
   font-weight: 500;
 }
 
+/* Warna per baris lewat satu variabel --tone (bar + angka) */
+.ds-table tr.tone-teal  { --tone: var(--signal-teal); }
+.ds-table tr.tone-amber { --tone: var(--signal-amber); }
+.ds-table tr.tone-blue  { --tone: var(--signal-blue); }
+.ds-table tr.tone-red   { --tone: var(--signal-red); }
+.ds-table tr.tone-muted { --tone: var(--text-faint); }
+
+.ds-table tr[class*="tone-"] .ds-bar > span {
+  background: var(--tone);
+}
+
+.ds-table tr[class*="tone-"]:not(.is-idle) td.col-value {
+  color: var(--tone);
+}
+
+/* Dua tabel berdampingan */
+.ds-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+.ds-grid-2 > .dashboard-section {
+  margin-bottom: 0;
+}
+
+.ds-grid-2 .ds-head {
+  align-items: flex-start;
+  min-height: 46px;
+}
+
+.ds-grid-2 .ds-table .col-bar {
+  width: 34%;
+}
+
+/* Teks untuk pembaca layar saja */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Toggle urutan */
 
 .poli-sort {
@@ -698,6 +748,14 @@
 
 @media (max-width: 1100px) {
   .dashboard-page { padding: 26px 28px 50px; }
+
+  .ds-grid-2 {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .ds-grid-2 .ds-head { min-height: 0; }
+  .ds-grid-2 .ds-table .col-bar { width: 42%; }
 
   .ds-summary {
     grid-template-columns: 1fr 1fr;
