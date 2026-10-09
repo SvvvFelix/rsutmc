@@ -136,7 +136,7 @@ export const getTotalDataHarian = async (req, res) => {
         WHERE tgl_registrasi >= ${start}
         AND tgl_registrasi < ${end}
         AND stts != 'Batal'
-        AND status_bayar = 'Sudah_Bayar'
+        AND status_bayar = 'Sudah Bayar'
         AND stts_daftar IN ('Lama', 'Baru')
       `,
 
@@ -146,7 +146,7 @@ export const getTotalDataHarian = async (req, res) => {
         WHERE tgl_registrasi >= ${start}
         AND tgl_registrasi < ${end}
         AND stts != 'Batal'
-        AND status_bayar = 'Belum_Bayar'
+        AND status_bayar = 'Belum Bayar'
         AND stts_daftar IN ('Lama', 'Baru')
       `,
 
