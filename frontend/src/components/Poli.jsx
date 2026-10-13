@@ -52,6 +52,54 @@ const formatSyncTime = (date) => {
   );
 };
 
+/**
+ * Response backend berisi satu baris per dokter, sehingga kd_poli
+ * yang sama bisa muncul berkali-kali. Di sini baris dikelompokkan
+ * per kd_poli, total poli dijumlahkan, dan rincian dokter disimpan.
+ */
+const groupByPoli = (rows = []) => {
+  const grouped = new Map();
+
+  rows.forEach((row) => {
+    const sudah = toNumber(row.sudah_diperiksa);
+    const belum = toNumber(row.belum_diperiksa);
+
+    if (!grouped.has(row.kd_poli)) {
+      grouped.set(row.kd_poli, {
+        kd_poli: row.kd_poli,
+        nama_poli: row.nama_poli,
+        sudah_diperiksa: 0,
+        belum_diperiksa: 0,
+        total: 0,
+        dokter: new Map(),
+      });
+    }
+
+    const item = grouped.get(row.kd_poli);
+
+    item.sudah_diperiksa += sudah;
+    item.belum_diperiksa += belum;
+    item.total += sudah + belum;
+
+    // Dokter yang sama di poli yang sama digabung
+    const namaDokter = row.nama_dokter || "Tanpa nama dokter";
+    const dokter = item.dokter.get(namaDokter) ?? {
+      nama_dokter: namaDokter,
+      sudah_diperiksa: 0,
+      belum_diperiksa: 0,
+    };
+
+    dokter.sudah_diperiksa += sudah;
+    dokter.belum_diperiksa += belum;
+    item.dokter.set(namaDokter, dokter);
+  });
+
+  return Array.from(grouped.values()).map((item) => ({
+    ...item,
+    dokter: Array.from(item.dokter.values()),
+  }));
+};
+
 /* ---------- inline icons ---------- */
 
 const iconProps = {
@@ -120,25 +168,7 @@ export default function Poli({ hideTitle = false }) {
 
         const poli = response.data?.data?.poli;
 
-        const ringkasanPoli = poli?.ringkasan_poli ?? [];
-
-        const rows = ringkasanPoli.map((poli) => {
-          const sudahDiperiksa = toNumber(poli.sudah_diperiksa);
-          const belumDiperiksa = toNumber(poli.belum_diperiksa);
-
-          return {
-            kd_poli: poli.kd_poli,
-            nama_poli: poli.nama_poli,
-
-            sudah_diperiksa: sudahDiperiksa,
-            belum_diperiksa: belumDiperiksa,
-
-            total: sudahDiperiksa + belumDiperiksa,
-          };
-        });
-
-        setPoliList(rows);
-
+        setPoliList(groupByPoli(poli?.ringkasan_poli));
         setAlerts(poli?.alertMessage ?? []);
 
         setUpdatedAt(new Date());
@@ -199,7 +229,7 @@ export default function Poli({ hideTitle = false }) {
     };
   }, [poliList]);
 
-  /* ---------- search ---------- */
+  /* ---------- search (poli, kode, atau nama dokter) ---------- */
 
   const visible = useMemo(() => {
     const search = query.trim().toLowerCase();
@@ -211,7 +241,10 @@ export default function Poli({ hideTitle = false }) {
     return poliList.filter(
       (poli) =>
         poli.nama_poli.toLowerCase().includes(search) ||
-        poli.kd_poli.toLowerCase().includes(search)
+        poli.kd_poli.toLowerCase().includes(search) ||
+        poli.dokter.some((dokter) =>
+          dokter.nama_dokter.toLowerCase().includes(search)
+        )
     );
   }, [poliList, query]);
 
@@ -297,13 +330,13 @@ export default function Poli({ hideTitle = false }) {
 
             {/* Search */}
             <label className="ps__search">
-              <span className="ps__sr">Cari poli</span>
+              <span className="ps__sr">Cari poli atau dokter</span>
 
               <SearchIcon />
 
               <input
                 type="search"
-                placeholder="Cari poli"
+                placeholder="Cari poli atau dokter"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
@@ -405,7 +438,7 @@ export default function Poli({ hideTitle = false }) {
           <div className="ps__empty">
             {poliList.length === 0
               ? "Belum ada data poliklinik."
-              : `Tidak ada poli yang cocok dengan "${query}".`}
+              : `Tidak ada poli atau dokter yang cocok dengan "${query}".`}
           </div>
         )}
 
@@ -476,6 +509,33 @@ export default function Poli({ hideTitle = false }) {
 
                       <span className="ps-card__pct">{pct}%</span>
                     </div>
+
+                    {/* Rincian per dokter */}
+                    <ul className="ps-docs" aria-label="Rincian per dokter">
+                      {poli.dokter.map((dokter) => (
+                        <li key={dokter.nama_dokter} className="ps-doc">
+                          <span
+                            className="ps-doc__name"
+                            title={dokter.nama_dokter}
+                          >
+                            {dokter.nama_dokter}
+                          </span>
+
+                          <span
+                            className="ps-doc__count"
+                            title="belum / sudah diperiksa"
+                          >
+                            <strong className="is-wait">
+                              {dokter.belum_diperiksa}
+                            </strong>
+                            <span>/</span>
+                            <strong className="is-done">
+                              {dokter.sudah_diperiksa}
+                            </strong>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 );
               })}
@@ -492,7 +552,13 @@ export default function Poli({ hideTitle = false }) {
 
             <ul className="ps-chips">
               {idle.map((poli) => (
-                <li key={poli.kd_poli} className="ps-chip" title={poli.kd_poli}>
+                <li
+                  key={poli.kd_poli}
+                  className="ps-chip"
+                  title={`${poli.kd_poli} · ${poli.dokter
+                    .map((dokter) => dokter.nama_dokter)
+                    .join(", ")}`}
+                >
                   <span className="ps-chip__mono" aria-hidden="true">
                     {getInitials(poli.nama_poli)}
                   </span>

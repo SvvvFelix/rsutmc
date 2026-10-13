@@ -72,6 +72,50 @@ model DetailNotaJalan {
   @@map("detail_nota_jalan")
 }
 
+model dokter {
+  kd_dokter      String        @id @db.VarChar(20)
+  nm_dokter      String        @db.VarChar(50)
+  jk             JenisKelamin
+  tmp_lahir      String        @db.VarChar(20)
+  tgl_lahir      DateTime      @db.Date
+  gol_drh        GolonganDarah
+  agama          String        @db.VarChar(12)
+  almt_tgl       String        @db.VarChar(60)
+  no_telp        String        @db.VarChar(13)
+  email          String        @db.VarChar(70)
+  stts_nikah     StatusNikah
+  kd_sps         String        @db.Char(5)
+  alumni         String        @db.VarChar(60)
+  no_ijn_praktek String        @db.VarChar(120)
+  status         StatusDokter
+}
+
+enum JenisKelamin {
+  L
+  P
+}
+
+enum GolonganDarah {
+  A
+  B
+  O
+  AB
+  MINUS @map("-")
+}
+
+enum StatusNikah {
+  BELUM_MENIKAH @map("BELUM MENIKAH")
+  MENIKAH
+  JANDA
+  DUDHA
+  JOMBLO
+}
+
+enum StatusDokter {
+  AKTIF    @map("0")
+  NONAKTIF @map("1")
+}
+
 model Kamar {
   kdKamar    String @id @map("kd_kamar") @db.VarChar(15)
   kdBangsal  String @map("kd_bangsal") @db.Char(5)
@@ -168,25 +212,12 @@ model Petugas {
   @@map("petugas")
 }
 
-enum JenisKelamin {
-  L
-  P
-}
-
 enum GolDarah {
   A
   B
   O
   AB
   MINUS @map("-")
-}
-
-enum StatusNikah {
-  BELUM_MENIKAH @map("BELUM MENIKAH")
-  MENIKAH
-  JANDA
-  DUDHA
-  JOMBLO
 }
 
 enum StatusPetugas {

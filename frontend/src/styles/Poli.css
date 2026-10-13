@@ -635,6 +635,53 @@
   font-family: var(--ps-mono);
 }
 
+/* ---------- Rincian dokter ---------- */
+
+.ps-docs {
+  display: grid;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ps-line-soft);
+}
+
+.ps-doc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.ps-doc__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ps-text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-doc__count {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ps-muted);
+  font-family: var(--ps-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-doc__count .is-wait {
+  color: var(--ps-amber);
+}
+
+.ps-doc__count .is-done {
+  color: var(--ps-teal);
+}
+
+.ps-card--urgent .ps-doc__count .is-wait {
+  color: var(--ps-red);
+}
+
 /* ---------- Chip poli kosong ---------- */
 
 .ps-chips {

@@ -16,10 +16,7 @@ model Petugas {
   @@map("petugas")
 }
 
-enum JenisKelamin {
-  L
-  P
-}
+
 
 enum GolDarah {
   A
@@ -29,13 +26,6 @@ enum GolDarah {
   MINUS @map("-")
 }
 
-enum StatusNikah {
-  BELUM_MENIKAH @map("BELUM MENIKAH")
-  MENIKAH
-  JANDA
-  DUDHA
-  JOMBLO
-}
 
 enum StatusPetugas {
   AKTIF    @map("1")

@@ -150,6 +150,24 @@ exports.Prisma.DetailNotaJalanScalarFieldEnum = {
   besarBayar: 'besarBayar'
 };
 
+exports.Prisma.DokterScalarFieldEnum = {
+  kd_dokter: 'kd_dokter',
+  nm_dokter: 'nm_dokter',
+  jk: 'jk',
+  tmp_lahir: 'tmp_lahir',
+  tgl_lahir: 'tgl_lahir',
+  gol_drh: 'gol_drh',
+  agama: 'agama',
+  almt_tgl: 'almt_tgl',
+  no_telp: 'no_telp',
+  email: 'email',
+  stts_nikah: 'stts_nikah',
+  kd_sps: 'kd_sps',
+  alumni: 'alumni',
+  no_ijn_praktek: 'no_ijn_praktek',
+  status: 'status'
+};
+
 exports.Prisma.KamarScalarFieldEnum = {
   kdKamar: 'kdKamar',
   kdBangsal: 'kdBangsal',
@@ -252,6 +270,19 @@ exports.Prisma.DetailNotaJalanOrderByRelevanceFieldEnum = {
   namaBayar: 'namaBayar'
 };
 
+exports.Prisma.dokterOrderByRelevanceFieldEnum = {
+  kd_dokter: 'kd_dokter',
+  nm_dokter: 'nm_dokter',
+  tmp_lahir: 'tmp_lahir',
+  agama: 'agama',
+  almt_tgl: 'almt_tgl',
+  no_telp: 'no_telp',
+  email: 'email',
+  kd_sps: 'kd_sps',
+  alumni: 'alumni',
+  no_ijn_praktek: 'no_ijn_praktek'
+};
+
 exports.Prisma.KamarOrderByRelevanceFieldEnum = {
   kdKamar: 'kdKamar',
   kdBangsal: 'kdBangsal'
@@ -323,6 +354,32 @@ exports.AlasanKedatangan = exports.$Enums.AlasanKedatangan = {
   DASH: 'DASH'
 };
 
+exports.JenisKelamin = exports.$Enums.JenisKelamin = {
+  L: 'L',
+  P: 'P'
+};
+
+exports.GolonganDarah = exports.$Enums.GolonganDarah = {
+  A: 'A',
+  B: 'B',
+  O: 'O',
+  AB: 'AB',
+  MINUS: 'MINUS'
+};
+
+exports.StatusNikah = exports.$Enums.StatusNikah = {
+  BELUM_MENIKAH: 'BELUM_MENIKAH',
+  MENIKAH: 'MENIKAH',
+  JANDA: 'JANDA',
+  DUDHA: 'DUDHA',
+  JOMBLO: 'JOMBLO'
+};
+
+exports.StatusDokter = exports.$Enums.StatusDokter = {
+  AKTIF: 'AKTIF',
+  NONAKTIF: 'NONAKTIF'
+};
+
 exports.StatusKamar = exports.$Enums.StatusKamar = {
   ISI: 'ISI',
   KOSONG: 'KOSONG',
@@ -356,25 +413,12 @@ exports.KategoriPeriksaLab = exports.$Enums.KategoriPeriksaLab = {
   MB: 'MB'
 };
 
-exports.JenisKelamin = exports.$Enums.JenisKelamin = {
-  L: 'L',
-  P: 'P'
-};
-
 exports.GolDarah = exports.$Enums.GolDarah = {
   A: 'A',
   B: 'B',
   O: 'O',
   AB: 'AB',
   MINUS: 'MINUS'
-};
-
-exports.StatusNikah = exports.$Enums.StatusNikah = {
-  BELUM_MENIKAH: 'BELUM_MENIKAH',
-  MENIKAH: 'MENIKAH',
-  JANDA: 'JANDA',
-  DUDHA: 'DUDHA',
-  JOMBLO: 'JOMBLO'
 };
 
 exports.StatusPetugas = exports.$Enums.StatusPetugas = {
@@ -429,6 +473,7 @@ exports.Prisma.ModelName = {
   DataTriaseIgd: 'DataTriaseIgd',
   DetailNotaInap: 'DetailNotaInap',
   DetailNotaJalan: 'DetailNotaJalan',
+  dokter: 'dokter',
   Kamar: 'Kamar',
   PeriksaLab: 'PeriksaLab',
   Petugas: 'Petugas',
