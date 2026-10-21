@@ -21,8 +21,8 @@ flowchart TD
     Routes --> Middleware[Middleware]
     Middleware --> Controller[Controller Layer]
     Controller -->|Call Service| Service[Service Layer]
-    Service --> DBAccess[Prisma ORM / Raw SQL]
-    DBAccess --> DB[(Khanza SIMRS MySQL)]
+    Service --> DBAccess[Prisma ORM / SQL]
+    DBAccess --> DB[(Khanza SIMRS DB)]
 
     DB -->|Query Results| DBAccess
     DBAccess --> Service
