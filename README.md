@@ -17,12 +17,11 @@ A hospital monitoring dashboard built to support operational visibility using da
 ```mermaid
 flowchart TD
     User[System Monitoring] --> FE[React.js + Vite]
-    FE -->|HTTP Request| Routes[Routes]
-    FE -->|HTTP Request| API[REST API]
-    API --> Middleware[Middleware]
+    FE -->|HTTP Request| Routes[Express Routes]
+    Routes --> Middleware[Middleware]
     Middleware --> Controller[Controller Layer]
     Controller -->|Call Service| Service[Service Layer]
-    Service --> DBAccess[Prisma ORM / SQL]
+    Service --> DBAccess[Prisma ORM / Raw SQL]
     DBAccess --> DB[(Khanza SIMRS MySQL)]
 
     DB -->|Query Results| DBAccess
