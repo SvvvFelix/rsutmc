@@ -17,8 +17,8 @@ A hospital monitoring dashboard built to support operational visibility using da
 ```mermaid
 flowchart TD
     User[System Monitoring] --> FE[React.js + Vite]
-    FE -->|HTTP Request| API[Express.js REST API]
-    API --> Middleware[Express Middleware]
+    FE -->|HTTP Request| API[REST API]
+    API --> Middleware[Middleware]
     Middleware --> Controller[Controller Layer]
     Controller -->|Call Service| Service[Service Layer]
     Service --> DBAccess[Prisma ORM / SQL]
