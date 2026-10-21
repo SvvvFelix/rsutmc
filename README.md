@@ -11,19 +11,23 @@ A hospital monitoring dashboard built to support operational visibility using da
 - ORM: Prisma (where applicable)
 - Testing: Jest
 
+
 ## System Architecture
 
 ```mermaid
 flowchart TD
     User[Hospital Management] --> FE[React.js + Vite]
-    FE --> API[REST API]
+    FE -->|HTTP Request| API[Express.js REST API]
     API --> Middleware[Express Middleware]
-    Middleware --> Controller[Controller]
-    Controller --> Service[Service Layer]
-    Service --> DB[(Khanza SIMRS DB)]
+    Middleware --> Controller[Controller Layer]
+    Controller -->|Call Service| Service[Service Layer]
+    Service --> DBAccess[Prisma ORM / SQL]
+    DBAccess --> DB[(Khanza SIMRS MySQL)]
 
-    Service --> Response[JSON Response]
-    Response --> FE
+    DB -->|Query Results| DBAccess
+    DBAccess --> Service
+    Service -->|Return Data| Controller
+    Controller -->|HTTP JSON Response| FE
 ```
 
 
