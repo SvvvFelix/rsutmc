@@ -20,7 +20,7 @@ flowchart TD
     API --> Middleware[Express Middleware]
     Middleware --> Controller[Controller]
     Controller --> Service[Service Layer]
-    Service --> DB[(Khanza SIMRS MySQL)]
+    Service --> DB[(Khanza SIMRS DB)]
 
     Service --> Response[JSON Response]
     Response --> FE
