@@ -58,6 +58,16 @@ export type Poliklinik = $Result.DefaultSelection<Prisma.$PoliklinikPayload>
  * 
  */
 export type RegPeriksa = $Result.DefaultSelection<Prisma.$RegPeriksaPayload>
+/**
+ * Model ResepObat
+ * 
+ */
+export type ResepObat = $Result.DefaultSelection<Prisma.$ResepObatPayload>
+/**
+ * Model TelaahFarmasi
+ * 
+ */
+export type TelaahFarmasi = $Result.DefaultSelection<Prisma.$TelaahFarmasiPayload>
 
 /**
  * Enums
@@ -266,6 +276,22 @@ export const StatusPoli: {
 
 export type StatusPoli = (typeof StatusPoli)[keyof typeof StatusPoli]
 
+
+export const StatusResepObat: {
+  ralan: 'ralan',
+  ranap: 'ranap'
+};
+
+export type StatusResepObat = (typeof StatusResepObat)[keyof typeof StatusResepObat]
+
+
+export const TelaahStatus: {
+  Ya: 'Ya',
+  Tidak: 'Tidak'
+};
+
+export type TelaahStatus = (typeof TelaahStatus)[keyof typeof TelaahStatus]
+
 }
 
 export type CaraMasuk = $Enums.CaraMasuk
@@ -351,6 +377,14 @@ export const StatusBayar: typeof $Enums.StatusBayar
 export type StatusPoli = $Enums.StatusPoli
 
 export const StatusPoli: typeof $Enums.StatusPoli
+
+export type StatusResepObat = $Enums.StatusResepObat
+
+export const StatusResepObat: typeof $Enums.StatusResepObat
+
+export type TelaahStatus = $Enums.TelaahStatus
+
+export const TelaahStatus: typeof $Enums.TelaahStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -562,6 +596,26 @@ export class PrismaClient<
     * ```
     */
   get regPeriksa(): Prisma.RegPeriksaDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.resepObat`: Exposes CRUD operations for the **ResepObat** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ResepObats
+    * const resepObats = await prisma.resepObat.findMany()
+    * ```
+    */
+  get resepObat(): Prisma.ResepObatDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.telaahFarmasi`: Exposes CRUD operations for the **TelaahFarmasi** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TelaahFarmasis
+    * const telaahFarmasis = await prisma.telaahFarmasi.findMany()
+    * ```
+    */
+  get telaahFarmasi(): Prisma.TelaahFarmasiDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1004,7 +1058,9 @@ export namespace Prisma {
     PeriksaLab: 'PeriksaLab',
     Petugas: 'Petugas',
     Poliklinik: 'Poliklinik',
-    RegPeriksa: 'RegPeriksa'
+    RegPeriksa: 'RegPeriksa',
+    ResepObat: 'ResepObat',
+    TelaahFarmasi: 'TelaahFarmasi'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1020,7 +1076,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "kamar" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa"
+      modelProps: "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "kamar" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "telaahFarmasi"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1618,6 +1674,138 @@ export namespace Prisma {
           }
         }
       }
+      ResepObat: {
+        payload: Prisma.$ResepObatPayload<ExtArgs>
+        fields: Prisma.ResepObatFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ResepObatFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResepObatPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ResepObatFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResepObatPayload>
+          }
+          findFirst: {
+            args: Prisma.ResepObatFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResepObatPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ResepObatFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResepObatPayload>
+          }
+          findMany: {
+            args: Prisma.ResepObatFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResepObatPayload>[]
+          }
+          create: {
+            args: Prisma.ResepObatCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResepObatPayload>
+          }
+          createMany: {
+            args: Prisma.ResepObatCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ResepObatDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResepObatPayload>
+          }
+          update: {
+            args: Prisma.ResepObatUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResepObatPayload>
+          }
+          deleteMany: {
+            args: Prisma.ResepObatDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ResepObatUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ResepObatUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResepObatPayload>
+          }
+          aggregate: {
+            args: Prisma.ResepObatAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateResepObat>
+          }
+          groupBy: {
+            args: Prisma.ResepObatGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ResepObatGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ResepObatCountArgs<ExtArgs>
+            result: $Utils.Optional<ResepObatCountAggregateOutputType> | number
+          }
+        }
+      }
+      TelaahFarmasi: {
+        payload: Prisma.$TelaahFarmasiPayload<ExtArgs>
+        fields: Prisma.TelaahFarmasiFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TelaahFarmasiFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelaahFarmasiPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TelaahFarmasiFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelaahFarmasiPayload>
+          }
+          findFirst: {
+            args: Prisma.TelaahFarmasiFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelaahFarmasiPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TelaahFarmasiFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelaahFarmasiPayload>
+          }
+          findMany: {
+            args: Prisma.TelaahFarmasiFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelaahFarmasiPayload>[]
+          }
+          create: {
+            args: Prisma.TelaahFarmasiCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelaahFarmasiPayload>
+          }
+          createMany: {
+            args: Prisma.TelaahFarmasiCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.TelaahFarmasiDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelaahFarmasiPayload>
+          }
+          update: {
+            args: Prisma.TelaahFarmasiUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelaahFarmasiPayload>
+          }
+          deleteMany: {
+            args: Prisma.TelaahFarmasiDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TelaahFarmasiUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TelaahFarmasiUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelaahFarmasiPayload>
+          }
+          aggregate: {
+            args: Prisma.TelaahFarmasiAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTelaahFarmasi>
+          }
+          groupBy: {
+            args: Prisma.TelaahFarmasiGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TelaahFarmasiGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TelaahFarmasiCountArgs<ExtArgs>
+            result: $Utils.Optional<TelaahFarmasiCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1735,6 +1923,8 @@ export namespace Prisma {
     petugas?: PetugasOmit
     poliklinik?: PoliklinikOmit
     regPeriksa?: RegPeriksaOmit
+    resepObat?: ResepObatOmit
+    telaahFarmasi?: TelaahFarmasiOmit
   }
 
   /* Types for Logging */
@@ -10842,6 +11032,2033 @@ export namespace Prisma {
 
 
   /**
+   * Model ResepObat
+   */
+
+  export type AggregateResepObat = {
+    _count: ResepObatCountAggregateOutputType | null
+    _min: ResepObatMinAggregateOutputType | null
+    _max: ResepObatMaxAggregateOutputType | null
+  }
+
+  export type ResepObatMinAggregateOutputType = {
+    no_resep: string | null
+    tgl_perawatan: Date | null
+    jam: Date | null
+    no_rawat: string | null
+    kd_dokter: string | null
+    tgl_peresepan: Date | null
+    jam_peresepan: Date | null
+    status: $Enums.StatusResepObat | null
+    tgl_penyerahan: Date | null
+    jam_penyerahan: Date | null
+  }
+
+  export type ResepObatMaxAggregateOutputType = {
+    no_resep: string | null
+    tgl_perawatan: Date | null
+    jam: Date | null
+    no_rawat: string | null
+    kd_dokter: string | null
+    tgl_peresepan: Date | null
+    jam_peresepan: Date | null
+    status: $Enums.StatusResepObat | null
+    tgl_penyerahan: Date | null
+    jam_penyerahan: Date | null
+  }
+
+  export type ResepObatCountAggregateOutputType = {
+    no_resep: number
+    tgl_perawatan: number
+    jam: number
+    no_rawat: number
+    kd_dokter: number
+    tgl_peresepan: number
+    jam_peresepan: number
+    status: number
+    tgl_penyerahan: number
+    jam_penyerahan: number
+    _all: number
+  }
+
+
+  export type ResepObatMinAggregateInputType = {
+    no_resep?: true
+    tgl_perawatan?: true
+    jam?: true
+    no_rawat?: true
+    kd_dokter?: true
+    tgl_peresepan?: true
+    jam_peresepan?: true
+    status?: true
+    tgl_penyerahan?: true
+    jam_penyerahan?: true
+  }
+
+  export type ResepObatMaxAggregateInputType = {
+    no_resep?: true
+    tgl_perawatan?: true
+    jam?: true
+    no_rawat?: true
+    kd_dokter?: true
+    tgl_peresepan?: true
+    jam_peresepan?: true
+    status?: true
+    tgl_penyerahan?: true
+    jam_penyerahan?: true
+  }
+
+  export type ResepObatCountAggregateInputType = {
+    no_resep?: true
+    tgl_perawatan?: true
+    jam?: true
+    no_rawat?: true
+    kd_dokter?: true
+    tgl_peresepan?: true
+    jam_peresepan?: true
+    status?: true
+    tgl_penyerahan?: true
+    jam_penyerahan?: true
+    _all?: true
+  }
+
+  export type ResepObatAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ResepObat to aggregate.
+     */
+    where?: ResepObatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResepObats to fetch.
+     */
+    orderBy?: ResepObatOrderByWithRelationInput | ResepObatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ResepObatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResepObats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResepObats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ResepObats
+    **/
+    _count?: true | ResepObatCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ResepObatMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ResepObatMaxAggregateInputType
+  }
+
+  export type GetResepObatAggregateType<T extends ResepObatAggregateArgs> = {
+        [P in keyof T & keyof AggregateResepObat]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateResepObat[P]>
+      : GetScalarType<T[P], AggregateResepObat[P]>
+  }
+
+
+
+
+  export type ResepObatGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResepObatWhereInput
+    orderBy?: ResepObatOrderByWithAggregationInput | ResepObatOrderByWithAggregationInput[]
+    by: ResepObatScalarFieldEnum[] | ResepObatScalarFieldEnum
+    having?: ResepObatScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ResepObatCountAggregateInputType | true
+    _min?: ResepObatMinAggregateInputType
+    _max?: ResepObatMaxAggregateInputType
+  }
+
+  export type ResepObatGroupByOutputType = {
+    no_resep: string
+    tgl_perawatan: Date
+    jam: Date
+    no_rawat: string
+    kd_dokter: string
+    tgl_peresepan: Date
+    jam_peresepan: Date
+    status: $Enums.StatusResepObat
+    tgl_penyerahan: Date
+    jam_penyerahan: Date
+    _count: ResepObatCountAggregateOutputType | null
+    _min: ResepObatMinAggregateOutputType | null
+    _max: ResepObatMaxAggregateOutputType | null
+  }
+
+  type GetResepObatGroupByPayload<T extends ResepObatGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ResepObatGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ResepObatGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ResepObatGroupByOutputType[P]>
+            : GetScalarType<T[P], ResepObatGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ResepObatSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    no_resep?: boolean
+    tgl_perawatan?: boolean
+    jam?: boolean
+    no_rawat?: boolean
+    kd_dokter?: boolean
+    tgl_peresepan?: boolean
+    jam_peresepan?: boolean
+    status?: boolean
+    tgl_penyerahan?: boolean
+    jam_penyerahan?: boolean
+  }, ExtArgs["result"]["resepObat"]>
+
+
+
+  export type ResepObatSelectScalar = {
+    no_resep?: boolean
+    tgl_perawatan?: boolean
+    jam?: boolean
+    no_rawat?: boolean
+    kd_dokter?: boolean
+    tgl_peresepan?: boolean
+    jam_peresepan?: boolean
+    status?: boolean
+    tgl_penyerahan?: boolean
+    jam_penyerahan?: boolean
+  }
+
+  export type ResepObatOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"no_resep" | "tgl_perawatan" | "jam" | "no_rawat" | "kd_dokter" | "tgl_peresepan" | "jam_peresepan" | "status" | "tgl_penyerahan" | "jam_penyerahan", ExtArgs["result"]["resepObat"]>
+
+  export type $ResepObatPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ResepObat"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      no_resep: string
+      tgl_perawatan: Date
+      jam: Date
+      no_rawat: string
+      kd_dokter: string
+      tgl_peresepan: Date
+      jam_peresepan: Date
+      status: $Enums.StatusResepObat
+      tgl_penyerahan: Date
+      jam_penyerahan: Date
+    }, ExtArgs["result"]["resepObat"]>
+    composites: {}
+  }
+
+  type ResepObatGetPayload<S extends boolean | null | undefined | ResepObatDefaultArgs> = $Result.GetResult<Prisma.$ResepObatPayload, S>
+
+  type ResepObatCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ResepObatFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ResepObatCountAggregateInputType | true
+    }
+
+  export interface ResepObatDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ResepObat'], meta: { name: 'ResepObat' } }
+    /**
+     * Find zero or one ResepObat that matches the filter.
+     * @param {ResepObatFindUniqueArgs} args - Arguments to find a ResepObat
+     * @example
+     * // Get one ResepObat
+     * const resepObat = await prisma.resepObat.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ResepObatFindUniqueArgs>(args: SelectSubset<T, ResepObatFindUniqueArgs<ExtArgs>>): Prisma__ResepObatClient<$Result.GetResult<Prisma.$ResepObatPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ResepObat that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ResepObatFindUniqueOrThrowArgs} args - Arguments to find a ResepObat
+     * @example
+     * // Get one ResepObat
+     * const resepObat = await prisma.resepObat.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ResepObatFindUniqueOrThrowArgs>(args: SelectSubset<T, ResepObatFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ResepObatClient<$Result.GetResult<Prisma.$ResepObatPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ResepObat that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResepObatFindFirstArgs} args - Arguments to find a ResepObat
+     * @example
+     * // Get one ResepObat
+     * const resepObat = await prisma.resepObat.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ResepObatFindFirstArgs>(args?: SelectSubset<T, ResepObatFindFirstArgs<ExtArgs>>): Prisma__ResepObatClient<$Result.GetResult<Prisma.$ResepObatPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ResepObat that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResepObatFindFirstOrThrowArgs} args - Arguments to find a ResepObat
+     * @example
+     * // Get one ResepObat
+     * const resepObat = await prisma.resepObat.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ResepObatFindFirstOrThrowArgs>(args?: SelectSubset<T, ResepObatFindFirstOrThrowArgs<ExtArgs>>): Prisma__ResepObatClient<$Result.GetResult<Prisma.$ResepObatPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ResepObats that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResepObatFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ResepObats
+     * const resepObats = await prisma.resepObat.findMany()
+     * 
+     * // Get first 10 ResepObats
+     * const resepObats = await prisma.resepObat.findMany({ take: 10 })
+     * 
+     * // Only select the `no_resep`
+     * const resepObatWithNo_resepOnly = await prisma.resepObat.findMany({ select: { no_resep: true } })
+     * 
+     */
+    findMany<T extends ResepObatFindManyArgs>(args?: SelectSubset<T, ResepObatFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResepObatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ResepObat.
+     * @param {ResepObatCreateArgs} args - Arguments to create a ResepObat.
+     * @example
+     * // Create one ResepObat
+     * const ResepObat = await prisma.resepObat.create({
+     *   data: {
+     *     // ... data to create a ResepObat
+     *   }
+     * })
+     * 
+     */
+    create<T extends ResepObatCreateArgs>(args: SelectSubset<T, ResepObatCreateArgs<ExtArgs>>): Prisma__ResepObatClient<$Result.GetResult<Prisma.$ResepObatPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ResepObats.
+     * @param {ResepObatCreateManyArgs} args - Arguments to create many ResepObats.
+     * @example
+     * // Create many ResepObats
+     * const resepObat = await prisma.resepObat.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ResepObatCreateManyArgs>(args?: SelectSubset<T, ResepObatCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ResepObat.
+     * @param {ResepObatDeleteArgs} args - Arguments to delete one ResepObat.
+     * @example
+     * // Delete one ResepObat
+     * const ResepObat = await prisma.resepObat.delete({
+     *   where: {
+     *     // ... filter to delete one ResepObat
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ResepObatDeleteArgs>(args: SelectSubset<T, ResepObatDeleteArgs<ExtArgs>>): Prisma__ResepObatClient<$Result.GetResult<Prisma.$ResepObatPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ResepObat.
+     * @param {ResepObatUpdateArgs} args - Arguments to update one ResepObat.
+     * @example
+     * // Update one ResepObat
+     * const resepObat = await prisma.resepObat.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ResepObatUpdateArgs>(args: SelectSubset<T, ResepObatUpdateArgs<ExtArgs>>): Prisma__ResepObatClient<$Result.GetResult<Prisma.$ResepObatPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ResepObats.
+     * @param {ResepObatDeleteManyArgs} args - Arguments to filter ResepObats to delete.
+     * @example
+     * // Delete a few ResepObats
+     * const { count } = await prisma.resepObat.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ResepObatDeleteManyArgs>(args?: SelectSubset<T, ResepObatDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ResepObats.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResepObatUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ResepObats
+     * const resepObat = await prisma.resepObat.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ResepObatUpdateManyArgs>(args: SelectSubset<T, ResepObatUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ResepObat.
+     * @param {ResepObatUpsertArgs} args - Arguments to update or create a ResepObat.
+     * @example
+     * // Update or create a ResepObat
+     * const resepObat = await prisma.resepObat.upsert({
+     *   create: {
+     *     // ... data to create a ResepObat
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ResepObat we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ResepObatUpsertArgs>(args: SelectSubset<T, ResepObatUpsertArgs<ExtArgs>>): Prisma__ResepObatClient<$Result.GetResult<Prisma.$ResepObatPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ResepObats.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResepObatCountArgs} args - Arguments to filter ResepObats to count.
+     * @example
+     * // Count the number of ResepObats
+     * const count = await prisma.resepObat.count({
+     *   where: {
+     *     // ... the filter for the ResepObats we want to count
+     *   }
+     * })
+    **/
+    count<T extends ResepObatCountArgs>(
+      args?: Subset<T, ResepObatCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ResepObatCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ResepObat.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResepObatAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ResepObatAggregateArgs>(args: Subset<T, ResepObatAggregateArgs>): Prisma.PrismaPromise<GetResepObatAggregateType<T>>
+
+    /**
+     * Group by ResepObat.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResepObatGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ResepObatGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ResepObatGroupByArgs['orderBy'] }
+        : { orderBy?: ResepObatGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ResepObatGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetResepObatGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ResepObat model
+   */
+  readonly fields: ResepObatFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ResepObat.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ResepObatClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ResepObat model
+   */
+  interface ResepObatFieldRefs {
+    readonly no_resep: FieldRef<"ResepObat", 'String'>
+    readonly tgl_perawatan: FieldRef<"ResepObat", 'DateTime'>
+    readonly jam: FieldRef<"ResepObat", 'DateTime'>
+    readonly no_rawat: FieldRef<"ResepObat", 'String'>
+    readonly kd_dokter: FieldRef<"ResepObat", 'String'>
+    readonly tgl_peresepan: FieldRef<"ResepObat", 'DateTime'>
+    readonly jam_peresepan: FieldRef<"ResepObat", 'DateTime'>
+    readonly status: FieldRef<"ResepObat", 'StatusResepObat'>
+    readonly tgl_penyerahan: FieldRef<"ResepObat", 'DateTime'>
+    readonly jam_penyerahan: FieldRef<"ResepObat", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ResepObat findUnique
+   */
+  export type ResepObatFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+    /**
+     * Filter, which ResepObat to fetch.
+     */
+    where: ResepObatWhereUniqueInput
+  }
+
+  /**
+   * ResepObat findUniqueOrThrow
+   */
+  export type ResepObatFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+    /**
+     * Filter, which ResepObat to fetch.
+     */
+    where: ResepObatWhereUniqueInput
+  }
+
+  /**
+   * ResepObat findFirst
+   */
+  export type ResepObatFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+    /**
+     * Filter, which ResepObat to fetch.
+     */
+    where?: ResepObatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResepObats to fetch.
+     */
+    orderBy?: ResepObatOrderByWithRelationInput | ResepObatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ResepObats.
+     */
+    cursor?: ResepObatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResepObats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResepObats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResepObats.
+     */
+    distinct?: ResepObatScalarFieldEnum | ResepObatScalarFieldEnum[]
+  }
+
+  /**
+   * ResepObat findFirstOrThrow
+   */
+  export type ResepObatFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+    /**
+     * Filter, which ResepObat to fetch.
+     */
+    where?: ResepObatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResepObats to fetch.
+     */
+    orderBy?: ResepObatOrderByWithRelationInput | ResepObatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ResepObats.
+     */
+    cursor?: ResepObatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResepObats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResepObats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResepObats.
+     */
+    distinct?: ResepObatScalarFieldEnum | ResepObatScalarFieldEnum[]
+  }
+
+  /**
+   * ResepObat findMany
+   */
+  export type ResepObatFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+    /**
+     * Filter, which ResepObats to fetch.
+     */
+    where?: ResepObatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResepObats to fetch.
+     */
+    orderBy?: ResepObatOrderByWithRelationInput | ResepObatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ResepObats.
+     */
+    cursor?: ResepObatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResepObats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResepObats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResepObats.
+     */
+    distinct?: ResepObatScalarFieldEnum | ResepObatScalarFieldEnum[]
+  }
+
+  /**
+   * ResepObat create
+   */
+  export type ResepObatCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ResepObat.
+     */
+    data: XOR<ResepObatCreateInput, ResepObatUncheckedCreateInput>
+  }
+
+  /**
+   * ResepObat createMany
+   */
+  export type ResepObatCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ResepObats.
+     */
+    data: ResepObatCreateManyInput | ResepObatCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ResepObat update
+   */
+  export type ResepObatUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ResepObat.
+     */
+    data: XOR<ResepObatUpdateInput, ResepObatUncheckedUpdateInput>
+    /**
+     * Choose, which ResepObat to update.
+     */
+    where: ResepObatWhereUniqueInput
+  }
+
+  /**
+   * ResepObat updateMany
+   */
+  export type ResepObatUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ResepObats.
+     */
+    data: XOR<ResepObatUpdateManyMutationInput, ResepObatUncheckedUpdateManyInput>
+    /**
+     * Filter which ResepObats to update
+     */
+    where?: ResepObatWhereInput
+    /**
+     * Limit how many ResepObats to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ResepObat upsert
+   */
+  export type ResepObatUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ResepObat to update in case it exists.
+     */
+    where: ResepObatWhereUniqueInput
+    /**
+     * In case the ResepObat found by the `where` argument doesn't exist, create a new ResepObat with this data.
+     */
+    create: XOR<ResepObatCreateInput, ResepObatUncheckedCreateInput>
+    /**
+     * In case the ResepObat was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ResepObatUpdateInput, ResepObatUncheckedUpdateInput>
+  }
+
+  /**
+   * ResepObat delete
+   */
+  export type ResepObatDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+    /**
+     * Filter which ResepObat to delete.
+     */
+    where: ResepObatWhereUniqueInput
+  }
+
+  /**
+   * ResepObat deleteMany
+   */
+  export type ResepObatDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ResepObats to delete
+     */
+    where?: ResepObatWhereInput
+    /**
+     * Limit how many ResepObats to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ResepObat without action
+   */
+  export type ResepObatDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResepObat
+     */
+    select?: ResepObatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResepObat
+     */
+    omit?: ResepObatOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TelaahFarmasi
+   */
+
+  export type AggregateTelaahFarmasi = {
+    _count: TelaahFarmasiCountAggregateOutputType | null
+    _min: TelaahFarmasiMinAggregateOutputType | null
+    _max: TelaahFarmasiMaxAggregateOutputType | null
+  }
+
+  export type TelaahFarmasiMinAggregateOutputType = {
+    no_resep: string | null
+    resep_identifikasi_pasien: $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien: string | null
+    resep_tepat_obat: $Enums.TelaahStatus | null
+    resep_ket_tepat_obat: string | null
+    resep_tepat_dosis: $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis: string | null
+    resep_tepat_cara_pemberian: $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian: string | null
+    resep_tepat_waktu_pemberian: $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian: string | null
+    resep_ada_tidak_duplikasi_obat: $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat: string | null
+    resep_interaksi_obat: $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat: string | null
+    resep_kontra_indikasi_obat: $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat: string | null
+    obat_tepat_pasien: $Enums.TelaahStatus | null
+    obat_tepat_obat: $Enums.TelaahStatus | null
+    obat_tepat_dosis: $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian: $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian: $Enums.TelaahStatus | null
+    nip: string | null
+  }
+
+  export type TelaahFarmasiMaxAggregateOutputType = {
+    no_resep: string | null
+    resep_identifikasi_pasien: $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien: string | null
+    resep_tepat_obat: $Enums.TelaahStatus | null
+    resep_ket_tepat_obat: string | null
+    resep_tepat_dosis: $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis: string | null
+    resep_tepat_cara_pemberian: $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian: string | null
+    resep_tepat_waktu_pemberian: $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian: string | null
+    resep_ada_tidak_duplikasi_obat: $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat: string | null
+    resep_interaksi_obat: $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat: string | null
+    resep_kontra_indikasi_obat: $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat: string | null
+    obat_tepat_pasien: $Enums.TelaahStatus | null
+    obat_tepat_obat: $Enums.TelaahStatus | null
+    obat_tepat_dosis: $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian: $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian: $Enums.TelaahStatus | null
+    nip: string | null
+  }
+
+  export type TelaahFarmasiCountAggregateOutputType = {
+    no_resep: number
+    resep_identifikasi_pasien: number
+    resep_ket_identifikasi_pasien: number
+    resep_tepat_obat: number
+    resep_ket_tepat_obat: number
+    resep_tepat_dosis: number
+    resep_ket_tepat_dosis: number
+    resep_tepat_cara_pemberian: number
+    resep_ket_tepat_cara_pemberian: number
+    resep_tepat_waktu_pemberian: number
+    resep_ket_tepat_waktu_pemberian: number
+    resep_ada_tidak_duplikasi_obat: number
+    resep_ket_ada_tidak_duplikasi_obat: number
+    resep_interaksi_obat: number
+    resep_ket_interaksi_obat: number
+    resep_kontra_indikasi_obat: number
+    resep_ket_kontra_indikasi_obat: number
+    obat_tepat_pasien: number
+    obat_tepat_obat: number
+    obat_tepat_dosis: number
+    obat_tepat_cara_pemberian: number
+    obat_tepat_waktu_pemberian: number
+    nip: number
+    _all: number
+  }
+
+
+  export type TelaahFarmasiMinAggregateInputType = {
+    no_resep?: true
+    resep_identifikasi_pasien?: true
+    resep_ket_identifikasi_pasien?: true
+    resep_tepat_obat?: true
+    resep_ket_tepat_obat?: true
+    resep_tepat_dosis?: true
+    resep_ket_tepat_dosis?: true
+    resep_tepat_cara_pemberian?: true
+    resep_ket_tepat_cara_pemberian?: true
+    resep_tepat_waktu_pemberian?: true
+    resep_ket_tepat_waktu_pemberian?: true
+    resep_ada_tidak_duplikasi_obat?: true
+    resep_ket_ada_tidak_duplikasi_obat?: true
+    resep_interaksi_obat?: true
+    resep_ket_interaksi_obat?: true
+    resep_kontra_indikasi_obat?: true
+    resep_ket_kontra_indikasi_obat?: true
+    obat_tepat_pasien?: true
+    obat_tepat_obat?: true
+    obat_tepat_dosis?: true
+    obat_tepat_cara_pemberian?: true
+    obat_tepat_waktu_pemberian?: true
+    nip?: true
+  }
+
+  export type TelaahFarmasiMaxAggregateInputType = {
+    no_resep?: true
+    resep_identifikasi_pasien?: true
+    resep_ket_identifikasi_pasien?: true
+    resep_tepat_obat?: true
+    resep_ket_tepat_obat?: true
+    resep_tepat_dosis?: true
+    resep_ket_tepat_dosis?: true
+    resep_tepat_cara_pemberian?: true
+    resep_ket_tepat_cara_pemberian?: true
+    resep_tepat_waktu_pemberian?: true
+    resep_ket_tepat_waktu_pemberian?: true
+    resep_ada_tidak_duplikasi_obat?: true
+    resep_ket_ada_tidak_duplikasi_obat?: true
+    resep_interaksi_obat?: true
+    resep_ket_interaksi_obat?: true
+    resep_kontra_indikasi_obat?: true
+    resep_ket_kontra_indikasi_obat?: true
+    obat_tepat_pasien?: true
+    obat_tepat_obat?: true
+    obat_tepat_dosis?: true
+    obat_tepat_cara_pemberian?: true
+    obat_tepat_waktu_pemberian?: true
+    nip?: true
+  }
+
+  export type TelaahFarmasiCountAggregateInputType = {
+    no_resep?: true
+    resep_identifikasi_pasien?: true
+    resep_ket_identifikasi_pasien?: true
+    resep_tepat_obat?: true
+    resep_ket_tepat_obat?: true
+    resep_tepat_dosis?: true
+    resep_ket_tepat_dosis?: true
+    resep_tepat_cara_pemberian?: true
+    resep_ket_tepat_cara_pemberian?: true
+    resep_tepat_waktu_pemberian?: true
+    resep_ket_tepat_waktu_pemberian?: true
+    resep_ada_tidak_duplikasi_obat?: true
+    resep_ket_ada_tidak_duplikasi_obat?: true
+    resep_interaksi_obat?: true
+    resep_ket_interaksi_obat?: true
+    resep_kontra_indikasi_obat?: true
+    resep_ket_kontra_indikasi_obat?: true
+    obat_tepat_pasien?: true
+    obat_tepat_obat?: true
+    obat_tepat_dosis?: true
+    obat_tepat_cara_pemberian?: true
+    obat_tepat_waktu_pemberian?: true
+    nip?: true
+    _all?: true
+  }
+
+  export type TelaahFarmasiAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TelaahFarmasi to aggregate.
+     */
+    where?: TelaahFarmasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TelaahFarmasis to fetch.
+     */
+    orderBy?: TelaahFarmasiOrderByWithRelationInput | TelaahFarmasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TelaahFarmasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TelaahFarmasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TelaahFarmasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TelaahFarmasis
+    **/
+    _count?: true | TelaahFarmasiCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TelaahFarmasiMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TelaahFarmasiMaxAggregateInputType
+  }
+
+  export type GetTelaahFarmasiAggregateType<T extends TelaahFarmasiAggregateArgs> = {
+        [P in keyof T & keyof AggregateTelaahFarmasi]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTelaahFarmasi[P]>
+      : GetScalarType<T[P], AggregateTelaahFarmasi[P]>
+  }
+
+
+
+
+  export type TelaahFarmasiGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TelaahFarmasiWhereInput
+    orderBy?: TelaahFarmasiOrderByWithAggregationInput | TelaahFarmasiOrderByWithAggregationInput[]
+    by: TelaahFarmasiScalarFieldEnum[] | TelaahFarmasiScalarFieldEnum
+    having?: TelaahFarmasiScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TelaahFarmasiCountAggregateInputType | true
+    _min?: TelaahFarmasiMinAggregateInputType
+    _max?: TelaahFarmasiMaxAggregateInputType
+  }
+
+  export type TelaahFarmasiGroupByOutputType = {
+    no_resep: string
+    resep_identifikasi_pasien: $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien: string | null
+    resep_tepat_obat: $Enums.TelaahStatus | null
+    resep_ket_tepat_obat: string | null
+    resep_tepat_dosis: $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis: string | null
+    resep_tepat_cara_pemberian: $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian: string | null
+    resep_tepat_waktu_pemberian: $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian: string | null
+    resep_ada_tidak_duplikasi_obat: $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat: string | null
+    resep_interaksi_obat: $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat: string | null
+    resep_kontra_indikasi_obat: $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat: string | null
+    obat_tepat_pasien: $Enums.TelaahStatus | null
+    obat_tepat_obat: $Enums.TelaahStatus | null
+    obat_tepat_dosis: $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian: $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian: $Enums.TelaahStatus | null
+    nip: string | null
+    _count: TelaahFarmasiCountAggregateOutputType | null
+    _min: TelaahFarmasiMinAggregateOutputType | null
+    _max: TelaahFarmasiMaxAggregateOutputType | null
+  }
+
+  type GetTelaahFarmasiGroupByPayload<T extends TelaahFarmasiGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TelaahFarmasiGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TelaahFarmasiGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TelaahFarmasiGroupByOutputType[P]>
+            : GetScalarType<T[P], TelaahFarmasiGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TelaahFarmasiSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    no_resep?: boolean
+    resep_identifikasi_pasien?: boolean
+    resep_ket_identifikasi_pasien?: boolean
+    resep_tepat_obat?: boolean
+    resep_ket_tepat_obat?: boolean
+    resep_tepat_dosis?: boolean
+    resep_ket_tepat_dosis?: boolean
+    resep_tepat_cara_pemberian?: boolean
+    resep_ket_tepat_cara_pemberian?: boolean
+    resep_tepat_waktu_pemberian?: boolean
+    resep_ket_tepat_waktu_pemberian?: boolean
+    resep_ada_tidak_duplikasi_obat?: boolean
+    resep_ket_ada_tidak_duplikasi_obat?: boolean
+    resep_interaksi_obat?: boolean
+    resep_ket_interaksi_obat?: boolean
+    resep_kontra_indikasi_obat?: boolean
+    resep_ket_kontra_indikasi_obat?: boolean
+    obat_tepat_pasien?: boolean
+    obat_tepat_obat?: boolean
+    obat_tepat_dosis?: boolean
+    obat_tepat_cara_pemberian?: boolean
+    obat_tepat_waktu_pemberian?: boolean
+    nip?: boolean
+  }, ExtArgs["result"]["telaahFarmasi"]>
+
+
+
+  export type TelaahFarmasiSelectScalar = {
+    no_resep?: boolean
+    resep_identifikasi_pasien?: boolean
+    resep_ket_identifikasi_pasien?: boolean
+    resep_tepat_obat?: boolean
+    resep_ket_tepat_obat?: boolean
+    resep_tepat_dosis?: boolean
+    resep_ket_tepat_dosis?: boolean
+    resep_tepat_cara_pemberian?: boolean
+    resep_ket_tepat_cara_pemberian?: boolean
+    resep_tepat_waktu_pemberian?: boolean
+    resep_ket_tepat_waktu_pemberian?: boolean
+    resep_ada_tidak_duplikasi_obat?: boolean
+    resep_ket_ada_tidak_duplikasi_obat?: boolean
+    resep_interaksi_obat?: boolean
+    resep_ket_interaksi_obat?: boolean
+    resep_kontra_indikasi_obat?: boolean
+    resep_ket_kontra_indikasi_obat?: boolean
+    obat_tepat_pasien?: boolean
+    obat_tepat_obat?: boolean
+    obat_tepat_dosis?: boolean
+    obat_tepat_cara_pemberian?: boolean
+    obat_tepat_waktu_pemberian?: boolean
+    nip?: boolean
+  }
+
+  export type TelaahFarmasiOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"no_resep" | "resep_identifikasi_pasien" | "resep_ket_identifikasi_pasien" | "resep_tepat_obat" | "resep_ket_tepat_obat" | "resep_tepat_dosis" | "resep_ket_tepat_dosis" | "resep_tepat_cara_pemberian" | "resep_ket_tepat_cara_pemberian" | "resep_tepat_waktu_pemberian" | "resep_ket_tepat_waktu_pemberian" | "resep_ada_tidak_duplikasi_obat" | "resep_ket_ada_tidak_duplikasi_obat" | "resep_interaksi_obat" | "resep_ket_interaksi_obat" | "resep_kontra_indikasi_obat" | "resep_ket_kontra_indikasi_obat" | "obat_tepat_pasien" | "obat_tepat_obat" | "obat_tepat_dosis" | "obat_tepat_cara_pemberian" | "obat_tepat_waktu_pemberian" | "nip", ExtArgs["result"]["telaahFarmasi"]>
+
+  export type $TelaahFarmasiPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TelaahFarmasi"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      no_resep: string
+      resep_identifikasi_pasien: $Enums.TelaahStatus | null
+      resep_ket_identifikasi_pasien: string | null
+      resep_tepat_obat: $Enums.TelaahStatus | null
+      resep_ket_tepat_obat: string | null
+      resep_tepat_dosis: $Enums.TelaahStatus | null
+      resep_ket_tepat_dosis: string | null
+      resep_tepat_cara_pemberian: $Enums.TelaahStatus | null
+      resep_ket_tepat_cara_pemberian: string | null
+      resep_tepat_waktu_pemberian: $Enums.TelaahStatus | null
+      resep_ket_tepat_waktu_pemberian: string | null
+      resep_ada_tidak_duplikasi_obat: $Enums.TelaahStatus | null
+      resep_ket_ada_tidak_duplikasi_obat: string | null
+      resep_interaksi_obat: $Enums.TelaahStatus | null
+      resep_ket_interaksi_obat: string | null
+      resep_kontra_indikasi_obat: $Enums.TelaahStatus | null
+      resep_ket_kontra_indikasi_obat: string | null
+      obat_tepat_pasien: $Enums.TelaahStatus | null
+      obat_tepat_obat: $Enums.TelaahStatus | null
+      obat_tepat_dosis: $Enums.TelaahStatus | null
+      obat_tepat_cara_pemberian: $Enums.TelaahStatus | null
+      obat_tepat_waktu_pemberian: $Enums.TelaahStatus | null
+      nip: string | null
+    }, ExtArgs["result"]["telaahFarmasi"]>
+    composites: {}
+  }
+
+  type TelaahFarmasiGetPayload<S extends boolean | null | undefined | TelaahFarmasiDefaultArgs> = $Result.GetResult<Prisma.$TelaahFarmasiPayload, S>
+
+  type TelaahFarmasiCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TelaahFarmasiFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TelaahFarmasiCountAggregateInputType | true
+    }
+
+  export interface TelaahFarmasiDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TelaahFarmasi'], meta: { name: 'TelaahFarmasi' } }
+    /**
+     * Find zero or one TelaahFarmasi that matches the filter.
+     * @param {TelaahFarmasiFindUniqueArgs} args - Arguments to find a TelaahFarmasi
+     * @example
+     * // Get one TelaahFarmasi
+     * const telaahFarmasi = await prisma.telaahFarmasi.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TelaahFarmasiFindUniqueArgs>(args: SelectSubset<T, TelaahFarmasiFindUniqueArgs<ExtArgs>>): Prisma__TelaahFarmasiClient<$Result.GetResult<Prisma.$TelaahFarmasiPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TelaahFarmasi that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TelaahFarmasiFindUniqueOrThrowArgs} args - Arguments to find a TelaahFarmasi
+     * @example
+     * // Get one TelaahFarmasi
+     * const telaahFarmasi = await prisma.telaahFarmasi.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TelaahFarmasiFindUniqueOrThrowArgs>(args: SelectSubset<T, TelaahFarmasiFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TelaahFarmasiClient<$Result.GetResult<Prisma.$TelaahFarmasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TelaahFarmasi that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelaahFarmasiFindFirstArgs} args - Arguments to find a TelaahFarmasi
+     * @example
+     * // Get one TelaahFarmasi
+     * const telaahFarmasi = await prisma.telaahFarmasi.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TelaahFarmasiFindFirstArgs>(args?: SelectSubset<T, TelaahFarmasiFindFirstArgs<ExtArgs>>): Prisma__TelaahFarmasiClient<$Result.GetResult<Prisma.$TelaahFarmasiPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TelaahFarmasi that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelaahFarmasiFindFirstOrThrowArgs} args - Arguments to find a TelaahFarmasi
+     * @example
+     * // Get one TelaahFarmasi
+     * const telaahFarmasi = await prisma.telaahFarmasi.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TelaahFarmasiFindFirstOrThrowArgs>(args?: SelectSubset<T, TelaahFarmasiFindFirstOrThrowArgs<ExtArgs>>): Prisma__TelaahFarmasiClient<$Result.GetResult<Prisma.$TelaahFarmasiPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TelaahFarmasis that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelaahFarmasiFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TelaahFarmasis
+     * const telaahFarmasis = await prisma.telaahFarmasi.findMany()
+     * 
+     * // Get first 10 TelaahFarmasis
+     * const telaahFarmasis = await prisma.telaahFarmasi.findMany({ take: 10 })
+     * 
+     * // Only select the `no_resep`
+     * const telaahFarmasiWithNo_resepOnly = await prisma.telaahFarmasi.findMany({ select: { no_resep: true } })
+     * 
+     */
+    findMany<T extends TelaahFarmasiFindManyArgs>(args?: SelectSubset<T, TelaahFarmasiFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelaahFarmasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TelaahFarmasi.
+     * @param {TelaahFarmasiCreateArgs} args - Arguments to create a TelaahFarmasi.
+     * @example
+     * // Create one TelaahFarmasi
+     * const TelaahFarmasi = await prisma.telaahFarmasi.create({
+     *   data: {
+     *     // ... data to create a TelaahFarmasi
+     *   }
+     * })
+     * 
+     */
+    create<T extends TelaahFarmasiCreateArgs>(args: SelectSubset<T, TelaahFarmasiCreateArgs<ExtArgs>>): Prisma__TelaahFarmasiClient<$Result.GetResult<Prisma.$TelaahFarmasiPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TelaahFarmasis.
+     * @param {TelaahFarmasiCreateManyArgs} args - Arguments to create many TelaahFarmasis.
+     * @example
+     * // Create many TelaahFarmasis
+     * const telaahFarmasi = await prisma.telaahFarmasi.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TelaahFarmasiCreateManyArgs>(args?: SelectSubset<T, TelaahFarmasiCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a TelaahFarmasi.
+     * @param {TelaahFarmasiDeleteArgs} args - Arguments to delete one TelaahFarmasi.
+     * @example
+     * // Delete one TelaahFarmasi
+     * const TelaahFarmasi = await prisma.telaahFarmasi.delete({
+     *   where: {
+     *     // ... filter to delete one TelaahFarmasi
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TelaahFarmasiDeleteArgs>(args: SelectSubset<T, TelaahFarmasiDeleteArgs<ExtArgs>>): Prisma__TelaahFarmasiClient<$Result.GetResult<Prisma.$TelaahFarmasiPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TelaahFarmasi.
+     * @param {TelaahFarmasiUpdateArgs} args - Arguments to update one TelaahFarmasi.
+     * @example
+     * // Update one TelaahFarmasi
+     * const telaahFarmasi = await prisma.telaahFarmasi.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TelaahFarmasiUpdateArgs>(args: SelectSubset<T, TelaahFarmasiUpdateArgs<ExtArgs>>): Prisma__TelaahFarmasiClient<$Result.GetResult<Prisma.$TelaahFarmasiPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TelaahFarmasis.
+     * @param {TelaahFarmasiDeleteManyArgs} args - Arguments to filter TelaahFarmasis to delete.
+     * @example
+     * // Delete a few TelaahFarmasis
+     * const { count } = await prisma.telaahFarmasi.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TelaahFarmasiDeleteManyArgs>(args?: SelectSubset<T, TelaahFarmasiDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TelaahFarmasis.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelaahFarmasiUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TelaahFarmasis
+     * const telaahFarmasi = await prisma.telaahFarmasi.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TelaahFarmasiUpdateManyArgs>(args: SelectSubset<T, TelaahFarmasiUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one TelaahFarmasi.
+     * @param {TelaahFarmasiUpsertArgs} args - Arguments to update or create a TelaahFarmasi.
+     * @example
+     * // Update or create a TelaahFarmasi
+     * const telaahFarmasi = await prisma.telaahFarmasi.upsert({
+     *   create: {
+     *     // ... data to create a TelaahFarmasi
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TelaahFarmasi we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TelaahFarmasiUpsertArgs>(args: SelectSubset<T, TelaahFarmasiUpsertArgs<ExtArgs>>): Prisma__TelaahFarmasiClient<$Result.GetResult<Prisma.$TelaahFarmasiPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TelaahFarmasis.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelaahFarmasiCountArgs} args - Arguments to filter TelaahFarmasis to count.
+     * @example
+     * // Count the number of TelaahFarmasis
+     * const count = await prisma.telaahFarmasi.count({
+     *   where: {
+     *     // ... the filter for the TelaahFarmasis we want to count
+     *   }
+     * })
+    **/
+    count<T extends TelaahFarmasiCountArgs>(
+      args?: Subset<T, TelaahFarmasiCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TelaahFarmasiCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TelaahFarmasi.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelaahFarmasiAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TelaahFarmasiAggregateArgs>(args: Subset<T, TelaahFarmasiAggregateArgs>): Prisma.PrismaPromise<GetTelaahFarmasiAggregateType<T>>
+
+    /**
+     * Group by TelaahFarmasi.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelaahFarmasiGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TelaahFarmasiGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TelaahFarmasiGroupByArgs['orderBy'] }
+        : { orderBy?: TelaahFarmasiGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TelaahFarmasiGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTelaahFarmasiGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TelaahFarmasi model
+   */
+  readonly fields: TelaahFarmasiFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TelaahFarmasi.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TelaahFarmasiClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TelaahFarmasi model
+   */
+  interface TelaahFarmasiFieldRefs {
+    readonly no_resep: FieldRef<"TelaahFarmasi", 'String'>
+    readonly resep_identifikasi_pasien: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly resep_ket_identifikasi_pasien: FieldRef<"TelaahFarmasi", 'String'>
+    readonly resep_tepat_obat: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly resep_ket_tepat_obat: FieldRef<"TelaahFarmasi", 'String'>
+    readonly resep_tepat_dosis: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly resep_ket_tepat_dosis: FieldRef<"TelaahFarmasi", 'String'>
+    readonly resep_tepat_cara_pemberian: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly resep_ket_tepat_cara_pemberian: FieldRef<"TelaahFarmasi", 'String'>
+    readonly resep_tepat_waktu_pemberian: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly resep_ket_tepat_waktu_pemberian: FieldRef<"TelaahFarmasi", 'String'>
+    readonly resep_ada_tidak_duplikasi_obat: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly resep_ket_ada_tidak_duplikasi_obat: FieldRef<"TelaahFarmasi", 'String'>
+    readonly resep_interaksi_obat: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly resep_ket_interaksi_obat: FieldRef<"TelaahFarmasi", 'String'>
+    readonly resep_kontra_indikasi_obat: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly resep_ket_kontra_indikasi_obat: FieldRef<"TelaahFarmasi", 'String'>
+    readonly obat_tepat_pasien: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly obat_tepat_obat: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly obat_tepat_dosis: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly obat_tepat_cara_pemberian: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly obat_tepat_waktu_pemberian: FieldRef<"TelaahFarmasi", 'TelaahStatus'>
+    readonly nip: FieldRef<"TelaahFarmasi", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TelaahFarmasi findUnique
+   */
+  export type TelaahFarmasiFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+    /**
+     * Filter, which TelaahFarmasi to fetch.
+     */
+    where: TelaahFarmasiWhereUniqueInput
+  }
+
+  /**
+   * TelaahFarmasi findUniqueOrThrow
+   */
+  export type TelaahFarmasiFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+    /**
+     * Filter, which TelaahFarmasi to fetch.
+     */
+    where: TelaahFarmasiWhereUniqueInput
+  }
+
+  /**
+   * TelaahFarmasi findFirst
+   */
+  export type TelaahFarmasiFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+    /**
+     * Filter, which TelaahFarmasi to fetch.
+     */
+    where?: TelaahFarmasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TelaahFarmasis to fetch.
+     */
+    orderBy?: TelaahFarmasiOrderByWithRelationInput | TelaahFarmasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TelaahFarmasis.
+     */
+    cursor?: TelaahFarmasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TelaahFarmasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TelaahFarmasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TelaahFarmasis.
+     */
+    distinct?: TelaahFarmasiScalarFieldEnum | TelaahFarmasiScalarFieldEnum[]
+  }
+
+  /**
+   * TelaahFarmasi findFirstOrThrow
+   */
+  export type TelaahFarmasiFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+    /**
+     * Filter, which TelaahFarmasi to fetch.
+     */
+    where?: TelaahFarmasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TelaahFarmasis to fetch.
+     */
+    orderBy?: TelaahFarmasiOrderByWithRelationInput | TelaahFarmasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TelaahFarmasis.
+     */
+    cursor?: TelaahFarmasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TelaahFarmasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TelaahFarmasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TelaahFarmasis.
+     */
+    distinct?: TelaahFarmasiScalarFieldEnum | TelaahFarmasiScalarFieldEnum[]
+  }
+
+  /**
+   * TelaahFarmasi findMany
+   */
+  export type TelaahFarmasiFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+    /**
+     * Filter, which TelaahFarmasis to fetch.
+     */
+    where?: TelaahFarmasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TelaahFarmasis to fetch.
+     */
+    orderBy?: TelaahFarmasiOrderByWithRelationInput | TelaahFarmasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TelaahFarmasis.
+     */
+    cursor?: TelaahFarmasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TelaahFarmasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TelaahFarmasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TelaahFarmasis.
+     */
+    distinct?: TelaahFarmasiScalarFieldEnum | TelaahFarmasiScalarFieldEnum[]
+  }
+
+  /**
+   * TelaahFarmasi create
+   */
+  export type TelaahFarmasiCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+    /**
+     * The data needed to create a TelaahFarmasi.
+     */
+    data: XOR<TelaahFarmasiCreateInput, TelaahFarmasiUncheckedCreateInput>
+  }
+
+  /**
+   * TelaahFarmasi createMany
+   */
+  export type TelaahFarmasiCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TelaahFarmasis.
+     */
+    data: TelaahFarmasiCreateManyInput | TelaahFarmasiCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TelaahFarmasi update
+   */
+  export type TelaahFarmasiUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+    /**
+     * The data needed to update a TelaahFarmasi.
+     */
+    data: XOR<TelaahFarmasiUpdateInput, TelaahFarmasiUncheckedUpdateInput>
+    /**
+     * Choose, which TelaahFarmasi to update.
+     */
+    where: TelaahFarmasiWhereUniqueInput
+  }
+
+  /**
+   * TelaahFarmasi updateMany
+   */
+  export type TelaahFarmasiUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TelaahFarmasis.
+     */
+    data: XOR<TelaahFarmasiUpdateManyMutationInput, TelaahFarmasiUncheckedUpdateManyInput>
+    /**
+     * Filter which TelaahFarmasis to update
+     */
+    where?: TelaahFarmasiWhereInput
+    /**
+     * Limit how many TelaahFarmasis to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TelaahFarmasi upsert
+   */
+  export type TelaahFarmasiUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+    /**
+     * The filter to search for the TelaahFarmasi to update in case it exists.
+     */
+    where: TelaahFarmasiWhereUniqueInput
+    /**
+     * In case the TelaahFarmasi found by the `where` argument doesn't exist, create a new TelaahFarmasi with this data.
+     */
+    create: XOR<TelaahFarmasiCreateInput, TelaahFarmasiUncheckedCreateInput>
+    /**
+     * In case the TelaahFarmasi was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TelaahFarmasiUpdateInput, TelaahFarmasiUncheckedUpdateInput>
+  }
+
+  /**
+   * TelaahFarmasi delete
+   */
+  export type TelaahFarmasiDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+    /**
+     * Filter which TelaahFarmasi to delete.
+     */
+    where: TelaahFarmasiWhereUniqueInput
+  }
+
+  /**
+   * TelaahFarmasi deleteMany
+   */
+  export type TelaahFarmasiDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TelaahFarmasis to delete
+     */
+    where?: TelaahFarmasiWhereInput
+    /**
+     * Limit how many TelaahFarmasis to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TelaahFarmasi without action
+   */
+  export type TelaahFarmasiDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelaahFarmasi
+     */
+    select?: TelaahFarmasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelaahFarmasi
+     */
+    omit?: TelaahFarmasiOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -11005,6 +13222,51 @@ export namespace Prisma {
   export type RegPeriksaScalarFieldEnum = (typeof RegPeriksaScalarFieldEnum)[keyof typeof RegPeriksaScalarFieldEnum]
 
 
+  export const ResepObatScalarFieldEnum: {
+    no_resep: 'no_resep',
+    tgl_perawatan: 'tgl_perawatan',
+    jam: 'jam',
+    no_rawat: 'no_rawat',
+    kd_dokter: 'kd_dokter',
+    tgl_peresepan: 'tgl_peresepan',
+    jam_peresepan: 'jam_peresepan',
+    status: 'status',
+    tgl_penyerahan: 'tgl_penyerahan',
+    jam_penyerahan: 'jam_penyerahan'
+  };
+
+  export type ResepObatScalarFieldEnum = (typeof ResepObatScalarFieldEnum)[keyof typeof ResepObatScalarFieldEnum]
+
+
+  export const TelaahFarmasiScalarFieldEnum: {
+    no_resep: 'no_resep',
+    resep_identifikasi_pasien: 'resep_identifikasi_pasien',
+    resep_ket_identifikasi_pasien: 'resep_ket_identifikasi_pasien',
+    resep_tepat_obat: 'resep_tepat_obat',
+    resep_ket_tepat_obat: 'resep_ket_tepat_obat',
+    resep_tepat_dosis: 'resep_tepat_dosis',
+    resep_ket_tepat_dosis: 'resep_ket_tepat_dosis',
+    resep_tepat_cara_pemberian: 'resep_tepat_cara_pemberian',
+    resep_ket_tepat_cara_pemberian: 'resep_ket_tepat_cara_pemberian',
+    resep_tepat_waktu_pemberian: 'resep_tepat_waktu_pemberian',
+    resep_ket_tepat_waktu_pemberian: 'resep_ket_tepat_waktu_pemberian',
+    resep_ada_tidak_duplikasi_obat: 'resep_ada_tidak_duplikasi_obat',
+    resep_ket_ada_tidak_duplikasi_obat: 'resep_ket_ada_tidak_duplikasi_obat',
+    resep_interaksi_obat: 'resep_interaksi_obat',
+    resep_ket_interaksi_obat: 'resep_ket_interaksi_obat',
+    resep_kontra_indikasi_obat: 'resep_kontra_indikasi_obat',
+    resep_ket_kontra_indikasi_obat: 'resep_ket_kontra_indikasi_obat',
+    obat_tepat_pasien: 'obat_tepat_pasien',
+    obat_tepat_obat: 'obat_tepat_obat',
+    obat_tepat_dosis: 'obat_tepat_dosis',
+    obat_tepat_cara_pemberian: 'obat_tepat_cara_pemberian',
+    obat_tepat_waktu_pemberian: 'obat_tepat_waktu_pemberian',
+    nip: 'nip'
+  };
+
+  export type TelaahFarmasiScalarFieldEnum = (typeof TelaahFarmasiScalarFieldEnum)[keyof typeof TelaahFarmasiScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -11122,6 +13384,31 @@ export namespace Prisma {
   };
 
   export type RegPeriksaOrderByRelevanceFieldEnum = (typeof RegPeriksaOrderByRelevanceFieldEnum)[keyof typeof RegPeriksaOrderByRelevanceFieldEnum]
+
+
+  export const ResepObatOrderByRelevanceFieldEnum: {
+    no_resep: 'no_resep',
+    no_rawat: 'no_rawat',
+    kd_dokter: 'kd_dokter'
+  };
+
+  export type ResepObatOrderByRelevanceFieldEnum = (typeof ResepObatOrderByRelevanceFieldEnum)[keyof typeof ResepObatOrderByRelevanceFieldEnum]
+
+
+  export const TelaahFarmasiOrderByRelevanceFieldEnum: {
+    no_resep: 'no_resep',
+    resep_ket_identifikasi_pasien: 'resep_ket_identifikasi_pasien',
+    resep_ket_tepat_obat: 'resep_ket_tepat_obat',
+    resep_ket_tepat_dosis: 'resep_ket_tepat_dosis',
+    resep_ket_tepat_cara_pemberian: 'resep_ket_tepat_cara_pemberian',
+    resep_ket_tepat_waktu_pemberian: 'resep_ket_tepat_waktu_pemberian',
+    resep_ket_ada_tidak_duplikasi_obat: 'resep_ket_ada_tidak_duplikasi_obat',
+    resep_ket_interaksi_obat: 'resep_ket_interaksi_obat',
+    resep_ket_kontra_indikasi_obat: 'resep_ket_kontra_indikasi_obat',
+    nip: 'nip'
+  };
+
+  export type TelaahFarmasiOrderByRelevanceFieldEnum = (typeof TelaahFarmasiOrderByRelevanceFieldEnum)[keyof typeof TelaahFarmasiOrderByRelevanceFieldEnum]
 
 
   /**
@@ -11301,6 +13588,20 @@ export namespace Prisma {
    * Reference to a field of type 'StatusPoli'
    */
   export type EnumStatusPoliFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusPoli'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusResepObat'
+   */
+  export type EnumStatusResepObatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusResepObat'>
+    
+
+
+  /**
+   * Reference to a field of type 'TelaahStatus'
+   */
+  export type EnumTelaahStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TelaahStatus'>
     
   /**
    * Deep Input Types
@@ -12064,6 +14365,227 @@ export namespace Prisma {
     sttsumur?: EnumStatusUmurWithAggregatesFilter<"RegPeriksa"> | $Enums.StatusUmur
     status_bayar?: EnumStatusBayarWithAggregatesFilter<"RegPeriksa"> | $Enums.StatusBayar
     status_poli?: EnumStatusPoliWithAggregatesFilter<"RegPeriksa"> | $Enums.StatusPoli
+  }
+
+  export type ResepObatWhereInput = {
+    AND?: ResepObatWhereInput | ResepObatWhereInput[]
+    OR?: ResepObatWhereInput[]
+    NOT?: ResepObatWhereInput | ResepObatWhereInput[]
+    no_resep?: StringFilter<"ResepObat"> | string
+    tgl_perawatan?: DateTimeFilter<"ResepObat"> | Date | string
+    jam?: DateTimeFilter<"ResepObat"> | Date | string
+    no_rawat?: StringFilter<"ResepObat"> | string
+    kd_dokter?: StringFilter<"ResepObat"> | string
+    tgl_peresepan?: DateTimeFilter<"ResepObat"> | Date | string
+    jam_peresepan?: DateTimeFilter<"ResepObat"> | Date | string
+    status?: EnumStatusResepObatFilter<"ResepObat"> | $Enums.StatusResepObat
+    tgl_penyerahan?: DateTimeFilter<"ResepObat"> | Date | string
+    jam_penyerahan?: DateTimeFilter<"ResepObat"> | Date | string
+  }
+
+  export type ResepObatOrderByWithRelationInput = {
+    no_resep?: SortOrder
+    tgl_perawatan?: SortOrder
+    jam?: SortOrder
+    no_rawat?: SortOrder
+    kd_dokter?: SortOrder
+    tgl_peresepan?: SortOrder
+    jam_peresepan?: SortOrder
+    status?: SortOrder
+    tgl_penyerahan?: SortOrder
+    jam_penyerahan?: SortOrder
+    _relevance?: ResepObatOrderByRelevanceInput
+  }
+
+  export type ResepObatWhereUniqueInput = Prisma.AtLeast<{
+    no_resep?: string
+    AND?: ResepObatWhereInput | ResepObatWhereInput[]
+    OR?: ResepObatWhereInput[]
+    NOT?: ResepObatWhereInput | ResepObatWhereInput[]
+    tgl_perawatan?: DateTimeFilter<"ResepObat"> | Date | string
+    jam?: DateTimeFilter<"ResepObat"> | Date | string
+    no_rawat?: StringFilter<"ResepObat"> | string
+    kd_dokter?: StringFilter<"ResepObat"> | string
+    tgl_peresepan?: DateTimeFilter<"ResepObat"> | Date | string
+    jam_peresepan?: DateTimeFilter<"ResepObat"> | Date | string
+    status?: EnumStatusResepObatFilter<"ResepObat"> | $Enums.StatusResepObat
+    tgl_penyerahan?: DateTimeFilter<"ResepObat"> | Date | string
+    jam_penyerahan?: DateTimeFilter<"ResepObat"> | Date | string
+  }, "no_resep">
+
+  export type ResepObatOrderByWithAggregationInput = {
+    no_resep?: SortOrder
+    tgl_perawatan?: SortOrder
+    jam?: SortOrder
+    no_rawat?: SortOrder
+    kd_dokter?: SortOrder
+    tgl_peresepan?: SortOrder
+    jam_peresepan?: SortOrder
+    status?: SortOrder
+    tgl_penyerahan?: SortOrder
+    jam_penyerahan?: SortOrder
+    _count?: ResepObatCountOrderByAggregateInput
+    _max?: ResepObatMaxOrderByAggregateInput
+    _min?: ResepObatMinOrderByAggregateInput
+  }
+
+  export type ResepObatScalarWhereWithAggregatesInput = {
+    AND?: ResepObatScalarWhereWithAggregatesInput | ResepObatScalarWhereWithAggregatesInput[]
+    OR?: ResepObatScalarWhereWithAggregatesInput[]
+    NOT?: ResepObatScalarWhereWithAggregatesInput | ResepObatScalarWhereWithAggregatesInput[]
+    no_resep?: StringWithAggregatesFilter<"ResepObat"> | string
+    tgl_perawatan?: DateTimeWithAggregatesFilter<"ResepObat"> | Date | string
+    jam?: DateTimeWithAggregatesFilter<"ResepObat"> | Date | string
+    no_rawat?: StringWithAggregatesFilter<"ResepObat"> | string
+    kd_dokter?: StringWithAggregatesFilter<"ResepObat"> | string
+    tgl_peresepan?: DateTimeWithAggregatesFilter<"ResepObat"> | Date | string
+    jam_peresepan?: DateTimeWithAggregatesFilter<"ResepObat"> | Date | string
+    status?: EnumStatusResepObatWithAggregatesFilter<"ResepObat"> | $Enums.StatusResepObat
+    tgl_penyerahan?: DateTimeWithAggregatesFilter<"ResepObat"> | Date | string
+    jam_penyerahan?: DateTimeWithAggregatesFilter<"ResepObat"> | Date | string
+  }
+
+  export type TelaahFarmasiWhereInput = {
+    AND?: TelaahFarmasiWhereInput | TelaahFarmasiWhereInput[]
+    OR?: TelaahFarmasiWhereInput[]
+    NOT?: TelaahFarmasiWhereInput | TelaahFarmasiWhereInput[]
+    no_resep?: StringFilter<"TelaahFarmasi"> | string
+    resep_identifikasi_pasien?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_dosis?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_cara_pemberian?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_waktu_pemberian?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_ada_tidak_duplikasi_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_interaksi_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_kontra_indikasi_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    obat_tepat_pasien?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_dosis?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    nip?: StringNullableFilter<"TelaahFarmasi"> | string | null
+  }
+
+  export type TelaahFarmasiOrderByWithRelationInput = {
+    no_resep?: SortOrder
+    resep_identifikasi_pasien?: SortOrderInput | SortOrder
+    resep_ket_identifikasi_pasien?: SortOrderInput | SortOrder
+    resep_tepat_obat?: SortOrderInput | SortOrder
+    resep_ket_tepat_obat?: SortOrderInput | SortOrder
+    resep_tepat_dosis?: SortOrderInput | SortOrder
+    resep_ket_tepat_dosis?: SortOrderInput | SortOrder
+    resep_tepat_cara_pemberian?: SortOrderInput | SortOrder
+    resep_ket_tepat_cara_pemberian?: SortOrderInput | SortOrder
+    resep_tepat_waktu_pemberian?: SortOrderInput | SortOrder
+    resep_ket_tepat_waktu_pemberian?: SortOrderInput | SortOrder
+    resep_ada_tidak_duplikasi_obat?: SortOrderInput | SortOrder
+    resep_ket_ada_tidak_duplikasi_obat?: SortOrderInput | SortOrder
+    resep_interaksi_obat?: SortOrderInput | SortOrder
+    resep_ket_interaksi_obat?: SortOrderInput | SortOrder
+    resep_kontra_indikasi_obat?: SortOrderInput | SortOrder
+    resep_ket_kontra_indikasi_obat?: SortOrderInput | SortOrder
+    obat_tepat_pasien?: SortOrderInput | SortOrder
+    obat_tepat_obat?: SortOrderInput | SortOrder
+    obat_tepat_dosis?: SortOrderInput | SortOrder
+    obat_tepat_cara_pemberian?: SortOrderInput | SortOrder
+    obat_tepat_waktu_pemberian?: SortOrderInput | SortOrder
+    nip?: SortOrderInput | SortOrder
+    _relevance?: TelaahFarmasiOrderByRelevanceInput
+  }
+
+  export type TelaahFarmasiWhereUniqueInput = Prisma.AtLeast<{
+    no_resep?: string
+    AND?: TelaahFarmasiWhereInput | TelaahFarmasiWhereInput[]
+    OR?: TelaahFarmasiWhereInput[]
+    NOT?: TelaahFarmasiWhereInput | TelaahFarmasiWhereInput[]
+    resep_identifikasi_pasien?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_dosis?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_cara_pemberian?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_waktu_pemberian?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_ada_tidak_duplikasi_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_interaksi_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    resep_kontra_indikasi_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: StringNullableFilter<"TelaahFarmasi"> | string | null
+    obat_tepat_pasien?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_obat?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_dosis?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: EnumTelaahStatusNullableFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    nip?: StringNullableFilter<"TelaahFarmasi"> | string | null
+  }, "no_resep">
+
+  export type TelaahFarmasiOrderByWithAggregationInput = {
+    no_resep?: SortOrder
+    resep_identifikasi_pasien?: SortOrderInput | SortOrder
+    resep_ket_identifikasi_pasien?: SortOrderInput | SortOrder
+    resep_tepat_obat?: SortOrderInput | SortOrder
+    resep_ket_tepat_obat?: SortOrderInput | SortOrder
+    resep_tepat_dosis?: SortOrderInput | SortOrder
+    resep_ket_tepat_dosis?: SortOrderInput | SortOrder
+    resep_tepat_cara_pemberian?: SortOrderInput | SortOrder
+    resep_ket_tepat_cara_pemberian?: SortOrderInput | SortOrder
+    resep_tepat_waktu_pemberian?: SortOrderInput | SortOrder
+    resep_ket_tepat_waktu_pemberian?: SortOrderInput | SortOrder
+    resep_ada_tidak_duplikasi_obat?: SortOrderInput | SortOrder
+    resep_ket_ada_tidak_duplikasi_obat?: SortOrderInput | SortOrder
+    resep_interaksi_obat?: SortOrderInput | SortOrder
+    resep_ket_interaksi_obat?: SortOrderInput | SortOrder
+    resep_kontra_indikasi_obat?: SortOrderInput | SortOrder
+    resep_ket_kontra_indikasi_obat?: SortOrderInput | SortOrder
+    obat_tepat_pasien?: SortOrderInput | SortOrder
+    obat_tepat_obat?: SortOrderInput | SortOrder
+    obat_tepat_dosis?: SortOrderInput | SortOrder
+    obat_tepat_cara_pemberian?: SortOrderInput | SortOrder
+    obat_tepat_waktu_pemberian?: SortOrderInput | SortOrder
+    nip?: SortOrderInput | SortOrder
+    _count?: TelaahFarmasiCountOrderByAggregateInput
+    _max?: TelaahFarmasiMaxOrderByAggregateInput
+    _min?: TelaahFarmasiMinOrderByAggregateInput
+  }
+
+  export type TelaahFarmasiScalarWhereWithAggregatesInput = {
+    AND?: TelaahFarmasiScalarWhereWithAggregatesInput | TelaahFarmasiScalarWhereWithAggregatesInput[]
+    OR?: TelaahFarmasiScalarWhereWithAggregatesInput[]
+    NOT?: TelaahFarmasiScalarWhereWithAggregatesInput | TelaahFarmasiScalarWhereWithAggregatesInput[]
+    no_resep?: StringWithAggregatesFilter<"TelaahFarmasi"> | string
+    resep_identifikasi_pasien?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_obat?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_dosis?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_cara_pemberian?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+    resep_tepat_waktu_pemberian?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+    resep_ada_tidak_duplikasi_obat?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+    resep_interaksi_obat?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+    resep_kontra_indikasi_obat?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+    obat_tepat_pasien?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_obat?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_dosis?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
+    nip?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
   }
 
   export type DataTriaseIgdCreateInput = {
@@ -12931,6 +15453,279 @@ export namespace Prisma {
     sttsumur?: EnumStatusUmurFieldUpdateOperationsInput | $Enums.StatusUmur
     status_bayar?: EnumStatusBayarFieldUpdateOperationsInput | $Enums.StatusBayar
     status_poli?: EnumStatusPoliFieldUpdateOperationsInput | $Enums.StatusPoli
+  }
+
+  export type ResepObatCreateInput = {
+    no_resep: string
+    tgl_perawatan: Date | string
+    jam: Date | string
+    no_rawat: string
+    kd_dokter: string
+    tgl_peresepan: Date | string
+    jam_peresepan: Date | string
+    status: $Enums.StatusResepObat
+    tgl_penyerahan: Date | string
+    jam_penyerahan: Date | string
+  }
+
+  export type ResepObatUncheckedCreateInput = {
+    no_resep: string
+    tgl_perawatan: Date | string
+    jam: Date | string
+    no_rawat: string
+    kd_dokter: string
+    tgl_peresepan: Date | string
+    jam_peresepan: Date | string
+    status: $Enums.StatusResepObat
+    tgl_penyerahan: Date | string
+    jam_penyerahan: Date | string
+  }
+
+  export type ResepObatUpdateInput = {
+    no_resep?: StringFieldUpdateOperationsInput | string
+    tgl_perawatan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam?: DateTimeFieldUpdateOperationsInput | Date | string
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    tgl_peresepan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_peresepan?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusResepObatFieldUpdateOperationsInput | $Enums.StatusResepObat
+    tgl_penyerahan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_penyerahan?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResepObatUncheckedUpdateInput = {
+    no_resep?: StringFieldUpdateOperationsInput | string
+    tgl_perawatan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam?: DateTimeFieldUpdateOperationsInput | Date | string
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    tgl_peresepan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_peresepan?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusResepObatFieldUpdateOperationsInput | $Enums.StatusResepObat
+    tgl_penyerahan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_penyerahan?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResepObatCreateManyInput = {
+    no_resep: string
+    tgl_perawatan: Date | string
+    jam: Date | string
+    no_rawat: string
+    kd_dokter: string
+    tgl_peresepan: Date | string
+    jam_peresepan: Date | string
+    status: $Enums.StatusResepObat
+    tgl_penyerahan: Date | string
+    jam_penyerahan: Date | string
+  }
+
+  export type ResepObatUpdateManyMutationInput = {
+    no_resep?: StringFieldUpdateOperationsInput | string
+    tgl_perawatan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam?: DateTimeFieldUpdateOperationsInput | Date | string
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    tgl_peresepan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_peresepan?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusResepObatFieldUpdateOperationsInput | $Enums.StatusResepObat
+    tgl_penyerahan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_penyerahan?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResepObatUncheckedUpdateManyInput = {
+    no_resep?: StringFieldUpdateOperationsInput | string
+    tgl_perawatan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam?: DateTimeFieldUpdateOperationsInput | Date | string
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    tgl_peresepan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_peresepan?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusResepObatFieldUpdateOperationsInput | $Enums.StatusResepObat
+    tgl_penyerahan?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_penyerahan?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TelaahFarmasiCreateInput = {
+    no_resep: string
+    resep_identifikasi_pasien?: $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: string | null
+    resep_tepat_obat?: $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: string | null
+    resep_tepat_dosis?: $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: string | null
+    resep_tepat_cara_pemberian?: $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: string | null
+    resep_tepat_waktu_pemberian?: $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: string | null
+    resep_ada_tidak_duplikasi_obat?: $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: string | null
+    resep_interaksi_obat?: $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: string | null
+    resep_kontra_indikasi_obat?: $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: string | null
+    obat_tepat_pasien?: $Enums.TelaahStatus | null
+    obat_tepat_obat?: $Enums.TelaahStatus | null
+    obat_tepat_dosis?: $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: $Enums.TelaahStatus | null
+    nip?: string | null
+  }
+
+  export type TelaahFarmasiUncheckedCreateInput = {
+    no_resep: string
+    resep_identifikasi_pasien?: $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: string | null
+    resep_tepat_obat?: $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: string | null
+    resep_tepat_dosis?: $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: string | null
+    resep_tepat_cara_pemberian?: $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: string | null
+    resep_tepat_waktu_pemberian?: $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: string | null
+    resep_ada_tidak_duplikasi_obat?: $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: string | null
+    resep_interaksi_obat?: $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: string | null
+    resep_kontra_indikasi_obat?: $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: string | null
+    obat_tepat_pasien?: $Enums.TelaahStatus | null
+    obat_tepat_obat?: $Enums.TelaahStatus | null
+    obat_tepat_dosis?: $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: $Enums.TelaahStatus | null
+    nip?: string | null
+  }
+
+  export type TelaahFarmasiUpdateInput = {
+    no_resep?: StringFieldUpdateOperationsInput | string
+    resep_identifikasi_pasien?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_dosis?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_cara_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_waktu_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_ada_tidak_duplikasi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_interaksi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_kontra_indikasi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    obat_tepat_pasien?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_dosis?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    nip?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type TelaahFarmasiUncheckedUpdateInput = {
+    no_resep?: StringFieldUpdateOperationsInput | string
+    resep_identifikasi_pasien?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_dosis?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_cara_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_waktu_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_ada_tidak_duplikasi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_interaksi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_kontra_indikasi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    obat_tepat_pasien?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_dosis?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    nip?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type TelaahFarmasiCreateManyInput = {
+    no_resep: string
+    resep_identifikasi_pasien?: $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: string | null
+    resep_tepat_obat?: $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: string | null
+    resep_tepat_dosis?: $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: string | null
+    resep_tepat_cara_pemberian?: $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: string | null
+    resep_tepat_waktu_pemberian?: $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: string | null
+    resep_ada_tidak_duplikasi_obat?: $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: string | null
+    resep_interaksi_obat?: $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: string | null
+    resep_kontra_indikasi_obat?: $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: string | null
+    obat_tepat_pasien?: $Enums.TelaahStatus | null
+    obat_tepat_obat?: $Enums.TelaahStatus | null
+    obat_tepat_dosis?: $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: $Enums.TelaahStatus | null
+    nip?: string | null
+  }
+
+  export type TelaahFarmasiUpdateManyMutationInput = {
+    no_resep?: StringFieldUpdateOperationsInput | string
+    resep_identifikasi_pasien?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_dosis?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_cara_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_waktu_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_ada_tidak_duplikasi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_interaksi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_kontra_indikasi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    obat_tepat_pasien?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_dosis?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    nip?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type TelaahFarmasiUncheckedUpdateManyInput = {
+    no_resep?: StringFieldUpdateOperationsInput | string
+    resep_identifikasi_pasien?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_identifikasi_pasien?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_dosis?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_dosis?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_cara_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_cara_pemberian?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_tepat_waktu_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_tepat_waktu_pemberian?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_ada_tidak_duplikasi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_ada_tidak_duplikasi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_interaksi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_interaksi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    resep_kontra_indikasi_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    resep_ket_kontra_indikasi_obat?: NullableStringFieldUpdateOperationsInput | string | null
+    obat_tepat_pasien?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_obat?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_dosis?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_cara_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    obat_tepat_waktu_pemberian?: NullableEnumTelaahStatusFieldUpdateOperationsInput | $Enums.TelaahStatus | null
+    nip?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -14044,6 +16839,169 @@ export namespace Prisma {
     _max?: NestedEnumStatusPoliFilter<$PrismaModel>
   }
 
+  export type EnumStatusResepObatFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusResepObat | EnumStatusResepObatFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusResepObat[]
+    notIn?: $Enums.StatusResepObat[]
+    not?: NestedEnumStatusResepObatFilter<$PrismaModel> | $Enums.StatusResepObat
+  }
+
+  export type ResepObatOrderByRelevanceInput = {
+    fields: ResepObatOrderByRelevanceFieldEnum | ResepObatOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ResepObatCountOrderByAggregateInput = {
+    no_resep?: SortOrder
+    tgl_perawatan?: SortOrder
+    jam?: SortOrder
+    no_rawat?: SortOrder
+    kd_dokter?: SortOrder
+    tgl_peresepan?: SortOrder
+    jam_peresepan?: SortOrder
+    status?: SortOrder
+    tgl_penyerahan?: SortOrder
+    jam_penyerahan?: SortOrder
+  }
+
+  export type ResepObatMaxOrderByAggregateInput = {
+    no_resep?: SortOrder
+    tgl_perawatan?: SortOrder
+    jam?: SortOrder
+    no_rawat?: SortOrder
+    kd_dokter?: SortOrder
+    tgl_peresepan?: SortOrder
+    jam_peresepan?: SortOrder
+    status?: SortOrder
+    tgl_penyerahan?: SortOrder
+    jam_penyerahan?: SortOrder
+  }
+
+  export type ResepObatMinOrderByAggregateInput = {
+    no_resep?: SortOrder
+    tgl_perawatan?: SortOrder
+    jam?: SortOrder
+    no_rawat?: SortOrder
+    kd_dokter?: SortOrder
+    tgl_peresepan?: SortOrder
+    jam_peresepan?: SortOrder
+    status?: SortOrder
+    tgl_penyerahan?: SortOrder
+    jam_penyerahan?: SortOrder
+  }
+
+  export type EnumStatusResepObatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusResepObat | EnumStatusResepObatFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusResepObat[]
+    notIn?: $Enums.StatusResepObat[]
+    not?: NestedEnumStatusResepObatWithAggregatesFilter<$PrismaModel> | $Enums.StatusResepObat
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusResepObatFilter<$PrismaModel>
+    _max?: NestedEnumStatusResepObatFilter<$PrismaModel>
+  }
+
+  export type EnumTelaahStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.TelaahStatus | EnumTelaahStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TelaahStatus[] | null
+    notIn?: $Enums.TelaahStatus[] | null
+    not?: NestedEnumTelaahStatusNullableFilter<$PrismaModel> | $Enums.TelaahStatus | null
+  }
+
+  export type TelaahFarmasiOrderByRelevanceInput = {
+    fields: TelaahFarmasiOrderByRelevanceFieldEnum | TelaahFarmasiOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type TelaahFarmasiCountOrderByAggregateInput = {
+    no_resep?: SortOrder
+    resep_identifikasi_pasien?: SortOrder
+    resep_ket_identifikasi_pasien?: SortOrder
+    resep_tepat_obat?: SortOrder
+    resep_ket_tepat_obat?: SortOrder
+    resep_tepat_dosis?: SortOrder
+    resep_ket_tepat_dosis?: SortOrder
+    resep_tepat_cara_pemberian?: SortOrder
+    resep_ket_tepat_cara_pemberian?: SortOrder
+    resep_tepat_waktu_pemberian?: SortOrder
+    resep_ket_tepat_waktu_pemberian?: SortOrder
+    resep_ada_tidak_duplikasi_obat?: SortOrder
+    resep_ket_ada_tidak_duplikasi_obat?: SortOrder
+    resep_interaksi_obat?: SortOrder
+    resep_ket_interaksi_obat?: SortOrder
+    resep_kontra_indikasi_obat?: SortOrder
+    resep_ket_kontra_indikasi_obat?: SortOrder
+    obat_tepat_pasien?: SortOrder
+    obat_tepat_obat?: SortOrder
+    obat_tepat_dosis?: SortOrder
+    obat_tepat_cara_pemberian?: SortOrder
+    obat_tepat_waktu_pemberian?: SortOrder
+    nip?: SortOrder
+  }
+
+  export type TelaahFarmasiMaxOrderByAggregateInput = {
+    no_resep?: SortOrder
+    resep_identifikasi_pasien?: SortOrder
+    resep_ket_identifikasi_pasien?: SortOrder
+    resep_tepat_obat?: SortOrder
+    resep_ket_tepat_obat?: SortOrder
+    resep_tepat_dosis?: SortOrder
+    resep_ket_tepat_dosis?: SortOrder
+    resep_tepat_cara_pemberian?: SortOrder
+    resep_ket_tepat_cara_pemberian?: SortOrder
+    resep_tepat_waktu_pemberian?: SortOrder
+    resep_ket_tepat_waktu_pemberian?: SortOrder
+    resep_ada_tidak_duplikasi_obat?: SortOrder
+    resep_ket_ada_tidak_duplikasi_obat?: SortOrder
+    resep_interaksi_obat?: SortOrder
+    resep_ket_interaksi_obat?: SortOrder
+    resep_kontra_indikasi_obat?: SortOrder
+    resep_ket_kontra_indikasi_obat?: SortOrder
+    obat_tepat_pasien?: SortOrder
+    obat_tepat_obat?: SortOrder
+    obat_tepat_dosis?: SortOrder
+    obat_tepat_cara_pemberian?: SortOrder
+    obat_tepat_waktu_pemberian?: SortOrder
+    nip?: SortOrder
+  }
+
+  export type TelaahFarmasiMinOrderByAggregateInput = {
+    no_resep?: SortOrder
+    resep_identifikasi_pasien?: SortOrder
+    resep_ket_identifikasi_pasien?: SortOrder
+    resep_tepat_obat?: SortOrder
+    resep_ket_tepat_obat?: SortOrder
+    resep_tepat_dosis?: SortOrder
+    resep_ket_tepat_dosis?: SortOrder
+    resep_tepat_cara_pemberian?: SortOrder
+    resep_ket_tepat_cara_pemberian?: SortOrder
+    resep_tepat_waktu_pemberian?: SortOrder
+    resep_ket_tepat_waktu_pemberian?: SortOrder
+    resep_ada_tidak_duplikasi_obat?: SortOrder
+    resep_ket_ada_tidak_duplikasi_obat?: SortOrder
+    resep_interaksi_obat?: SortOrder
+    resep_ket_interaksi_obat?: SortOrder
+    resep_kontra_indikasi_obat?: SortOrder
+    resep_ket_kontra_indikasi_obat?: SortOrder
+    obat_tepat_pasien?: SortOrder
+    obat_tepat_obat?: SortOrder
+    obat_tepat_dosis?: SortOrder
+    obat_tepat_cara_pemberian?: SortOrder
+    obat_tepat_waktu_pemberian?: SortOrder
+    nip?: SortOrder
+  }
+
+  export type EnumTelaahStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TelaahStatus | EnumTelaahStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TelaahStatus[] | null
+    notIn?: $Enums.TelaahStatus[] | null
+    not?: NestedEnumTelaahStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.TelaahStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumTelaahStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumTelaahStatusNullableFilter<$PrismaModel>
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -14282,6 +17240,14 @@ export namespace Prisma {
     update?: DetailNotaInapUpdateWithWhereUniqueWithoutRegPeriksaInput | DetailNotaInapUpdateWithWhereUniqueWithoutRegPeriksaInput[]
     updateMany?: DetailNotaInapUpdateManyWithWhereWithoutRegPeriksaInput | DetailNotaInapUpdateManyWithWhereWithoutRegPeriksaInput[]
     deleteMany?: DetailNotaInapScalarWhereInput | DetailNotaInapScalarWhereInput[]
+  }
+
+  export type EnumStatusResepObatFieldUpdateOperationsInput = {
+    set?: $Enums.StatusResepObat
+  }
+
+  export type NullableEnumTelaahStatusFieldUpdateOperationsInput = {
+    set?: $Enums.TelaahStatus | null
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -14864,6 +17830,40 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusPoliFilter<$PrismaModel>
     _max?: NestedEnumStatusPoliFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStatusResepObatFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusResepObat | EnumStatusResepObatFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusResepObat[]
+    notIn?: $Enums.StatusResepObat[]
+    not?: NestedEnumStatusResepObatFilter<$PrismaModel> | $Enums.StatusResepObat
+  }
+
+  export type NestedEnumStatusResepObatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusResepObat | EnumStatusResepObatFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusResepObat[]
+    notIn?: $Enums.StatusResepObat[]
+    not?: NestedEnumStatusResepObatWithAggregatesFilter<$PrismaModel> | $Enums.StatusResepObat
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusResepObatFilter<$PrismaModel>
+    _max?: NestedEnumStatusResepObatFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTelaahStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.TelaahStatus | EnumTelaahStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TelaahStatus[] | null
+    notIn?: $Enums.TelaahStatus[] | null
+    not?: NestedEnumTelaahStatusNullableFilter<$PrismaModel> | $Enums.TelaahStatus | null
+  }
+
+  export type NestedEnumTelaahStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TelaahStatus | EnumTelaahStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TelaahStatus[] | null
+    notIn?: $Enums.TelaahStatus[] | null
+    not?: NestedEnumTelaahStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.TelaahStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumTelaahStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumTelaahStatusNullableFilter<$PrismaModel>
   }
 
   export type RegPeriksaCreateWithoutDetailNotaInapInput = {

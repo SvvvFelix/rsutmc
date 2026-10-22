@@ -11,6 +11,7 @@ const mockQueryRaw = jest.fn();
 
 jest.unstable_mockModule("../../config/prisma.js", () => ({
   default: {
+    
     $queryRaw: mockQueryRaw,
   },
 }));

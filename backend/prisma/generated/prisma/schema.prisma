@@ -314,6 +314,26 @@ enum StatusPoli {
   Baru
 }
 
+model ResepObat {
+  no_resep       String          @id @db.VarChar(14)
+  tgl_perawatan  DateTime        @db.Date
+  jam            DateTime        @db.Time(0)
+  no_rawat       String          @db.VarChar(17)
+  kd_dokter      String          @db.VarChar(20)
+  tgl_peresepan  DateTime        @db.Date
+  jam_peresepan  DateTime        @db.Time(0)
+  status         StatusResepObat
+  tgl_penyerahan DateTime        @db.Date
+  jam_penyerahan DateTime        @db.Time(0)
+
+  @@map("resep_obat")
+}
+
+enum StatusResepObat {
+  ralan
+  ranap
+}
+
 generator client {
   provider = "prisma-client-js"
   output   = "../generated/prisma"
@@ -321,4 +341,47 @@ generator client {
 
 datasource db {
   provider = "mysql"
+}
+
+model TelaahFarmasi {
+  no_resep String @id @db.VarChar(14)
+
+  resep_identifikasi_pasien     TelaahStatus?
+  resep_ket_identifikasi_pasien String?       @db.VarChar(30)
+
+  resep_tepat_obat     TelaahStatus?
+  resep_ket_tepat_obat String?       @db.VarChar(30)
+
+  resep_tepat_dosis     TelaahStatus?
+  resep_ket_tepat_dosis String?       @db.VarChar(30)
+
+  resep_tepat_cara_pemberian     TelaahStatus?
+  resep_ket_tepat_cara_pemberian String?       @db.VarChar(30)
+
+  resep_tepat_waktu_pemberian     TelaahStatus?
+  resep_ket_tepat_waktu_pemberian String?       @db.VarChar(30)
+
+  resep_ada_tidak_duplikasi_obat     TelaahStatus?
+  resep_ket_ada_tidak_duplikasi_obat String?       @db.VarChar(30)
+
+  resep_interaksi_obat     TelaahStatus?
+  resep_ket_interaksi_obat String?       @db.VarChar(30)
+
+  resep_kontra_indikasi_obat     TelaahStatus?
+  resep_ket_kontra_indikasi_obat String?       @db.VarChar(30)
+
+  obat_tepat_pasien          TelaahStatus?
+  obat_tepat_obat            TelaahStatus?
+  obat_tepat_dosis           TelaahStatus?
+  obat_tepat_cara_pemberian  TelaahStatus?
+  obat_tepat_waktu_pemberian TelaahStatus?
+
+  nip String? @db.VarChar(20)
+
+  @@map("telaah_farmasi")
+}
+
+enum TelaahStatus {
+  Ya
+  Tidak
 }

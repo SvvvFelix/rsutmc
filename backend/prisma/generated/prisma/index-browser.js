@@ -243,6 +243,45 @@ exports.Prisma.RegPeriksaScalarFieldEnum = {
   status_poli: 'status_poli'
 };
 
+exports.Prisma.ResepObatScalarFieldEnum = {
+  no_resep: 'no_resep',
+  tgl_perawatan: 'tgl_perawatan',
+  jam: 'jam',
+  no_rawat: 'no_rawat',
+  kd_dokter: 'kd_dokter',
+  tgl_peresepan: 'tgl_peresepan',
+  jam_peresepan: 'jam_peresepan',
+  status: 'status',
+  tgl_penyerahan: 'tgl_penyerahan',
+  jam_penyerahan: 'jam_penyerahan'
+};
+
+exports.Prisma.TelaahFarmasiScalarFieldEnum = {
+  no_resep: 'no_resep',
+  resep_identifikasi_pasien: 'resep_identifikasi_pasien',
+  resep_ket_identifikasi_pasien: 'resep_ket_identifikasi_pasien',
+  resep_tepat_obat: 'resep_tepat_obat',
+  resep_ket_tepat_obat: 'resep_ket_tepat_obat',
+  resep_tepat_dosis: 'resep_tepat_dosis',
+  resep_ket_tepat_dosis: 'resep_ket_tepat_dosis',
+  resep_tepat_cara_pemberian: 'resep_tepat_cara_pemberian',
+  resep_ket_tepat_cara_pemberian: 'resep_ket_tepat_cara_pemberian',
+  resep_tepat_waktu_pemberian: 'resep_tepat_waktu_pemberian',
+  resep_ket_tepat_waktu_pemberian: 'resep_ket_tepat_waktu_pemberian',
+  resep_ada_tidak_duplikasi_obat: 'resep_ada_tidak_duplikasi_obat',
+  resep_ket_ada_tidak_duplikasi_obat: 'resep_ket_ada_tidak_duplikasi_obat',
+  resep_interaksi_obat: 'resep_interaksi_obat',
+  resep_ket_interaksi_obat: 'resep_ket_interaksi_obat',
+  resep_kontra_indikasi_obat: 'resep_kontra_indikasi_obat',
+  resep_ket_kontra_indikasi_obat: 'resep_ket_kontra_indikasi_obat',
+  obat_tepat_pasien: 'obat_tepat_pasien',
+  obat_tepat_obat: 'obat_tepat_obat',
+  obat_tepat_dosis: 'obat_tepat_dosis',
+  obat_tepat_cara_pemberian: 'obat_tepat_cara_pemberian',
+  obat_tepat_waktu_pemberian: 'obat_tepat_waktu_pemberian',
+  nip: 'nip'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -327,6 +366,25 @@ exports.Prisma.RegPeriksaOrderByRelevanceFieldEnum = {
   almt_pj: 'almt_pj',
   hubunganpj: 'hubunganpj',
   kd_pj: 'kd_pj'
+};
+
+exports.Prisma.ResepObatOrderByRelevanceFieldEnum = {
+  no_resep: 'no_resep',
+  no_rawat: 'no_rawat',
+  kd_dokter: 'kd_dokter'
+};
+
+exports.Prisma.TelaahFarmasiOrderByRelevanceFieldEnum = {
+  no_resep: 'no_resep',
+  resep_ket_identifikasi_pasien: 'resep_ket_identifikasi_pasien',
+  resep_ket_tepat_obat: 'resep_ket_tepat_obat',
+  resep_ket_tepat_dosis: 'resep_ket_tepat_dosis',
+  resep_ket_tepat_cara_pemberian: 'resep_ket_tepat_cara_pemberian',
+  resep_ket_tepat_waktu_pemberian: 'resep_ket_tepat_waktu_pemberian',
+  resep_ket_ada_tidak_duplikasi_obat: 'resep_ket_ada_tidak_duplikasi_obat',
+  resep_ket_interaksi_obat: 'resep_ket_interaksi_obat',
+  resep_ket_kontra_indikasi_obat: 'resep_ket_kontra_indikasi_obat',
+  nip: 'nip'
 };
 exports.CaraMasuk = exports.$Enums.CaraMasuk = {
   Jalan: 'Jalan',
@@ -469,6 +527,16 @@ exports.StatusPoli = exports.$Enums.StatusPoli = {
   Baru: 'Baru'
 };
 
+exports.StatusResepObat = exports.$Enums.StatusResepObat = {
+  ralan: 'ralan',
+  ranap: 'ranap'
+};
+
+exports.TelaahStatus = exports.$Enums.TelaahStatus = {
+  Ya: 'Ya',
+  Tidak: 'Tidak'
+};
+
 exports.Prisma.ModelName = {
   DataTriaseIgd: 'DataTriaseIgd',
   DetailNotaInap: 'DetailNotaInap',
@@ -478,7 +546,9 @@ exports.Prisma.ModelName = {
   PeriksaLab: 'PeriksaLab',
   Petugas: 'Petugas',
   Poliklinik: 'Poliklinik',
-  RegPeriksa: 'RegPeriksa'
+  RegPeriksa: 'RegPeriksa',
+  ResepObat: 'ResepObat',
+  TelaahFarmasi: 'TelaahFarmasi'
 };
 
 /**

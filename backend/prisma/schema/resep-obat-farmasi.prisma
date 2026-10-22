@@ -1,0 +1,22 @@
+
+
+
+model ResepObat {
+  no_resep       String          @id @db.VarChar(14)
+  tgl_perawatan  DateTime        @db.Date
+  jam            DateTime        @db.Time(0)
+  no_rawat       String          @db.VarChar(17)
+  kd_dokter      String          @db.VarChar(20)
+  tgl_peresepan  DateTime        @db.Date
+  jam_peresepan  DateTime        @db.Time(0)
+  status         StatusResepObat
+  tgl_penyerahan DateTime        @db.Date
+  jam_penyerahan DateTime        @db.Time(0)
+
+  @@map("resep_obat")
+}
+
+enum StatusResepObat {
+  ralan
+  ranap
+}
