@@ -38,6 +38,10 @@ export default function Sidebar() {
           <Briefcase />
           <span>PoliKlinik</span>
         </NavLink>
+        <NavLink to="/farmasi">
+          <Briefcase />
+          <span>Farmasi</span>
+        </NavLink>
       </nav>
 
       <div className="sidebar-footer">

@@ -1,0 +1,686 @@
+/* =========================================================
+   FARMASI SUMMARY
+   Mandiri: semua class berawalan .fm, token warna dan font
+   didefinisikan di sini. Gaya mengikuti Poli.css, sehingga
+   keduanya tampil serasi dan tidak saling bentrok.
+   ========================================================= */
+
+/* ---------- Top bar ---------- */
+
+.fm-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  border-bottom: 1px solid #253340;
+}
+
+.fm-topbar *,
+.fm-topbar *::before,
+.fm-topbar *::after {
+  box-sizing: border-box;
+}
+
+.fm-topbar h1 {
+  margin: 0;
+  color: #edf3f5;
+  font-family: "Manrope", "IBM Plex Sans", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.fm-topbar-sub {
+  margin: 4px 0 0;
+  color: #8b9aa4;
+  font-size: 13px;
+}
+
+.fm-topbar-sync {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fm-topbar-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c5d0d6;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fm-topbar-live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.fm-topbar-live.is-on { color: #35d2bd; }
+.fm-topbar-live.is-off { color: #f45d63; }
+
+.fm-topbar-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 1px solid #253340;
+}
+
+.fm-topbar-time span {
+  color: #8b9aa4;
+  font-size: 11px;
+}
+
+.fm-topbar-time strong {
+  color: #edf3f5;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.fm-topbar-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #c5d0d6;
+  border: 1px solid #253340;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.fm-topbar-refresh:hover:not(:disabled) {
+  color: #35d2bd;
+  border-color: rgba(53, 210, 189, 0.28);
+  background: rgba(53, 210, 189, 0.1);
+}
+
+.fm-topbar-refresh:focus-visible {
+  outline: 2px solid #35d2bd;
+  outline-offset: 2px;
+}
+
+.fm-topbar-refresh:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.fm-topbar-refresh svg {
+  flex-shrink: 0;
+}
+
+.fm-topbar-refresh[data-busy="true"] svg {
+  animation: fm-spin 0.8s linear infinite;
+}
+
+@keyframes fm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Kontainer & token ---------- */
+
+.fm {
+  --fm-surface: #111a22;
+  --fm-line: #253340;
+  --fm-line-soft: rgba(148, 163, 184, 0.1);
+
+  --fm-text: #edf3f5;
+  --fm-text-2: #c5d0d6;
+  --fm-muted: #8b9aa4;
+
+  --fm-teal: #35d2bd;
+  --fm-teal-soft: rgba(53, 210, 189, 0.1);
+  --fm-teal-line: rgba(53, 210, 189, 0.28);
+
+  --fm-amber: #e9a63b;
+  --fm-amber-track: rgba(233, 166, 59, 0.22);
+
+  --fm-red: #f45d63;
+  --fm-red-soft: rgba(244, 93, 99, 0.1);
+  --fm-red-line: rgba(244, 93, 99, 0.32);
+
+  --fm-font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fm-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  width: 100%;
+  padding: 18px;
+  color: var(--fm-text);
+  font-family: var(--fm-font);
+  border: 1px solid var(--fm-line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #121e27, #0d141b);
+}
+
+.fm *,
+.fm *::before,
+.fm *::after {
+  box-sizing: border-box;
+}
+
+.fm ul,
+.fm dl,
+.fm dd,
+.fm h2,
+.fm h3,
+.fm p {
+  margin: 0;
+  padding: 0;
+}
+
+.fm ul {
+  list-style: none;
+}
+
+.fm__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+
+.fm__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.fm__title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.fm__tools {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.fm__search {
+  position: relative;
+  flex: 1 1 200px;
+  max-width: 280px;
+  color: var(--fm-muted);
+}
+
+.fm__search svg {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.fm__search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px 0 32px;
+  color: var(--fm-text);
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--fm-line);
+  border-radius: 8px;
+  background: var(--fm-surface);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.fm__search input::placeholder {
+  color: var(--fm-muted);
+}
+
+.fm__search input:focus-visible {
+  outline: none;
+  border-color: var(--fm-teal-line);
+  box-shadow: 0 0 0 3px var(--fm-teal-soft);
+}
+
+.fm button:focus-visible {
+  outline: 2px solid var(--fm-teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Filter tanggal ---------- */
+
+.fm__date {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.fm__date input {
+  width: 150px;
+  height: 34px;
+  padding: 0 10px;
+  color: var(--fm-text);
+  font-family: var(--fm-font);
+  font-size: 13px;
+  border: 1px solid var(--fm-teal);
+  border-radius: 8px;
+  background: var(--fm-surface);
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.fm__date input:hover {
+  border-color: var(--fm-teal-line);
+}
+
+.fm__date input:focus-visible {
+  outline: none;
+  border-color: var(--fm-teal-line);
+  box-shadow: 0 0 0 3px var(--fm-teal-soft);
+}
+
+/* Ikon kalender bawaan browser */
+.fm__date input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+  filter: invert(1);
+  transform: scale(2.1);
+}
+
+.fm__date input::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.7;
+}
+
+/* ---------- Error ---------- */
+
+.fm__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  color: var(--fm-red);
+  font-size: 13px;
+  border: 1px solid var(--fm-red-line);
+  border-radius: 8px;
+  background: var(--fm-red-soft);
+}
+
+.fm__error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0 12px;
+  color: var(--fm-red);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--fm-red-line);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.fm__error button:hover {
+  background: var(--fm-red-soft);
+}
+
+/* ---------- Ringkasan ---------- */
+
+.fm__overview {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--fm-line);
+  border-radius: 12px;
+  background: var(--fm-surface);
+}
+
+.fm__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fm__stat {
+  padding: 0 16px;
+  border-left: 1px solid var(--fm-line-soft);
+}
+
+.fm__stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.fm__stat dt {
+  color: var(--fm-muted);
+  font-size: 12px;
+}
+
+.fm__stat dd {
+  margin-top: 2px;
+  font-family: var(--fm-mono);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fm__stat--rajal dd {
+  color: var(--fm-teal);
+}
+
+.fm__stat--ranap dd {
+  color: var(--fm-amber);
+}
+
+.fm__meter {
+  display: flex;
+  height: 8px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.fm__meter-rajal {
+  background: var(--fm-teal);
+  transition: width 0.4s ease;
+}
+
+.fm__meter-ranap {
+  background: var(--fm-amber);
+  transition: width 0.4s ease;
+}
+
+.fm__meter-note {
+  margin-top: 6px;
+  color: var(--fm-muted);
+  font-size: 12px;
+}
+
+/* ---------- Grup ---------- */
+
+.fm__group + .fm__group {
+  margin-top: 18px;
+}
+
+.fm__group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--fm-text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fm__badge {
+  padding: 1px 7px;
+  color: var(--fm-muted);
+  font-family: var(--fm-mono);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--fm-line);
+  border-radius: 999px;
+}
+
+/* ---------- Kartu petugas ---------- */
+
+/* flex + grow: kartu melebar mengisi sisa baris, tidak ada ruang kosong */
+.fm-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fm-card {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 560px;
+  padding: 12px 14px;
+  border: 1px solid var(--fm-line);
+  border-radius: 12px;
+  background: var(--fm-surface);
+}
+
+.fm-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fm-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--fm-teal);
+  font-family: var(--fm-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--fm-teal-line);
+  border-radius: 8px;
+  background: var(--fm-teal-soft);
+}
+
+.fm-card__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.fm-card__name strong {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-card__name span {
+  display: block;
+  color: var(--fm-muted);
+  font-size: 11px;
+}
+
+.fm-card__total {
+  flex: none;
+  font-family: var(--fm-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Isi = rawat jalan, sisa track = rawat inap */
+.fm-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fm-amber-track);
+}
+
+.fm-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--fm-teal);
+  transition: width 0.4s ease;
+}
+
+.fm-card__foot {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--fm-muted);
+  font-size: 12px;
+}
+
+.fm-count strong {
+  margin-right: 4px;
+  font-family: var(--fm-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fm-count--rajal strong {
+  color: var(--fm-teal);
+}
+
+.fm-count--ranap strong {
+  color: var(--fm-amber);
+}
+
+/* ---------- Chip petugas tanpa resep ---------- */
+
+.fm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 5px;
+  color: var(--fm-text-2);
+  font-size: 12.5px;
+  border: 1px solid var(--fm-line);
+  border-radius: 999px;
+  background: var(--fm-surface);
+}
+
+.fm-chip__mono {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--fm-muted);
+  font-family: var(--fm-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+/* ---------- Empty & skeleton ---------- */
+
+.fm__empty {
+  padding: 24px 16px;
+  color: var(--fm-muted);
+  font-size: 13px;
+  text-align: center;
+  border: 1px dashed var(--fm-line);
+  border-radius: 12px;
+}
+
+.fm-card--skeleton {
+  height: 104px;
+  background: linear-gradient(90deg, var(--fm-surface) 0%, #182430 50%, var(--fm-surface) 100%);
+  background-size: 200% 100%;
+  animation: fm-shimmer 1.4s linear infinite;
+}
+
+@keyframes fm-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .fm-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .fm-topbar-sync {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .fm-topbar-time {
+    align-items: flex-start;
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fm-topbar h1 {
+    font-size: 22px;
+  }
+
+  .fm {
+    padding: 14px;
+  }
+
+  .fm__tools {
+    flex-basis: 100%;
+    justify-content: stretch;
+  }
+
+  .fm__search {
+    max-width: none;
+  }
+
+  .fm__overview {
+    padding: 12px;
+  }
+
+  .fm__stat {
+    padding: 0 10px;
+  }
+
+  .fm__stat dd {
+    font-size: 24px;
+  }
+
+  .fm-card {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-topbar-refresh[data-busy="true"] svg,
+  .fm-card--skeleton {
+    animation: none;
+  }
+
+  .fm__meter-rajal,
+  .fm__meter-ranap,
+  .fm-bar > span {
+    transition: none;
+  }
+}
