@@ -1,124 +1,166 @@
 
-import { jest, describe, test, expect, beforeEach, afterEach } from "@jest/globals";
+import { jest, describe, test, expect, beforeEach } from "@jest/globals";
+
+const mockQueryRaw = jest.fn();
+const mockGetDataHarian = jest.fn();
 
 jest.unstable_mockModule("../../config/prisma.js", () => ({
   default: {
-    $queryRaw: jest.fn(),
+    $queryRaw: mockQueryRaw,
   },
 }));
 
 jest.unstable_mockModule("../../utils/date.js", () => ({
-  getDataHarian: jest.fn(() => ({
-    start: new Date("2026-10-19T00:00:00"),
-    end: new Date("2026-10-20T00:00:00"),
-  })),
+  getDataHarian: mockGetDataHarian,
 }));
 
-const { default: prisma } = await import("../../config/prisma.js");
-const { getTotalDataHarian } = await import("../../controllers/totalPasienHarian.controller.js");
+// Sesuaikan path ini dengan lokasi controller kamu.
+const { getTotalDataHarian } = await import(
+  "../../controllers/totalPasienHarian.controller"
+);
 
 describe("getTotalDataHarian", () => {
   let req;
   let res;
-  let consoleErrorSpy;
 
   beforeEach(() => {
     jest.clearAllMocks();
 
-    req = {};
-
-    res = {
-      status: jest.fn(),
-      json: jest.fn(),
+    req = {
+      query: {
+        tanggal: "2026-10-24",
+      },
     };
 
-    res.status.mockReturnValue(res);
-    res.json.mockReturnValue(res);
+    res = {
+      status: jest.fn().mockReturnThis(),
+      json: jest.fn().mockReturnThis(),
+    };
 
-    consoleErrorSpy = jest
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    consoleErrorSpy.mockRestore();
-  });
-
-  test("mengembalikan status 200 dan struktur response yang benar", async () => {
-    // Mengambil alias COUNT dari setiap query SQL.
-    prisma.$queryRaw.mockImplementation(async (strings) => {
-      const sql = strings.join("?");
-      const alias = sql.match(/\bAS\s+(\w+)/i)?.[1];
-
-      return [{ [alias]: 5n }];
+    mockGetDataHarian.mockReturnValue({
+      start: new Date("2026-10-24T00:00:00"),
+      end: new Date("2026-10-25T00:00:00"),
     });
 
-    await getTotalDataHarian(req, res);
+    // Membuat hasil mock berdasarkan alias pada setiap query SQL.
+    mockQueryRaw.mockImplementation((strings) => {
+      const sql = strings.join(" ");
 
-    expect(res.status).toHaveBeenCalledWith(200);
-    expect(res.json).toHaveBeenCalledTimes(1);
+      const aliases = [
+        ...sql.matchAll(/\bAS\s+([a-z_]+)/gi),
+      ].map((match) => match[1]);
 
-    const body = res.json.mock.calls[0][0];
+      const result = {};
 
-    expect(body.success).toBe(true);
-    expect(body.data).toHaveProperty("pasien");
-    expect(body.data).toHaveProperty("ringkasan");
-    expect(body.data).toHaveProperty("laboratorium");
+      for (const alias of aliases) {
+        result[alias] = "10";
+      }
 
-    expect(body.data.pasien.total_pasien).toBe(5);
-    expect(body.data.ringkasan.total_ralan).toBe(5);
-    expect(body.data.laboratorium.total_laboratorium_ralan).toBe(5);
+      // Nilai khusus untuk menguji ringkasan farmasi.
+      if (aliases.includes("total_resep")) {
+        result.total_resep = "8";
+        result.total_resep_rawat_jalan = "5";
+        result.total_resep_rawat_inap = "3";
+      }
 
-    // Hasil BigInt dari database harus dikonversi ke Number.
-    expect(typeof body.data.pasien.total_pasien).toBe("number");
-  });
-
-  test("mengembalikan angka 0 ketika hasil query kosong", async () => {
-    prisma.$queryRaw.mockResolvedValue([]);
-
-    await getTotalDataHarian(req, res);
-
-    expect(res.status).toHaveBeenCalledWith(200);
-
-    const body = res.json.mock.calls[0][0];
-
-    expect(body.success).toBe(true);
-    expect(body.data.pasien.total_pasien).toBe(0);
-    expect(body.data.ringkasan.total_ranap).toBe(0);
-    expect(body.data.laboratorium.total_laboratorium_pa).toBe(0);
-  });
-
-  test("mengembalikan angka 0 ketika nilai COUNT adalah null", async () => {
-    prisma.$queryRaw.mockImplementation(async (strings) => {
-      const sql = strings.join("?");
-      const alias = sql.match(/\bAS\s+(\w+)/i)?.[1];
-
-      return [{ [alias]: null }];
+      return Promise.resolve([result]);
     });
-
-    await getTotalDataHarian(req, res);
-
-    const body = res.json.mock.calls[0][0];
-
-    expect(res.status).toHaveBeenCalledWith(200);
-    expect(body.data.pasien.total_pasien).toBe(0);
-    expect(body.data.pasien.total_pasien_baru).toBe(0);
   });
 
-  test("mengembalikan status 500 ketika query database gagal", async () => {
-    prisma.$queryRaw.mockRejectedValue(
-      new Error("Database connection failed")
+  test("berhasil mengembalikan HTTP 200 dan data dashboard", async () => {
+    await getTotalDataHarian(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(200);
+
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({
+        success: true,
+        data: expect.objectContaining({
+          pasien: expect.objectContaining({
+            total_pasien: 10,
+          }),
+          farmasi: {
+            total_farmasi: 8,
+            total_farmasi_rawat_jalan: 5,
+            total_farmasi_rawat_inap: 3,
+          },
+          ringkasan: expect.objectContaining({
+            total_ralan: 10,
+            total_ranap: 10,
+            total_igd: 10,
+          }),
+          laboratorium: expect.objectContaining({
+            total_laboratorium_ralan: 10,
+            total_laboratorium_ranap: 10,
+          }),
+        }),
+      })
     );
 
+    expect(mockQueryRaw).toHaveBeenCalledTimes(38);
+  });
+
+  test("menggunakan tanggal dari req.query", async () => {
     await getTotalDataHarian(req, res);
 
-    expect(res.status).toHaveBeenCalledWith(500);
+    expect(mockGetDataHarian).toHaveBeenCalledWith("2026-10-24");
+  });
 
-    expect(res.json).toHaveBeenCalledWith({
-      success: false,
-      message: "Gagal mengambil total seluruh data harian",
+  test("mengubah hasil query menjadi Number", async () => {
+    await getTotalDataHarian(req, res);
+
+    const response = res.json.mock.calls[0][0];
+
+    expect(typeof response.data.pasien.total_pasien).toBe("number");
+    expect(response.data.pasien.total_pasien).toBe(10);
+
+    expect(typeof response.data.farmasi.total_farmasi).toBe("number");
+    expect(response.data.farmasi.total_farmasi).toBe(8);
+  });
+
+  test("mengembalikan nilai 0 jika hasil agregasi null", async () => {
+    mockQueryRaw.mockImplementation((strings) => {
+      const sql = strings.join(" ");
+
+      const aliases = [
+        ...sql.matchAll(/\bAS\s+([a-z_]+)/gi),
+      ].map((match) => match[1]);
+
+      return Promise.resolve([
+        Object.fromEntries(aliases.map((alias) => [alias, null])),
+      ]);
     });
 
-    expect(consoleErrorSpy).toHaveBeenCalled();
+    await getTotalDataHarian(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(200);
+
+    const response = res.json.mock.calls[0][0];
+
+    expect(response.data.pasien.total_pasien).toBe(0);
+    expect(response.data.farmasi.total_farmasi).toBe(0);
+    expect(response.data.farmasi.total_farmasi_rawat_jalan).toBe(0);
+    expect(response.data.farmasi.total_farmasi_rawat_inap).toBe(0);
+  });
+
+  test("mengembalikan HTTP 500 jika query database gagal", async () => {
+    mockQueryRaw.mockRejectedValue(new Error("Database error"));
+
+    const consoleError = jest
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+
+    try {
+      await getTotalDataHarian(req, res);
+
+      expect(res.status).toHaveBeenCalledWith(500);
+
+      expect(res.json).toHaveBeenCalledWith({
+        success: false,
+        message: "Gagal mengambil total seluruh data harian",
+      });
+    } finally {
+      consoleError.mockRestore();
+    }
   });
 });
