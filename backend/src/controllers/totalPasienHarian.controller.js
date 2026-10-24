@@ -3,7 +3,10 @@ import { getDataHarian } from "../utils/date.js";
 
 export const getTotalDataHarian = async (req, res) => {
   try {
-    const { start, end } = getDataHarian();
+
+    const {tanggal} = req.query
+
+    const { start, end } = getDataHarian(tanggal);
 
     const [
       dataPasien,
@@ -20,6 +23,7 @@ export const getTotalDataHarian = async (req, res) => {
       dataRalan,
       dataRanap,
       dataIgd,
+      dataFarmasi,
       dataLabRalan,
       dataLabRanap,
       dataLabPa,
@@ -180,6 +184,35 @@ export const getTotalDataHarian = async (req, res) => {
         AND stts != 'Batal'
         AND stts_daftar IN ('Lama', 'Baru')
       `,
+
+      prisma.$queryRaw`
+        SELECT
+        COUNT(*) AS total_resep,
+        SUM(
+            CASE
+                WHEN ro.status = 'ralan'
+                THEN 1
+                ELSE 0
+            END
+        ) AS total_resep_rawat_jalan,
+
+        SUM(
+            CASE
+                WHEN ro.status = 'ranap'
+                THEN 1
+                ELSE 0
+            END
+        ) AS total_resep_rawat_inap
+
+        FROM resep_obat ro
+
+        INNER JOIN reg_periksa r
+        ON ro.no_rawat = r.no_rawat
+
+        WHERE r.tgl_registrasi >= ${start}
+        AND r.tgl_registrasi < ${end}
+        AND r.stts_daftar IN ('Lama','Baru')
+        `,
 
 
       prisma.$queryRaw`
@@ -482,6 +515,10 @@ export const getTotalDataHarian = async (req, res) => {
       dataIgd[0]?.total_igd ?? 0,
     );
 
+    const totalFarmasi = Number(dataFarmasi[0]?.total_resep ?? 0)
+    const totalFarmasiRawatjalan = Number(dataFarmasi[0]?.total_resep_rawat_jalan ?? 0)
+    const totalFarmasiRawatInap = Number(dataFarmasi[0]?.total_resep_rawat_inap ?? 0)
+
     const totalLabRalan = Number(
       dataLabRalan[0]?.total_laboratorium_ralan ?? 0,
     );
@@ -592,6 +629,12 @@ export const getTotalDataHarian = async (req, res) => {
           total_pasien_pulang_paksa: totalPasienPulangPaksa,
           total_pasien_meninggal: totalPasienMeninggal,
           total_pasien_batal_periksa: totalPasienBatalPeriksa,
+        },
+
+        farmasi: {
+          total_farmasi: totalFarmasi,
+          total_farmasi_rawat_jalan: totalFarmasiRawatjalan,
+          total_farmasi_rawat_inap: totalFarmasiRawatInap,
         },
 
         ringkasan: {

@@ -58,6 +58,12 @@ const STATUS_CONFIG = [
   { field: "total_pasien_meninggal", title: "Meninggal", tone: "red" },
 ];
 
+// Farmasi: field = nama properti di dashboard.farmasi
+const FARMASI_CONFIG = [
+  { field: "total_farmasi_rawat_jalan", title: "Farmasi rawat jalan" },
+  { field: "total_farmasi_rawat_inap", title: "Farmasi rawat inap" },
+];
+
 /* =========================================================
  * HELPERS
  * ========================================================= */
@@ -88,6 +94,20 @@ function formatSyncTime(date) {
       minute: "2-digit",
     }) + " WITA"
   );
+}
+
+/** Tanggal lokal hari ini dalam format YYYY-MM-DD (cocok untuk <input type="date">). */
+function todayISO() {
+  return new Date().toLocaleDateString("en-CA");
+}
+
+/** "2026-10-24" -> "24 Oktober 2026" */
+function formatTanggal(iso) {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 }
 
 /* =========================================================
@@ -130,7 +150,7 @@ function SectionHead({ title, description, aside }) {
 }
 
 /**
- * Tabel dengan bar proporsional, dipakai oleh status, laboratorium, dan poli.
+ * Tabel dengan bar proporsional, dipakai oleh status, laboratorium, farmasi, dan poli.
  *
  * rows      : [{ id, title, total, tone? }]
  * barBase   : nilai yang dianggap 100% untuk bar
@@ -191,20 +211,25 @@ export default function DashboardPage() {
   const [fetching, setFetching] = useState(false);
   const [poliSort, setPoliSort] = useState("terbanyak"); // "terbanyak" | "asli"
 
-  // Penjaga fetch ganda; pakai ref supaya fetchDashboard stabil
-  // dan interval 30 detik tidak ter-reset tiap fetch.
-  const fetchingRef = useRef(false);
+  // Filter tanggal (YYYY-MM-DD). Kosong = hari ini (mode live).
+  const [tanggal, setTanggal] = useState("");
+
+  // Penanda request terbaru: respons lama (mis. setelah ganti tanggal)
+  // diabaikan supaya tidak menimpa data tanggal yang sedang dipilih.
+  const requestIdRef = useRef(0);
 
   /* ---------- data fetching ---------- */
 
   const fetchDashboard = useCallback(async () => {
-    if (fetchingRef.current) return;
-
-    fetchingRef.current = true;
+    const requestId = ++requestIdRef.current;
     setFetching(true);
 
     try {
-      const response = await axiosInstance.get("/api/data-harian");
+      const response = await axiosInstance.get("/api/data-harian", {
+        params: { tanggal: tanggal || undefined },
+      });
+
+      if (requestId !== requestIdRef.current) return;
 
       if (!response.data?.success) {
         throw new Error("Response backend tidak valid");
@@ -215,16 +240,19 @@ export default function DashboardPage() {
       setError("");
       setLastUpdate(new Date());
     } catch (err) {
+      if (requestId !== requestIdRef.current) return;
+
       console.error("Dashboard Error:", err);
 
       setConnected(false);
       setError(!navigator.onLine ? "Internet terputus" : "Koneksi ke server terputus");
     } finally {
-      fetchingRef.current = false;
-      setLoading(false);
-      setFetching(false);
+      if (requestId === requestIdRef.current) {
+        setLoading(false);
+        setFetching(false);
+      }
     }
-  }, []);
+  }, [tanggal]);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -244,16 +272,26 @@ export default function DashboardPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchDashboard();
 
-    const interval = setInterval(fetchDashboard, REFRESH_INTERVAL_MS);
+    // Auto-refresh hanya untuk hari ini; data tanggal lampau tidak berubah.
+    const interval = tanggal ? null : setInterval(fetchDashboard, REFRESH_INTERVAL_MS);
 
     return () => {
-      clearInterval(interval);
+      if (interval) clearInterval(interval);
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
     };
-  }, [fetchDashboard]);
+  }, [fetchDashboard, tanggal]);
 
   /* ---------- derived data ---------- */
+
+  const handleTanggalChange = (event) => {
+    const value = event.target.value;
+
+    // Kosong atau sama dengan hari ini -> kembali ke mode live.
+    setTanggal(!value || value === todayISO() ? "" : value);
+  };
+
+  const periode = tanggal ? formatTanggal(tanggal) : "hari ini";
 
   const alertMessages = dashboard?.alertAntrianPasien?.alertMessage ?? [];
 
@@ -294,6 +332,18 @@ export default function DashboardPage() {
   );
 
   const labMax = useMemo(() => Math.max(0, ...labRows.map((l) => l.total)), [labRows]);
+
+  const farmasiTotal = num(dashboard?.farmasi?.total_farmasi);
+
+  const farmasiRows = useMemo(
+    () =>
+      FARMASI_CONFIG.map(({ field, title }) => ({
+        id: field,
+        title,
+        total: num(dashboard?.farmasi?.[field]),
+      })),
+    [dashboard]
+  );
 
   const poliRows = useMemo(
     () =>
@@ -360,6 +410,22 @@ export default function DashboardPage() {
         </div>
 
         <div className="ds-sync">
+          <div className="ds-date">
+            <label htmlFor="filter-tanggal">Tanggal</label>
+            <input
+              id="filter-tanggal"
+              type="date"
+              value={tanggal || todayISO()}
+              max={todayISO()}
+              onChange={handleTanggalChange}
+            />
+            {tanggal && (
+              <button type="button" className="ds-date-reset" onClick={() => setTanggal("")}>
+                Hari ini
+              </button>
+            )}
+          </div>
+
           <span className={`ds-live ${connected ? "is-on" : "is-off"}`}>
             {connected ? "Terhubung" : "Terputus"}
           </span>
@@ -403,7 +469,7 @@ export default function DashboardPage() {
 
       {/* ===== RINGKASAN PASIEN ===== */}
       <section className="dashboard-section">
-        <SectionHead title="Ringkasan pasien" description="Data kunjungan hari ini." />
+        <SectionHead title="Ringkasan pasien" description={`Data kunjungan ${periode}.`} />
 
         <div className="ds-summary">
           <div className="ds-summary-col ds-total">
@@ -456,7 +522,7 @@ export default function DashboardPage() {
       {/* ===== STATUS PEMERIKSAAN + LABORATORIUM (berdampingan) ===== */}
       <div className="ds-grid-2">
         <section className="dashboard-section">
-          <SectionHead title="Status pemeriksaan" description="Posisi pasien hari ini." />
+          <SectionHead title="Status pemeriksaan" description={`Posisi pasien ${periode}.`} />
 
           <BarTable
             labelHead="Status"
@@ -468,7 +534,7 @@ export default function DashboardPage() {
         </section>
 
         <section className="dashboard-section">
-          <SectionHead title="Laboratorium" description="Pemeriksaan hari ini per laboratorium." />
+          <SectionHead title="Laboratorium" description={`Pemeriksaan ${periode} per laboratorium.`} />
 
           <BarTable
             labelHead="Laboratorium"
@@ -478,6 +544,22 @@ export default function DashboardPage() {
           />
         </section>
       </div>
+
+      {/* ===== FARMASI ===== */}
+      <section className="dashboard-section">
+        <SectionHead
+          title="Farmasi"
+          description={`Total ${formatNumber(farmasiTotal)} resep ${periode}.`}
+        />
+
+        <BarTable
+          labelHead="Layanan"
+          valueHead="Resep"
+          rows={farmasiRows}
+          barBase={farmasiTotal}
+          shareBase={farmasiTotal}
+        />
+      </section>
 
       {/* ===== PENDAPATAN ===== */}
       <section className="dashboard-section">
@@ -501,7 +583,7 @@ export default function DashboardPage() {
       <section className="dashboard-section">
         <SectionHead
           title="Poliklinik"
-          description={`${poliActiveCount} dari ${poliRows.length} poli ada kunjungan · total ${formatNumber(poliGrandTotal)} kunjungan hari ini.`}
+          description={`${poliActiveCount} dari ${poliRows.length} poli ada kunjungan · total ${formatNumber(poliGrandTotal)} kunjungan ${periode}.`}
           aside={
             <div className="poli-sort" role="group" aria-label="Urutkan poliklinik">
               <button

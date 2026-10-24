@@ -8,12 +8,12 @@
      1.  Design tokens (:root)
      2.  Reset & halaman
      3.  Banner koneksi
-     4.  Top bar + sinkronisasi
+     4.  Top bar + filter tanggal + sinkronisasi
      5.  Section
      6.  Alert antrian
      7.  Ringkasan pasien
      8.  Panel (pendapatan & chart)
-     9.  Tabel (status, laboratorium & poliklinik)
+     9.  Tabel (status, laboratorium, farmasi & poliklinik)
      10. Skeleton
      11. Responsive
      12. Reduced motion
@@ -143,7 +143,7 @@
 }
 
 /* =========================================================
-   4. TOP BAR
+   4. TOP BAR + FILTER TANGGAL + SINKRONISASI
    ========================================================= */
 
 .ds-topbar {
@@ -177,6 +177,57 @@
   align-items: center;
   gap: var(--space-4);
 }
+
+/* Filter tanggal */
+
+.ds-date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ds-date label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ds-date input[type="date"] {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color-scheme: dark;
+}
+
+.ds-date input[type="date"]:hover {
+  border-color: var(--border-strong);
+}
+
+.ds-date input[type="date"]:focus-visible,
+.ds-date-reset:focus-visible {
+  outline: 2px solid var(--signal-teal);
+  outline-offset: 2px;
+}
+
+.ds-date-reset {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--signal-teal-border);
+  border-radius: 8px;
+  background: var(--signal-teal-soft);
+  color: var(--signal-teal);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Status koneksi & waktu sinkronisasi */
 
 .ds-live {
   display: inline-flex;
@@ -518,7 +569,7 @@
 }
 
 /* =========================================================
-   9. TABEL (status pemeriksaan, laboratorium & poliklinik)
+   9. TABEL (status pemeriksaan, laboratorium, farmasi & poliklinik)
    ========================================================= */
 
 .ds-table-wrap {
@@ -749,6 +800,18 @@
 @media (max-width: 1100px) {
   .dashboard-page { padding: 26px 28px 50px; }
 
+  /* Top bar menumpuk supaya filter tanggal + sinkronisasi tidak sempit */
+  .ds-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .ds-sync {
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+  }
+
   .ds-grid-2 {
     grid-template-columns: 1fr;
     gap: var(--space-10);
@@ -774,16 +837,13 @@
 @media (max-width: 720px) {
   .dashboard-page { padding: 22px 18px 42px; }
 
-  .ds-topbar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
+  .ds-sync {
+    width: 100%;
   }
 
-  .ds-sync {
+  .ds-date {
     flex-wrap: wrap;
     width: 100%;
-    gap: var(--space-3);
   }
 
   .ds-sync-time {

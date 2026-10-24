@@ -219,8 +219,6 @@ describe("FarmasiService.getFarmasiSummary", () => {
         const result =
             await farmasiService.getFarmasiSummary(tanggal);
 
-        // Mendokumentasikan perilaku kode sekarang, bukan
-        // total resep keseluruhan yang diharapkan.
         expect(result.total_resep).toBe(2);
     });
 
