@@ -116,7 +116,7 @@ const PendapatanBreakdown = ({ jalan, inap }) => {
     );
 };
 
-const PendapatanHarianCard = () => {
+const PendapatanHarianCard = ({tanggal = ""}) => {
     const [data, setData] = useState(INITIAL_DATA);
     const [previousHarianTotal, setPreviousHarianTotal] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -142,7 +142,13 @@ const PendapatanHarianCard = () => {
         }
 
         try {
-            const response = await axiosInstance.get("api/pendapatan");
+            const response = await axiosInstance.get("api/pendapatan",
+                {
+    params: {
+        tanggal: tanggal || undefined,
+    },
+}
+            );
 
             if (!response.data?.success) {
                 throw new Error("Gagal mengambil data pendapatan");
@@ -176,7 +182,7 @@ const PendapatanHarianCard = () => {
                 setRefreshing(false);
             }
         }
-    }, []);
+    }, [tanggal]);
 
     useEffect(() => {
         isMountedRef.current = true;

@@ -566,7 +566,7 @@ export default function DashboardPage() {
         <SectionHead title="Pendapatan hari ini" />
 
         <div className="pendapatan-dashboard-grid section-panel">
-          <PendapatanHarianCard />
+          <PendapatanHarianCard tanggal={tanggal}/>
         </div>
       </section>
 
