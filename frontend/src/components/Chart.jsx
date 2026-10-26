@@ -32,7 +32,7 @@ function CustomTooltip({ active, payload, label }) {
   );
 }
 
-export default function Chart() {
+export default function Chart({tanggal = ""}) {
   const [data, setData] = useState([]);
   const [totalToday, setTotalToday] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -43,7 +43,11 @@ export default function Chart() {
 
     const fetchChart = async () => {
       try {
-        const res = await axiosInstance.get(CHART_ENDPOINT);
+        const res = await axiosInstance.get(CHART_ENDPOINT, {
+          params: {
+            tanggal: tanggal || undefined,
+          },
+        });
         if (!isMounted) return;
         setData(res.data.data);
         setTotalToday(res.data.totalToday);
@@ -64,7 +68,7 @@ export default function Chart() {
       isMounted = false;
       clearInterval(interval);
     };
-  }, []);
+  }, [tanggal]);
 
   return (
     <div className="chart-card">

@@ -84,11 +84,9 @@ export class PendapatanService{
         ])
         
         return {
-            total_pendapatan_harian: {
             rawat_jalan: rawatJalan,
             rawat_inap: rawatInap,
             total_pendapatan_harian: rawatJalan + rawatInap,
-            },
         } 
     }
 
@@ -167,10 +165,8 @@ export class PendapatanService{
         ])
 
         return {
-            rawat_jalan: totalHarian.rawat_jalan,
-            rawat_inap: totalHarian.rawat_inap,
-            total_pendapatan_harian: totalHarian.total_pendapatan_harian,
-            total_pendapatan_bulanan: totalBulanan,
+            ringkasan_total_pendapatan_harian: totalHarian,
+            ringkasan_total_pendapatan_bulanan: totalBulanan,
         }
     }
 

@@ -3,7 +3,10 @@ import { grafikDate } from "../utils/grafik_date.js";
 
 export const chart = async (req, res) => {
   try {
-    const { todayStart, todayEnd, sevenDaysAgo } = grafikDate();
+
+    const {tanggal} = req.query
+
+    const { todayStart, todayEnd, sevenDaysAgo } = grafikDate(tanggal);
 
     const pasienChart = await prisma.regPeriksa.findMany({
       where: {

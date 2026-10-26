@@ -575,7 +575,7 @@ export default function DashboardPage() {
         <SectionHead title="Tren kunjungan" />
 
         <div className="chart-panel">
-          <Chart />
+          <Chart tanggal={tanggal}/>
         </div>
       </section>
 

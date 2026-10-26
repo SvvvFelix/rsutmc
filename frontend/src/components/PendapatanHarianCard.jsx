@@ -35,8 +35,8 @@ const formatRupiah = (value) => {
 };
 
 const normalizeData = (data) => {
-    const harian = data?.total_pendapatan_harian ?? {};
-    const bulanan = data?.total_pendapatan_bulanan ?? {};
+    const harian = data?.ringkasan_total_pendapatan_harian ?? {};
+    const bulanan = data?.ringkasan_total_pendapatan_bulanan ?? {};
 
     return {
         harian: {
