@@ -1,18 +1,18 @@
 import prisma from "../config/prisma.js";
-import { getDataHarian } from "../utils/date.js";
 import { dateBulanan } from "../utils/dateBulanan.js";
+import { getDataHarianPendapatan } from "../utils/datePendapatan.js";
 
 export class PendapatanService{
     async pendapatanRawatJalan(tanggal) {
         
-        const {start, end} = getDataHarian(tanggal)
+        const {start, end} = getDataHarianPendapatan(tanggal)
 
         const pendapatanRawatJalan = await prisma.detailNotaJalan.findMany({
         where: {
             regPeriksa: {
                 tgl_registrasi: {
                 gte: start,
-                lte: end,
+                lt: end,
              },
              stts: {
                 not: "Batal"
@@ -42,14 +42,14 @@ export class PendapatanService{
 
     async pendapatanRawatInap(tanggal) {
         
-        const {start, end} = getDataHarian(tanggal)
+        const {start, end} = getDataHarianPendapatan(tanggal)
 
         const pendapatanRawatInap = await prisma.detailNotaInap.findMany({
         where: {
             regPeriksa: {
                 tgl_registrasi: {
                     gte: start,  
-                    lte: end
+                    lt: end
                 },
                 stts: {
                     not: "Batal"
@@ -99,7 +99,7 @@ export class PendapatanService{
             regPeriksa: {
                 tgl_registrasi: {
                 gte: monthStart,
-                lte: monthEnd,
+                lt: monthEnd,
              },
              stts: {
                 not: "Batal"
@@ -127,7 +127,7 @@ export class PendapatanService{
             regPeriksa: {
                 tgl_registrasi: {
                 gte: monthStart,
-                lte: monthEnd,
+                lt: monthEnd,
              },
              stts: {
                 not: "Batal"
