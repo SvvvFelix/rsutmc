@@ -1,5 +1,5 @@
 
-export const getDataHarianPendapatan = (tanggal = null) => {
+export const getDataHarianPrismaOrm = (tanggal = null) => {
     const dateString = tanggal ?? new Date().toLocaleDateString("en-CA", {
         timeZone: "Asia/Makassar",
     });

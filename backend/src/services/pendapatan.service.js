@@ -1,11 +1,11 @@
 import prisma from "../config/prisma.js";
 import { dateBulanan } from "../utils/dateBulanan.js";
-import { getDataHarianPendapatan } from "../utils/datePendapatan.js";
+import { getDataHarianPrismaOrm } from "../utils/dateForPrismaOrm.js";
 
 export class PendapatanService{
     async pendapatanRawatJalan(tanggal) {
         
-        const {start, end} = getDataHarianPendapatan(tanggal)
+        const {start, end} = getDataHarianPrismaOrm(tanggal)
 
         const pendapatanRawatJalan = await prisma.detailNotaJalan.findMany({
         where: {
@@ -42,7 +42,7 @@ export class PendapatanService{
 
     async pendapatanRawatInap(tanggal) {
         
-        const {start, end} = getDataHarianPendapatan(tanggal)
+        const {start, end} = getDataHarianPrismaOrm(tanggal)
 
         const pendapatanRawatInap = await prisma.detailNotaInap.findMany({
         where: {

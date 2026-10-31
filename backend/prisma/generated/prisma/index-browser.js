@@ -120,6 +120,35 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.DatabarangScalarFieldEnum = {
+  kode_brng: 'kode_brng',
+  nama_brng: 'nama_brng',
+  kode_satbesar: 'kode_satbesar',
+  kode_sat: 'kode_sat',
+  letak_barang: 'letak_barang',
+  dasar: 'dasar',
+  h_beli: 'h_beli',
+  ralan: 'ralan',
+  kelas1: 'kelas1',
+  kelas2: 'kelas2',
+  kelas3: 'kelas3',
+  utama: 'utama',
+  vip: 'vip',
+  vvip: 'vvip',
+  beliluar: 'beliluar',
+  jualbebas: 'jualbebas',
+  karyawan: 'karyawan',
+  stokminimal: 'stokminimal',
+  kdjns: 'kdjns',
+  isi: 'isi',
+  kapasitas: 'kapasitas',
+  expire: 'expire',
+  status: 'status',
+  kode_industri: 'kode_industri',
+  kode_kategori: 'kode_kategori',
+  kode_golongan: 'kode_golongan'
+};
+
 exports.Prisma.DataTriaseIgdScalarFieldEnum = {
   no_rawat: 'no_rawat',
   tgl_kunjungan: 'tgl_kunjungan',
@@ -175,6 +204,17 @@ exports.Prisma.KamarScalarFieldEnum = {
   status: 'status',
   kelas: 'kelas',
   statusData: 'statusData'
+};
+
+exports.Prisma.Booking_operasiScalarFieldEnum = {
+  no_rawat: 'no_rawat',
+  kode_paket: 'kode_paket',
+  tanggal: 'tanggal',
+  jam_mulai: 'jam_mulai',
+  jam_selesai: 'jam_selesai',
+  status: 'status',
+  kd_dokter: 'kd_dokter',
+  kd_ruang_ok: 'kd_ruang_ok'
 };
 
 exports.Prisma.PeriksaLabScalarFieldEnum = {
@@ -287,6 +327,18 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.databarangOrderByRelevanceFieldEnum = {
+  kode_brng: 'kode_brng',
+  nama_brng: 'nama_brng',
+  kode_satbesar: 'kode_satbesar',
+  kode_sat: 'kode_sat',
+  letak_barang: 'letak_barang',
+  kdjns: 'kdjns',
+  kode_industri: 'kode_industri',
+  kode_kategori: 'kode_kategori',
+  kode_golongan: 'kode_golongan'
+};
+
 exports.Prisma.DataTriaseIgdOrderByRelevanceFieldEnum = {
   no_rawat: 'no_rawat',
   keterangan_kedatangan: 'keterangan_kedatangan',
@@ -325,6 +377,13 @@ exports.Prisma.dokterOrderByRelevanceFieldEnum = {
 exports.Prisma.KamarOrderByRelevanceFieldEnum = {
   kdKamar: 'kdKamar',
   kdBangsal: 'kdBangsal'
+};
+
+exports.Prisma.booking_operasiOrderByRelevanceFieldEnum = {
+  no_rawat: 'no_rawat',
+  kode_paket: 'kode_paket',
+  kd_dokter: 'kd_dokter',
+  kd_ruang_ok: 'kd_ruang_ok'
 };
 
 exports.Prisma.NullsOrder = {
@@ -386,6 +445,11 @@ exports.Prisma.TelaahFarmasiOrderByRelevanceFieldEnum = {
   resep_ket_kontra_indikasi_obat: 'resep_ket_kontra_indikasi_obat',
   nip: 'nip'
 };
+exports.StatusBarang = exports.$Enums.StatusBarang = {
+  AKTIF: 'AKTIF',
+  NONAKTIF: 'NONAKTIF'
+};
+
 exports.CaraMasuk = exports.$Enums.CaraMasuk = {
   Jalan: 'Jalan',
   Brankar: 'Brankar',
@@ -458,6 +522,12 @@ exports.KelasKamar = exports.$Enums.KelasKamar = {
 exports.StatusData = exports.$Enums.StatusData = {
   NON_AKTIF: 'NON_AKTIF',
   AKTIF: 'AKTIF'
+};
+
+exports.StatusBookingOperasi = exports.$Enums.StatusBookingOperasi = {
+  Menunggu: 'Menunggu',
+  Proses_Operasi: 'Proses_Operasi',
+  Selesai: 'Selesai'
 };
 
 exports.StatusPeriksaLab = exports.$Enums.StatusPeriksaLab = {
@@ -538,11 +608,13 @@ exports.TelaahStatus = exports.$Enums.TelaahStatus = {
 };
 
 exports.Prisma.ModelName = {
+  databarang: 'databarang',
   DataTriaseIgd: 'DataTriaseIgd',
   DetailNotaInap: 'DetailNotaInap',
   DetailNotaJalan: 'DetailNotaJalan',
   dokter: 'dokter',
   Kamar: 'Kamar',
+  booking_operasi: 'booking_operasi',
   PeriksaLab: 'PeriksaLab',
   Petugas: 'Petugas',
   Poliklinik: 'Poliklinik',

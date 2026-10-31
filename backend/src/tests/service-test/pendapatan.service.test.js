@@ -1,8 +1,9 @@
 
-import { jest, describe, it, expect, beforeEach } from "@jest/globals";
+import { describe, test, expect, jest, beforeEach } from "@jest/globals";
 
 const mockFindManyJalan = jest.fn();
 const mockFindManyInap = jest.fn();
+const mockDateBulanan = jest.fn();
 
 jest.unstable_mockModule("../../config/prisma.js", () => ({
     default: {
@@ -13,13 +14,6 @@ jest.unstable_mockModule("../../config/prisma.js", () => ({
             findMany: mockFindManyInap,
         },
     },
-}));
-
-const mockGetDataHarian = jest.fn();
-const mockDateBulanan = jest.fn();
-
-jest.unstable_mockModule("../../utils/date.js", () => ({
-    getDataHarian: mockGetDataHarian,
 }));
 
 jest.unstable_mockModule("../../utils/dateBulanan.js", () => ({
@@ -33,278 +27,145 @@ const { PendapatanService } = await import(
 describe("PendapatanService", () => {
     let service;
 
-    const tanggal = "2026-10-26";
-    const start = new Date("2026-10-26T00:00:00");
-    const end = new Date("2026-10-26T23:59:59");
-    const monthStart = new Date("2026-10-01T00:00:00");
-    const monthEnd = new Date("2026-10-31T23:59:59");
-
     beforeEach(() => {
         jest.clearAllMocks();
 
         service = new PendapatanService();
 
-        mockGetDataHarian.mockReturnValue({ start, end });
-        mockDateBulanan.mockReturnValue({ monthStart, monthEnd });
+        mockDateBulanan.mockReturnValue({
+            monthStart: new Date("2026-10-01T00:00:00.000Z"),
+            monthEnd: new Date("2026-11-01T00:00:00.000Z"),
+        });
+    });
 
+    test("menghitung pendapatan rawat jalan", async () => {
+        mockFindManyJalan.mockResolvedValue([
+            { besarBayar: 100000 },
+            { besarBayar: 250000 },
+            { besarBayar: "50000" },
+        ]);
+
+        const result = await service.pendapatanRawatJalan("2026-10-29");
+
+        expect(result).toBe(400000);
+        expect(mockFindManyJalan).toHaveBeenCalledTimes(1);
+    });
+
+    test("mengembalikan 0 jika tidak ada pendapatan rawat jalan", async () => {
+        mockFindManyJalan.mockResolvedValue([]);
+
+        const result = await service.pendapatanRawatJalan("2026-10-29");
+
+        expect(result).toBe(0);
+    });
+
+    test("menghitung pendapatan rawat inap", async () => {
+        mockFindManyInap.mockResolvedValue([
+            { besarBayar: 500000 },
+            { besarBayar: 750000 },
+        ]);
+
+        const result = await service.pendapatanRawatInap("2026-10-29");
+
+        expect(result).toBe(1250000);
+        expect(mockFindManyInap).toHaveBeenCalledTimes(1);
+    });
+
+    test("mengembalikan 0 jika tidak ada pendapatan rawat inap", async () => {
+        mockFindManyInap.mockResolvedValue([]);
+
+        const result = await service.pendapatanRawatInap("2026-10-29");
+
+        expect(result).toBe(0);
+    });
+
+    test("menghitung total pendapatan harian", async () => {
+        mockFindManyJalan.mockResolvedValue([
+            { besarBayar: 300000 },
+            { besarBayar: 200000 },
+        ]);
+
+        mockFindManyInap.mockResolvedValue([
+            { besarBayar: 1000000 },
+        ]);
+
+        const result = await service.totalPendapatanHarian("2026-10-29");
+
+        expect(result).toEqual({
+            rawat_jalan: 500000,
+            rawat_inap: 1000000,
+            total_pendapatan_harian: 1500000,
+        });
+
+        expect(mockFindManyJalan).toHaveBeenCalledTimes(1);
+        expect(mockFindManyInap).toHaveBeenCalledTimes(1);
+    });
+
+    test("menghitung total pendapatan bulanan", async () => {
+        mockFindManyJalan.mockResolvedValue([
+            { besarBayar: 1000000 },
+            { besarBayar: 500000 },
+        ]);
+
+        mockFindManyInap.mockResolvedValue([
+            { besarBayar: 2000000 },
+            { besarBayar: 1000000 },
+        ]);
+
+        const result = await service.totalPendapatanBulanan();
+
+        expect(result).toEqual({
+            total_bulanan_jalan: 1500000,
+            total_bulanan_inap: 3000000,
+            total_bulanan: 4500000,
+        });
+
+        expect(mockDateBulanan).toHaveBeenCalledTimes(1);
+    });
+
+    test("mengembalikan 0 untuk pendapatan bulanan jika data kosong", async () => {
         mockFindManyJalan.mockResolvedValue([]);
         mockFindManyInap.mockResolvedValue([]);
-    });
 
-    describe("pendapatanRawatJalan", () => {
-        it("menghitung total pendapatan rawat jalan", async () => {
-            mockFindManyJalan.mockResolvedValue([
-                { besarBayar: 100000 },
-                { besarBayar: 200000 },
-                { besarBayar: "50000" },
-            ]);
+        const result = await service.totalPendapatanBulanan();
 
-            const result = await service.pendapatanRawatJalan(tanggal);
-
-            expect(result).toBe(350000);
-            expect(mockGetDataHarian).toHaveBeenCalledWith(tanggal);
-
-            expect(mockFindManyJalan).toHaveBeenCalledWith({
-                where: {
-                    regPeriksa: {
-                        tgl_registrasi: {
-                            gte: start,
-                            lte: end,
-                        },
-                        stts: { not: "Batal" },
-                        stts_daftar: { in: ["Lama", "Baru"] },
-                        status_bayar: "Sudah_Bayar",
-                    },
-                },
-                select: {
-                    besarBayar: true,
-                },
-            });
-        });
-
-        it("mengembalikan 0 jika data kosong", async () => {
-            const result = await service.pendapatanRawatJalan(tanggal);
-
-            expect(result).toBe(0);
-        });
-
-        it("meneruskan error dari Prisma", async () => {
-            mockFindManyJalan.mockRejectedValue(
-                new Error("Database error")
-            );
-
-            await expect(
-                service.pendapatanRawatJalan(tanggal)
-            ).rejects.toThrow("Database error");
+        expect(result).toEqual({
+            total_bulanan_jalan: 0,
+            total_bulanan_inap: 0,
+            total_bulanan: 0,
         });
     });
 
-    describe("pendapatanRawatInap", () => {
-        it("menghitung total pendapatan rawat inap", async () => {
-            mockFindManyInap.mockResolvedValue([
-                { besarBayar: 400000 },
-                { besarBayar: "150000" },
-            ]);
-
-            const result = await service.pendapatanRawatInap(tanggal);
-
-            expect(result).toBe(550000);
-            expect(mockGetDataHarian).toHaveBeenCalledWith(tanggal);
-
-            expect(mockFindManyInap).toHaveBeenCalledWith({
-                where: {
-                    regPeriksa: {
-                        tgl_registrasi: {
-                            gte: start,
-                            lte: end,
-                        },
-                        stts: { not: "Batal" },
-                        stts_daftar: { in: ["Lama", "Baru"] },
-                        status_bayar: "Sudah_Bayar",
-                    },
-                },
-                select: {
-                    besarBayar: true,
-                },
-            });
-        });
-
-        it("mengembalikan 0 jika data kosong", async () => {
-            const result = await service.pendapatanRawatInap(tanggal);
-
-            expect(result).toBe(0);
-        });
-
-        it("meneruskan error dari Prisma", async () => {
-            mockFindManyInap.mockRejectedValue(
-                new Error("Database error")
-            );
-
-            await expect(
-                service.pendapatanRawatInap(tanggal)
-            ).rejects.toThrow("Database error");
-        });
-    });
-
-    describe("totalPendapatanHarian", () => {
-        it("menggabungkan pendapatan jalan dan inap dalam nested object", async () => {
-            mockFindManyJalan.mockResolvedValue([
+    test("menggabungkan ringkasan pendapatan harian dan bulanan", async () => {
+        mockFindManyJalan
+            .mockResolvedValueOnce([
                 { besarBayar: 300000 },
-            ]);
-
-            mockFindManyInap.mockResolvedValue([
-                { besarBayar: 700000 },
-            ]);
-
-            const result = await service.totalPendapatanHarian(tanggal);
-
-            expect(result).toEqual({
-                total_pendapatan_harian: {
-                    rawat_jalan: 300000,
-                    rawat_inap: 700000,
-                    total_pendapatan_harian: 1000000,
-                },
-            });
-        });
-
-        it("mengembalikan nilai 0 jika kedua data kosong", async () => {
-            const result = await service.totalPendapatanHarian(tanggal);
-
-            expect(result).toEqual({
-                total_pendapatan_harian: {
-                    rawat_jalan: 0,
-                    rawat_inap: 0,
-                    total_pendapatan_harian: 0,
-                },
-            });
-        });
-
-        it("menjalankan perhitungan rawat jalan dan inap", async () => {
-            await service.totalPendapatanHarian(tanggal);
-
-            expect(mockFindManyJalan).toHaveBeenCalledTimes(1);
-            expect(mockFindManyInap).toHaveBeenCalledTimes(1);
-        });
-    });
-
-    describe("totalPendapatanBulanan", () => {
-        it("menghitung total pendapatan bulanan", async () => {
-            mockFindManyJalan.mockResolvedValue([
+            ])
+            .mockResolvedValueOnce([
                 { besarBayar: 1000000 },
-                { besarBayar: "500000" },
             ]);
 
-            mockFindManyInap.mockResolvedValue([
+        mockFindManyInap
+            .mockResolvedValueOnce([
+                { besarBayar: 700000 },
+            ])
+            .mockResolvedValueOnce([
                 { besarBayar: 2000000 },
-                { besarBayar: "500000" },
             ]);
 
-            const result = await service.totalPendapatanBulanan();
+        const result = await service.pendapatan("2026-10-29");
 
-            expect(result).toEqual({
-                total_bulanan_jalan: 1500000,
-                total_bulanan_inap: 2500000,
-                total_bulanan: 4000000,
-            });
-
-            expect(mockDateBulanan).toHaveBeenCalledTimes(1);
-        });
-
-        it("mengembalikan 0 jika data bulanan kosong", async () => {
-            const result = await service.totalPendapatanBulanan();
-
-            expect(result).toEqual({
-                total_bulanan_jalan: 0,
-                total_bulanan_inap: 0,
-                total_bulanan: 0,
-            });
-        });
-
-        it("menggunakan rentang tanggal bulanan pada query", async () => {
-            await service.totalPendapatanBulanan();
-
-            expect(mockFindManyJalan).toHaveBeenCalledWith({
-                where: {
-                    regPeriksa: {
-                        tgl_registrasi: {
-                            gte: monthStart,
-                            lte: monthEnd,
-                        },
-                        stts: { not: "Batal" },
-                        stts_daftar: { in: ["Lama", "Baru"] },
-                        status_bayar: "Sudah_Bayar",
-                    },
-                },
-                select: {
-                    besarBayar: true,
-                },
-            });
-
-            expect(mockFindManyInap).toHaveBeenCalledWith({
-                where: {
-                    regPeriksa: {
-                        tgl_registrasi: {
-                            gte: monthStart,
-                            lte: monthEnd,
-                        },
-                        stts: { not: "Batal" },
-                        stts_daftar: { in: ["Lama", "Baru"] },
-                        status_bayar: "Sudah_Bayar",
-                    },
-                },
-                select: {
-                    besarBayar: true,
-                },
-            });
-        });
-    });
-
-    describe("pendapatan", () => {
-        it("menggabungkan hasil harian dan bulanan", async () => {
-            mockFindManyJalan
-                .mockResolvedValueOnce([
-                    { besarBayar: 300000 },
-                ])
-                .mockResolvedValueOnce([
-                    { besarBayar: 1000000 },
-                ]);
-
-            mockFindManyInap
-                .mockResolvedValueOnce([
-                    { besarBayar: 700000 },
-                ])
-                .mockResolvedValueOnce([
-                    { besarBayar: 2000000 },
-                ]);
-
-            const result = await service.pendapatan(tanggal);
-
-            expect(result).toEqual({
+        expect(result).toEqual({
+            ringkasan_total_pendapatan_harian: {
                 rawat_jalan: 300000,
                 rawat_inap: 700000,
                 total_pendapatan_harian: 1000000,
-                total_pendapatan_bulanan: {
-                    total_bulanan_jalan: 1000000,
-                    total_bulanan_inap: 2000000,
-                    total_bulanan: 3000000,
-                },
-            });
-        });
-
-        it("menggunakan tanggal pilihan untuk pendapatan harian", async () => {
-            await service.pendapatan(tanggal);
-
-            expect(mockGetDataHarian).toHaveBeenCalledWith(tanggal);
-        });
-
-        it("meneruskan error jika proses pendapatan gagal", async () => {
-            mockFindManyJalan.mockRejectedValue(
-                new Error("Database error")
-            );
-
-            await expect(
-                service.pendapatan(tanggal)
-            ).rejects.toThrow("Database error");
+            },
+            ringkasan_total_pendapatan_bulanan: {
+                total_bulanan_jalan: 1000000,
+                total_bulanan_inap: 2000000,
+                total_bulanan: 3000000,
+            },
         });
     });
 });

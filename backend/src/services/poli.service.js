@@ -1,6 +1,6 @@
 import prisma from "../config/prisma.js";
 
-import { getDataHarian } from "../utils/date.js";
+import { getDataHarian } from "../utils/dateForPrismaQueryRaw.js";
 
 export class StationPasien{
     async station(tanggal) {

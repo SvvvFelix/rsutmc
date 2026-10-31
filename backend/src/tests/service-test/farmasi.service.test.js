@@ -18,7 +18,7 @@ jest.unstable_mockModule("../../utils/date.js", () => ({
 }));
 
 const { default: prisma } = await import("../../config/prisma.js");
-const { getDataHarian } = await import("../../utils/date.js");
+const { getDataHarian } = await import("../../utils/dateForPrismaQueryRaw.js");
 const { FarmasiService } = await import(
     "../../services/farmasi.service.js"
 );

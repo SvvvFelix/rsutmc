@@ -1,5 +1,5 @@
 import { connectAccessDB } from "../config/accessDBSolution.js";
-import { getDataHarian } from "../utils/date.js";
+import { getDataHarian } from "../utils/dateForPrismaQueryRaw.js";
 
 // MS Access butuh literal tanggal dibungkus #...#
 const toAccessDateLiteral = (date) => {

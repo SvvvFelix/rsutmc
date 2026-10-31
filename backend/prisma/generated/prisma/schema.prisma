@@ -1,3 +1,41 @@
+model databarang {
+  kode_brng     String       @id @db.VarChar(15)
+  nama_brng     String       @db.VarChar(80)
+  kode_satbesar String       @db.Char(4)
+  kode_sat      String       @db.Char(4)
+  letak_barang  String       @db.VarChar(100)
+  dasar         Float        @db.Double
+  h_beli        Float        @db.Double
+  ralan         Float        @db.Double
+  kelas1        Float        @db.Double
+  kelas2        Float        @db.Double
+  kelas3        Float        @db.Double
+  utama         Float        @db.Double
+  vip           Float        @db.Double
+  vvip          Float        @db.Double
+  beliluar      Float        @db.Double
+  jualbebas     Float        @db.Double
+  karyawan      Float        @db.Double
+  stokminimal   Float        @db.Double
+  kdjns         String       @db.Char(4)
+  isi           Float        @db.Double
+  kapasitas     Float        @db.Double
+  expire        DateTime     @db.Date
+  status        StatusBarang @default(AKTIF)
+  kode_industri String       @db.Char(5)
+  kode_kategori String       @db.Char(4)
+  kode_golongan String       @db.Char(4)
+
+  @@map("databarang")
+}
+
+enum StatusBarang {
+  AKTIF    @map("1")
+  NONAKTIF @map("0")
+
+  @@map("status_barang")
+}
+
 model DataTriaseIgd {
   no_rawat String @id @db.VarChar(17)
 
@@ -154,6 +192,28 @@ enum KelasKamar {
 enum StatusData {
   NON_AKTIF @map("0")
   AKTIF     @map("1")
+}
+
+model booking_operasi {
+  no_rawat    String               @db.VarChar(17)
+  kode_paket  String               @db.VarChar(15)
+  tanggal     DateTime             @db.Date
+  jam_mulai   DateTime             @db.Time(0)
+  jam_selesai DateTime             @db.Time(0)
+  status      StatusBookingOperasi
+  kd_dokter   String               @db.VarChar(20)
+  kd_ruang_ok String               @db.VarChar(3)
+
+  @@id([no_rawat, kode_paket, tanggal, jam_mulai])
+  @@map("booking_operasi")
+}
+
+enum StatusBookingOperasi {
+  Menunggu
+  Proses_Operasi @map("Proses Operasi")
+  Selesai
+
+  @@map("status_booking_operasi")
 }
 
 model PeriksaLab {

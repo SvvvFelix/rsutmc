@@ -14,6 +14,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model databarang
+ * 
+ */
+export type databarang = $Result.DefaultSelection<Prisma.$databarangPayload>
+/**
  * Model DataTriaseIgd
  * 
  */
@@ -38,6 +43,11 @@ export type dokter = $Result.DefaultSelection<Prisma.$dokterPayload>
  * 
  */
 export type Kamar = $Result.DefaultSelection<Prisma.$KamarPayload>
+/**
+ * Model booking_operasi
+ * 
+ */
+export type booking_operasi = $Result.DefaultSelection<Prisma.$booking_operasiPayload>
 /**
  * Model PeriksaLab
  * 
@@ -73,7 +83,15 @@ export type TelaahFarmasi = $Result.DefaultSelection<Prisma.$TelaahFarmasiPayloa
  * Enums
  */
 export namespace $Enums {
-  export const CaraMasuk: {
+  export const StatusBarang: {
+  AKTIF: 'AKTIF',
+  NONAKTIF: 'NONAKTIF'
+};
+
+export type StatusBarang = (typeof StatusBarang)[keyof typeof StatusBarang]
+
+
+export const CaraMasuk: {
   Jalan: 'Jalan',
   Brankar: 'Brankar',
   Kursi_Roda: 'Kursi_Roda',
@@ -175,6 +193,15 @@ export const StatusData: {
 };
 
 export type StatusData = (typeof StatusData)[keyof typeof StatusData]
+
+
+export const StatusBookingOperasi: {
+  Menunggu: 'Menunggu',
+  Proses_Operasi: 'Proses_Operasi',
+  Selesai: 'Selesai'
+};
+
+export type StatusBookingOperasi = (typeof StatusBookingOperasi)[keyof typeof StatusBookingOperasi]
 
 
 export const StatusPeriksaLab: {
@@ -294,6 +321,10 @@ export type TelaahStatus = (typeof TelaahStatus)[keyof typeof TelaahStatus]
 
 }
 
+export type StatusBarang = $Enums.StatusBarang
+
+export const StatusBarang: typeof $Enums.StatusBarang
+
 export type CaraMasuk = $Enums.CaraMasuk
 
 export const CaraMasuk: typeof $Enums.CaraMasuk
@@ -333,6 +364,10 @@ export const KelasKamar: typeof $Enums.KelasKamar
 export type StatusData = $Enums.StatusData
 
 export const StatusData: typeof $Enums.StatusData
+
+export type StatusBookingOperasi = $Enums.StatusBookingOperasi
+
+export const StatusBookingOperasi: typeof $Enums.StatusBookingOperasi
 
 export type StatusPeriksaLab = $Enums.StatusPeriksaLab
 
@@ -395,8 +430,8 @@ export const TelaahStatus: typeof $Enums.TelaahStatus
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more DataTriaseIgds
- * const dataTriaseIgds = await prisma.dataTriaseIgd.findMany()
+ * // Fetch zero or more Databarangs
+ * const databarangs = await prisma.databarang.findMany()
  * ```
  *
  *
@@ -418,8 +453,8 @@ export class PrismaClient<
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more DataTriaseIgds
-   * const dataTriaseIgds = await prisma.dataTriaseIgd.findMany()
+   * // Fetch zero or more Databarangs
+   * const databarangs = await prisma.databarang.findMany()
    * ```
    *
    *
@@ -508,6 +543,16 @@ export class PrismaClient<
   }>>
 
       /**
+   * `prisma.databarang`: Exposes CRUD operations for the **databarang** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Databarangs
+    * const databarangs = await prisma.databarang.findMany()
+    * ```
+    */
+  get databarang(): Prisma.databarangDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.dataTriaseIgd`: Exposes CRUD operations for the **DataTriaseIgd** model.
     * Example usage:
     * ```ts
@@ -556,6 +601,16 @@ export class PrismaClient<
     * ```
     */
   get kamar(): Prisma.KamarDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.booking_operasi`: Exposes CRUD operations for the **booking_operasi** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Booking_operasis
+    * const booking_operasis = await prisma.booking_operasi.findMany()
+    * ```
+    */
+  get booking_operasi(): Prisma.booking_operasiDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.periksaLab`: Exposes CRUD operations for the **PeriksaLab** model.
@@ -1050,11 +1105,13 @@ export namespace Prisma {
 
 
   export const ModelName: {
+    databarang: 'databarang',
     DataTriaseIgd: 'DataTriaseIgd',
     DetailNotaInap: 'DetailNotaInap',
     DetailNotaJalan: 'DetailNotaJalan',
     dokter: 'dokter',
     Kamar: 'Kamar',
+    booking_operasi: 'booking_operasi',
     PeriksaLab: 'PeriksaLab',
     Petugas: 'Petugas',
     Poliklinik: 'Poliklinik',
@@ -1076,10 +1133,76 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "kamar" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "telaahFarmasi"
+      modelProps: "databarang" | "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "kamar" | "booking_operasi" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "telaahFarmasi"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
+      databarang: {
+        payload: Prisma.$databarangPayload<ExtArgs>
+        fields: Prisma.databarangFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.databarangFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$databarangPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.databarangFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$databarangPayload>
+          }
+          findFirst: {
+            args: Prisma.databarangFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$databarangPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.databarangFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$databarangPayload>
+          }
+          findMany: {
+            args: Prisma.databarangFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$databarangPayload>[]
+          }
+          create: {
+            args: Prisma.databarangCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$databarangPayload>
+          }
+          createMany: {
+            args: Prisma.databarangCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.databarangDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$databarangPayload>
+          }
+          update: {
+            args: Prisma.databarangUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$databarangPayload>
+          }
+          deleteMany: {
+            args: Prisma.databarangDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.databarangUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.databarangUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$databarangPayload>
+          }
+          aggregate: {
+            args: Prisma.DatabarangAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDatabarang>
+          }
+          groupBy: {
+            args: Prisma.databarangGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DatabarangGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.databarangCountArgs<ExtArgs>
+            result: $Utils.Optional<DatabarangCountAggregateOutputType> | number
+          }
+        }
+      }
       DataTriaseIgd: {
         payload: Prisma.$DataTriaseIgdPayload<ExtArgs>
         fields: Prisma.DataTriaseIgdFieldRefs
@@ -1407,6 +1530,72 @@ export namespace Prisma {
           count: {
             args: Prisma.KamarCountArgs<ExtArgs>
             result: $Utils.Optional<KamarCountAggregateOutputType> | number
+          }
+        }
+      }
+      booking_operasi: {
+        payload: Prisma.$booking_operasiPayload<ExtArgs>
+        fields: Prisma.booking_operasiFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.booking_operasiFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.booking_operasiFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          findFirst: {
+            args: Prisma.booking_operasiFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.booking_operasiFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          findMany: {
+            args: Prisma.booking_operasiFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>[]
+          }
+          create: {
+            args: Prisma.booking_operasiCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          createMany: {
+            args: Prisma.booking_operasiCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.booking_operasiDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          update: {
+            args: Prisma.booking_operasiUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          deleteMany: {
+            args: Prisma.booking_operasiDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.booking_operasiUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.booking_operasiUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          aggregate: {
+            args: Prisma.Booking_operasiAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBooking_operasi>
+          }
+          groupBy: {
+            args: Prisma.booking_operasiGroupByArgs<ExtArgs>
+            result: $Utils.Optional<Booking_operasiGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.booking_operasiCountArgs<ExtArgs>
+            result: $Utils.Optional<Booking_operasiCountAggregateOutputType> | number
           }
         }
       }
@@ -1914,11 +2103,13 @@ export namespace Prisma {
     comments?: runtime.SqlCommenterPlugin[]
   }
   export type GlobalOmitConfig = {
+    databarang?: databarangOmit
     dataTriaseIgd?: DataTriaseIgdOmit
     detailNotaInap?: DetailNotaInapOmit
     detailNotaJalan?: DetailNotaJalanOmit
     dokter?: dokterOmit
     kamar?: KamarOmit
+    booking_operasi?: booking_operasiOmit
     periksaLab?: PeriksaLabOmit
     petugas?: PetugasOmit
     poliklinik?: PoliklinikOmit
@@ -2043,6 +2234,1214 @@ export namespace Prisma {
   /**
    * Models
    */
+
+  /**
+   * Model databarang
+   */
+
+  export type AggregateDatabarang = {
+    _count: DatabarangCountAggregateOutputType | null
+    _avg: DatabarangAvgAggregateOutputType | null
+    _sum: DatabarangSumAggregateOutputType | null
+    _min: DatabarangMinAggregateOutputType | null
+    _max: DatabarangMaxAggregateOutputType | null
+  }
+
+  export type DatabarangAvgAggregateOutputType = {
+    dasar: number | null
+    h_beli: number | null
+    ralan: number | null
+    kelas1: number | null
+    kelas2: number | null
+    kelas3: number | null
+    utama: number | null
+    vip: number | null
+    vvip: number | null
+    beliluar: number | null
+    jualbebas: number | null
+    karyawan: number | null
+    stokminimal: number | null
+    isi: number | null
+    kapasitas: number | null
+  }
+
+  export type DatabarangSumAggregateOutputType = {
+    dasar: number | null
+    h_beli: number | null
+    ralan: number | null
+    kelas1: number | null
+    kelas2: number | null
+    kelas3: number | null
+    utama: number | null
+    vip: number | null
+    vvip: number | null
+    beliluar: number | null
+    jualbebas: number | null
+    karyawan: number | null
+    stokminimal: number | null
+    isi: number | null
+    kapasitas: number | null
+  }
+
+  export type DatabarangMinAggregateOutputType = {
+    kode_brng: string | null
+    nama_brng: string | null
+    kode_satbesar: string | null
+    kode_sat: string | null
+    letak_barang: string | null
+    dasar: number | null
+    h_beli: number | null
+    ralan: number | null
+    kelas1: number | null
+    kelas2: number | null
+    kelas3: number | null
+    utama: number | null
+    vip: number | null
+    vvip: number | null
+    beliluar: number | null
+    jualbebas: number | null
+    karyawan: number | null
+    stokminimal: number | null
+    kdjns: string | null
+    isi: number | null
+    kapasitas: number | null
+    expire: Date | null
+    status: $Enums.StatusBarang | null
+    kode_industri: string | null
+    kode_kategori: string | null
+    kode_golongan: string | null
+  }
+
+  export type DatabarangMaxAggregateOutputType = {
+    kode_brng: string | null
+    nama_brng: string | null
+    kode_satbesar: string | null
+    kode_sat: string | null
+    letak_barang: string | null
+    dasar: number | null
+    h_beli: number | null
+    ralan: number | null
+    kelas1: number | null
+    kelas2: number | null
+    kelas3: number | null
+    utama: number | null
+    vip: number | null
+    vvip: number | null
+    beliluar: number | null
+    jualbebas: number | null
+    karyawan: number | null
+    stokminimal: number | null
+    kdjns: string | null
+    isi: number | null
+    kapasitas: number | null
+    expire: Date | null
+    status: $Enums.StatusBarang | null
+    kode_industri: string | null
+    kode_kategori: string | null
+    kode_golongan: string | null
+  }
+
+  export type DatabarangCountAggregateOutputType = {
+    kode_brng: number
+    nama_brng: number
+    kode_satbesar: number
+    kode_sat: number
+    letak_barang: number
+    dasar: number
+    h_beli: number
+    ralan: number
+    kelas1: number
+    kelas2: number
+    kelas3: number
+    utama: number
+    vip: number
+    vvip: number
+    beliluar: number
+    jualbebas: number
+    karyawan: number
+    stokminimal: number
+    kdjns: number
+    isi: number
+    kapasitas: number
+    expire: number
+    status: number
+    kode_industri: number
+    kode_kategori: number
+    kode_golongan: number
+    _all: number
+  }
+
+
+  export type DatabarangAvgAggregateInputType = {
+    dasar?: true
+    h_beli?: true
+    ralan?: true
+    kelas1?: true
+    kelas2?: true
+    kelas3?: true
+    utama?: true
+    vip?: true
+    vvip?: true
+    beliluar?: true
+    jualbebas?: true
+    karyawan?: true
+    stokminimal?: true
+    isi?: true
+    kapasitas?: true
+  }
+
+  export type DatabarangSumAggregateInputType = {
+    dasar?: true
+    h_beli?: true
+    ralan?: true
+    kelas1?: true
+    kelas2?: true
+    kelas3?: true
+    utama?: true
+    vip?: true
+    vvip?: true
+    beliluar?: true
+    jualbebas?: true
+    karyawan?: true
+    stokminimal?: true
+    isi?: true
+    kapasitas?: true
+  }
+
+  export type DatabarangMinAggregateInputType = {
+    kode_brng?: true
+    nama_brng?: true
+    kode_satbesar?: true
+    kode_sat?: true
+    letak_barang?: true
+    dasar?: true
+    h_beli?: true
+    ralan?: true
+    kelas1?: true
+    kelas2?: true
+    kelas3?: true
+    utama?: true
+    vip?: true
+    vvip?: true
+    beliluar?: true
+    jualbebas?: true
+    karyawan?: true
+    stokminimal?: true
+    kdjns?: true
+    isi?: true
+    kapasitas?: true
+    expire?: true
+    status?: true
+    kode_industri?: true
+    kode_kategori?: true
+    kode_golongan?: true
+  }
+
+  export type DatabarangMaxAggregateInputType = {
+    kode_brng?: true
+    nama_brng?: true
+    kode_satbesar?: true
+    kode_sat?: true
+    letak_barang?: true
+    dasar?: true
+    h_beli?: true
+    ralan?: true
+    kelas1?: true
+    kelas2?: true
+    kelas3?: true
+    utama?: true
+    vip?: true
+    vvip?: true
+    beliluar?: true
+    jualbebas?: true
+    karyawan?: true
+    stokminimal?: true
+    kdjns?: true
+    isi?: true
+    kapasitas?: true
+    expire?: true
+    status?: true
+    kode_industri?: true
+    kode_kategori?: true
+    kode_golongan?: true
+  }
+
+  export type DatabarangCountAggregateInputType = {
+    kode_brng?: true
+    nama_brng?: true
+    kode_satbesar?: true
+    kode_sat?: true
+    letak_barang?: true
+    dasar?: true
+    h_beli?: true
+    ralan?: true
+    kelas1?: true
+    kelas2?: true
+    kelas3?: true
+    utama?: true
+    vip?: true
+    vvip?: true
+    beliluar?: true
+    jualbebas?: true
+    karyawan?: true
+    stokminimal?: true
+    kdjns?: true
+    isi?: true
+    kapasitas?: true
+    expire?: true
+    status?: true
+    kode_industri?: true
+    kode_kategori?: true
+    kode_golongan?: true
+    _all?: true
+  }
+
+  export type DatabarangAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which databarang to aggregate.
+     */
+    where?: databarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of databarangs to fetch.
+     */
+    orderBy?: databarangOrderByWithRelationInput | databarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: databarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` databarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` databarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned databarangs
+    **/
+    _count?: true | DatabarangCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DatabarangAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DatabarangSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DatabarangMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DatabarangMaxAggregateInputType
+  }
+
+  export type GetDatabarangAggregateType<T extends DatabarangAggregateArgs> = {
+        [P in keyof T & keyof AggregateDatabarang]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDatabarang[P]>
+      : GetScalarType<T[P], AggregateDatabarang[P]>
+  }
+
+
+
+
+  export type databarangGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: databarangWhereInput
+    orderBy?: databarangOrderByWithAggregationInput | databarangOrderByWithAggregationInput[]
+    by: DatabarangScalarFieldEnum[] | DatabarangScalarFieldEnum
+    having?: databarangScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DatabarangCountAggregateInputType | true
+    _avg?: DatabarangAvgAggregateInputType
+    _sum?: DatabarangSumAggregateInputType
+    _min?: DatabarangMinAggregateInputType
+    _max?: DatabarangMaxAggregateInputType
+  }
+
+  export type DatabarangGroupByOutputType = {
+    kode_brng: string
+    nama_brng: string
+    kode_satbesar: string
+    kode_sat: string
+    letak_barang: string
+    dasar: number
+    h_beli: number
+    ralan: number
+    kelas1: number
+    kelas2: number
+    kelas3: number
+    utama: number
+    vip: number
+    vvip: number
+    beliluar: number
+    jualbebas: number
+    karyawan: number
+    stokminimal: number
+    kdjns: string
+    isi: number
+    kapasitas: number
+    expire: Date
+    status: $Enums.StatusBarang
+    kode_industri: string
+    kode_kategori: string
+    kode_golongan: string
+    _count: DatabarangCountAggregateOutputType | null
+    _avg: DatabarangAvgAggregateOutputType | null
+    _sum: DatabarangSumAggregateOutputType | null
+    _min: DatabarangMinAggregateOutputType | null
+    _max: DatabarangMaxAggregateOutputType | null
+  }
+
+  type GetDatabarangGroupByPayload<T extends databarangGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DatabarangGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DatabarangGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DatabarangGroupByOutputType[P]>
+            : GetScalarType<T[P], DatabarangGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type databarangSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    kode_brng?: boolean
+    nama_brng?: boolean
+    kode_satbesar?: boolean
+    kode_sat?: boolean
+    letak_barang?: boolean
+    dasar?: boolean
+    h_beli?: boolean
+    ralan?: boolean
+    kelas1?: boolean
+    kelas2?: boolean
+    kelas3?: boolean
+    utama?: boolean
+    vip?: boolean
+    vvip?: boolean
+    beliluar?: boolean
+    jualbebas?: boolean
+    karyawan?: boolean
+    stokminimal?: boolean
+    kdjns?: boolean
+    isi?: boolean
+    kapasitas?: boolean
+    expire?: boolean
+    status?: boolean
+    kode_industri?: boolean
+    kode_kategori?: boolean
+    kode_golongan?: boolean
+  }, ExtArgs["result"]["databarang"]>
+
+
+
+  export type databarangSelectScalar = {
+    kode_brng?: boolean
+    nama_brng?: boolean
+    kode_satbesar?: boolean
+    kode_sat?: boolean
+    letak_barang?: boolean
+    dasar?: boolean
+    h_beli?: boolean
+    ralan?: boolean
+    kelas1?: boolean
+    kelas2?: boolean
+    kelas3?: boolean
+    utama?: boolean
+    vip?: boolean
+    vvip?: boolean
+    beliluar?: boolean
+    jualbebas?: boolean
+    karyawan?: boolean
+    stokminimal?: boolean
+    kdjns?: boolean
+    isi?: boolean
+    kapasitas?: boolean
+    expire?: boolean
+    status?: boolean
+    kode_industri?: boolean
+    kode_kategori?: boolean
+    kode_golongan?: boolean
+  }
+
+  export type databarangOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"kode_brng" | "nama_brng" | "kode_satbesar" | "kode_sat" | "letak_barang" | "dasar" | "h_beli" | "ralan" | "kelas1" | "kelas2" | "kelas3" | "utama" | "vip" | "vvip" | "beliluar" | "jualbebas" | "karyawan" | "stokminimal" | "kdjns" | "isi" | "kapasitas" | "expire" | "status" | "kode_industri" | "kode_kategori" | "kode_golongan", ExtArgs["result"]["databarang"]>
+
+  export type $databarangPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "databarang"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      kode_brng: string
+      nama_brng: string
+      kode_satbesar: string
+      kode_sat: string
+      letak_barang: string
+      dasar: number
+      h_beli: number
+      ralan: number
+      kelas1: number
+      kelas2: number
+      kelas3: number
+      utama: number
+      vip: number
+      vvip: number
+      beliluar: number
+      jualbebas: number
+      karyawan: number
+      stokminimal: number
+      kdjns: string
+      isi: number
+      kapasitas: number
+      expire: Date
+      status: $Enums.StatusBarang
+      kode_industri: string
+      kode_kategori: string
+      kode_golongan: string
+    }, ExtArgs["result"]["databarang"]>
+    composites: {}
+  }
+
+  type databarangGetPayload<S extends boolean | null | undefined | databarangDefaultArgs> = $Result.GetResult<Prisma.$databarangPayload, S>
+
+  type databarangCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<databarangFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DatabarangCountAggregateInputType | true
+    }
+
+  export interface databarangDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['databarang'], meta: { name: 'databarang' } }
+    /**
+     * Find zero or one Databarang that matches the filter.
+     * @param {databarangFindUniqueArgs} args - Arguments to find a Databarang
+     * @example
+     * // Get one Databarang
+     * const databarang = await prisma.databarang.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends databarangFindUniqueArgs>(args: SelectSubset<T, databarangFindUniqueArgs<ExtArgs>>): Prisma__databarangClient<$Result.GetResult<Prisma.$databarangPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Databarang that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {databarangFindUniqueOrThrowArgs} args - Arguments to find a Databarang
+     * @example
+     * // Get one Databarang
+     * const databarang = await prisma.databarang.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends databarangFindUniqueOrThrowArgs>(args: SelectSubset<T, databarangFindUniqueOrThrowArgs<ExtArgs>>): Prisma__databarangClient<$Result.GetResult<Prisma.$databarangPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Databarang that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {databarangFindFirstArgs} args - Arguments to find a Databarang
+     * @example
+     * // Get one Databarang
+     * const databarang = await prisma.databarang.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends databarangFindFirstArgs>(args?: SelectSubset<T, databarangFindFirstArgs<ExtArgs>>): Prisma__databarangClient<$Result.GetResult<Prisma.$databarangPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Databarang that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {databarangFindFirstOrThrowArgs} args - Arguments to find a Databarang
+     * @example
+     * // Get one Databarang
+     * const databarang = await prisma.databarang.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends databarangFindFirstOrThrowArgs>(args?: SelectSubset<T, databarangFindFirstOrThrowArgs<ExtArgs>>): Prisma__databarangClient<$Result.GetResult<Prisma.$databarangPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Databarangs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {databarangFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Databarangs
+     * const databarangs = await prisma.databarang.findMany()
+     * 
+     * // Get first 10 Databarangs
+     * const databarangs = await prisma.databarang.findMany({ take: 10 })
+     * 
+     * // Only select the `kode_brng`
+     * const databarangWithKode_brngOnly = await prisma.databarang.findMany({ select: { kode_brng: true } })
+     * 
+     */
+    findMany<T extends databarangFindManyArgs>(args?: SelectSubset<T, databarangFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$databarangPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Databarang.
+     * @param {databarangCreateArgs} args - Arguments to create a Databarang.
+     * @example
+     * // Create one Databarang
+     * const Databarang = await prisma.databarang.create({
+     *   data: {
+     *     // ... data to create a Databarang
+     *   }
+     * })
+     * 
+     */
+    create<T extends databarangCreateArgs>(args: SelectSubset<T, databarangCreateArgs<ExtArgs>>): Prisma__databarangClient<$Result.GetResult<Prisma.$databarangPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Databarangs.
+     * @param {databarangCreateManyArgs} args - Arguments to create many Databarangs.
+     * @example
+     * // Create many Databarangs
+     * const databarang = await prisma.databarang.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends databarangCreateManyArgs>(args?: SelectSubset<T, databarangCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Databarang.
+     * @param {databarangDeleteArgs} args - Arguments to delete one Databarang.
+     * @example
+     * // Delete one Databarang
+     * const Databarang = await prisma.databarang.delete({
+     *   where: {
+     *     // ... filter to delete one Databarang
+     *   }
+     * })
+     * 
+     */
+    delete<T extends databarangDeleteArgs>(args: SelectSubset<T, databarangDeleteArgs<ExtArgs>>): Prisma__databarangClient<$Result.GetResult<Prisma.$databarangPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Databarang.
+     * @param {databarangUpdateArgs} args - Arguments to update one Databarang.
+     * @example
+     * // Update one Databarang
+     * const databarang = await prisma.databarang.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends databarangUpdateArgs>(args: SelectSubset<T, databarangUpdateArgs<ExtArgs>>): Prisma__databarangClient<$Result.GetResult<Prisma.$databarangPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Databarangs.
+     * @param {databarangDeleteManyArgs} args - Arguments to filter Databarangs to delete.
+     * @example
+     * // Delete a few Databarangs
+     * const { count } = await prisma.databarang.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends databarangDeleteManyArgs>(args?: SelectSubset<T, databarangDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Databarangs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {databarangUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Databarangs
+     * const databarang = await prisma.databarang.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends databarangUpdateManyArgs>(args: SelectSubset<T, databarangUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Databarang.
+     * @param {databarangUpsertArgs} args - Arguments to update or create a Databarang.
+     * @example
+     * // Update or create a Databarang
+     * const databarang = await prisma.databarang.upsert({
+     *   create: {
+     *     // ... data to create a Databarang
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Databarang we want to update
+     *   }
+     * })
+     */
+    upsert<T extends databarangUpsertArgs>(args: SelectSubset<T, databarangUpsertArgs<ExtArgs>>): Prisma__databarangClient<$Result.GetResult<Prisma.$databarangPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Databarangs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {databarangCountArgs} args - Arguments to filter Databarangs to count.
+     * @example
+     * // Count the number of Databarangs
+     * const count = await prisma.databarang.count({
+     *   where: {
+     *     // ... the filter for the Databarangs we want to count
+     *   }
+     * })
+    **/
+    count<T extends databarangCountArgs>(
+      args?: Subset<T, databarangCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DatabarangCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Databarang.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DatabarangAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DatabarangAggregateArgs>(args: Subset<T, DatabarangAggregateArgs>): Prisma.PrismaPromise<GetDatabarangAggregateType<T>>
+
+    /**
+     * Group by Databarang.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {databarangGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends databarangGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: databarangGroupByArgs['orderBy'] }
+        : { orderBy?: databarangGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, databarangGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDatabarangGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the databarang model
+   */
+  readonly fields: databarangFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for databarang.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__databarangClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the databarang model
+   */
+  interface databarangFieldRefs {
+    readonly kode_brng: FieldRef<"databarang", 'String'>
+    readonly nama_brng: FieldRef<"databarang", 'String'>
+    readonly kode_satbesar: FieldRef<"databarang", 'String'>
+    readonly kode_sat: FieldRef<"databarang", 'String'>
+    readonly letak_barang: FieldRef<"databarang", 'String'>
+    readonly dasar: FieldRef<"databarang", 'Float'>
+    readonly h_beli: FieldRef<"databarang", 'Float'>
+    readonly ralan: FieldRef<"databarang", 'Float'>
+    readonly kelas1: FieldRef<"databarang", 'Float'>
+    readonly kelas2: FieldRef<"databarang", 'Float'>
+    readonly kelas3: FieldRef<"databarang", 'Float'>
+    readonly utama: FieldRef<"databarang", 'Float'>
+    readonly vip: FieldRef<"databarang", 'Float'>
+    readonly vvip: FieldRef<"databarang", 'Float'>
+    readonly beliluar: FieldRef<"databarang", 'Float'>
+    readonly jualbebas: FieldRef<"databarang", 'Float'>
+    readonly karyawan: FieldRef<"databarang", 'Float'>
+    readonly stokminimal: FieldRef<"databarang", 'Float'>
+    readonly kdjns: FieldRef<"databarang", 'String'>
+    readonly isi: FieldRef<"databarang", 'Float'>
+    readonly kapasitas: FieldRef<"databarang", 'Float'>
+    readonly expire: FieldRef<"databarang", 'DateTime'>
+    readonly status: FieldRef<"databarang", 'StatusBarang'>
+    readonly kode_industri: FieldRef<"databarang", 'String'>
+    readonly kode_kategori: FieldRef<"databarang", 'String'>
+    readonly kode_golongan: FieldRef<"databarang", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * databarang findUnique
+   */
+  export type databarangFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+    /**
+     * Filter, which databarang to fetch.
+     */
+    where: databarangWhereUniqueInput
+  }
+
+  /**
+   * databarang findUniqueOrThrow
+   */
+  export type databarangFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+    /**
+     * Filter, which databarang to fetch.
+     */
+    where: databarangWhereUniqueInput
+  }
+
+  /**
+   * databarang findFirst
+   */
+  export type databarangFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+    /**
+     * Filter, which databarang to fetch.
+     */
+    where?: databarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of databarangs to fetch.
+     */
+    orderBy?: databarangOrderByWithRelationInput | databarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for databarangs.
+     */
+    cursor?: databarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` databarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` databarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of databarangs.
+     */
+    distinct?: DatabarangScalarFieldEnum | DatabarangScalarFieldEnum[]
+  }
+
+  /**
+   * databarang findFirstOrThrow
+   */
+  export type databarangFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+    /**
+     * Filter, which databarang to fetch.
+     */
+    where?: databarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of databarangs to fetch.
+     */
+    orderBy?: databarangOrderByWithRelationInput | databarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for databarangs.
+     */
+    cursor?: databarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` databarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` databarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of databarangs.
+     */
+    distinct?: DatabarangScalarFieldEnum | DatabarangScalarFieldEnum[]
+  }
+
+  /**
+   * databarang findMany
+   */
+  export type databarangFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+    /**
+     * Filter, which databarangs to fetch.
+     */
+    where?: databarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of databarangs to fetch.
+     */
+    orderBy?: databarangOrderByWithRelationInput | databarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing databarangs.
+     */
+    cursor?: databarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` databarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` databarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of databarangs.
+     */
+    distinct?: DatabarangScalarFieldEnum | DatabarangScalarFieldEnum[]
+  }
+
+  /**
+   * databarang create
+   */
+  export type databarangCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+    /**
+     * The data needed to create a databarang.
+     */
+    data: XOR<databarangCreateInput, databarangUncheckedCreateInput>
+  }
+
+  /**
+   * databarang createMany
+   */
+  export type databarangCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many databarangs.
+     */
+    data: databarangCreateManyInput | databarangCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * databarang update
+   */
+  export type databarangUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+    /**
+     * The data needed to update a databarang.
+     */
+    data: XOR<databarangUpdateInput, databarangUncheckedUpdateInput>
+    /**
+     * Choose, which databarang to update.
+     */
+    where: databarangWhereUniqueInput
+  }
+
+  /**
+   * databarang updateMany
+   */
+  export type databarangUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update databarangs.
+     */
+    data: XOR<databarangUpdateManyMutationInput, databarangUncheckedUpdateManyInput>
+    /**
+     * Filter which databarangs to update
+     */
+    where?: databarangWhereInput
+    /**
+     * Limit how many databarangs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * databarang upsert
+   */
+  export type databarangUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+    /**
+     * The filter to search for the databarang to update in case it exists.
+     */
+    where: databarangWhereUniqueInput
+    /**
+     * In case the databarang found by the `where` argument doesn't exist, create a new databarang with this data.
+     */
+    create: XOR<databarangCreateInput, databarangUncheckedCreateInput>
+    /**
+     * In case the databarang was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<databarangUpdateInput, databarangUncheckedUpdateInput>
+  }
+
+  /**
+   * databarang delete
+   */
+  export type databarangDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+    /**
+     * Filter which databarang to delete.
+     */
+    where: databarangWhereUniqueInput
+  }
+
+  /**
+   * databarang deleteMany
+   */
+  export type databarangDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which databarangs to delete
+     */
+    where?: databarangWhereInput
+    /**
+     * Limit how many databarangs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * databarang without action
+   */
+  export type databarangDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the databarang
+     */
+    select?: databarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the databarang
+     */
+    omit?: databarangOmit<ExtArgs> | null
+  }
+
 
   /**
    * Model DataTriaseIgd
@@ -6867,6 +8266,926 @@ export namespace Prisma {
      * Omit specific fields from the Kamar
      */
     omit?: KamarOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model booking_operasi
+   */
+
+  export type AggregateBooking_operasi = {
+    _count: Booking_operasiCountAggregateOutputType | null
+    _min: Booking_operasiMinAggregateOutputType | null
+    _max: Booking_operasiMaxAggregateOutputType | null
+  }
+
+  export type Booking_operasiMinAggregateOutputType = {
+    no_rawat: string | null
+    kode_paket: string | null
+    tanggal: Date | null
+    jam_mulai: Date | null
+    jam_selesai: Date | null
+    status: $Enums.StatusBookingOperasi | null
+    kd_dokter: string | null
+    kd_ruang_ok: string | null
+  }
+
+  export type Booking_operasiMaxAggregateOutputType = {
+    no_rawat: string | null
+    kode_paket: string | null
+    tanggal: Date | null
+    jam_mulai: Date | null
+    jam_selesai: Date | null
+    status: $Enums.StatusBookingOperasi | null
+    kd_dokter: string | null
+    kd_ruang_ok: string | null
+  }
+
+  export type Booking_operasiCountAggregateOutputType = {
+    no_rawat: number
+    kode_paket: number
+    tanggal: number
+    jam_mulai: number
+    jam_selesai: number
+    status: number
+    kd_dokter: number
+    kd_ruang_ok: number
+    _all: number
+  }
+
+
+  export type Booking_operasiMinAggregateInputType = {
+    no_rawat?: true
+    kode_paket?: true
+    tanggal?: true
+    jam_mulai?: true
+    jam_selesai?: true
+    status?: true
+    kd_dokter?: true
+    kd_ruang_ok?: true
+  }
+
+  export type Booking_operasiMaxAggregateInputType = {
+    no_rawat?: true
+    kode_paket?: true
+    tanggal?: true
+    jam_mulai?: true
+    jam_selesai?: true
+    status?: true
+    kd_dokter?: true
+    kd_ruang_ok?: true
+  }
+
+  export type Booking_operasiCountAggregateInputType = {
+    no_rawat?: true
+    kode_paket?: true
+    tanggal?: true
+    jam_mulai?: true
+    jam_selesai?: true
+    status?: true
+    kd_dokter?: true
+    kd_ruang_ok?: true
+    _all?: true
+  }
+
+  export type Booking_operasiAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which booking_operasi to aggregate.
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of booking_operasis to fetch.
+     */
+    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: booking_operasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` booking_operasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` booking_operasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned booking_operasis
+    **/
+    _count?: true | Booking_operasiCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: Booking_operasiMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: Booking_operasiMaxAggregateInputType
+  }
+
+  export type GetBooking_operasiAggregateType<T extends Booking_operasiAggregateArgs> = {
+        [P in keyof T & keyof AggregateBooking_operasi]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBooking_operasi[P]>
+      : GetScalarType<T[P], AggregateBooking_operasi[P]>
+  }
+
+
+
+
+  export type booking_operasiGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: booking_operasiWhereInput
+    orderBy?: booking_operasiOrderByWithAggregationInput | booking_operasiOrderByWithAggregationInput[]
+    by: Booking_operasiScalarFieldEnum[] | Booking_operasiScalarFieldEnum
+    having?: booking_operasiScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: Booking_operasiCountAggregateInputType | true
+    _min?: Booking_operasiMinAggregateInputType
+    _max?: Booking_operasiMaxAggregateInputType
+  }
+
+  export type Booking_operasiGroupByOutputType = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date
+    jam_mulai: Date
+    jam_selesai: Date
+    status: $Enums.StatusBookingOperasi
+    kd_dokter: string
+    kd_ruang_ok: string
+    _count: Booking_operasiCountAggregateOutputType | null
+    _min: Booking_operasiMinAggregateOutputType | null
+    _max: Booking_operasiMaxAggregateOutputType | null
+  }
+
+  type GetBooking_operasiGroupByPayload<T extends booking_operasiGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<Booking_operasiGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof Booking_operasiGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], Booking_operasiGroupByOutputType[P]>
+            : GetScalarType<T[P], Booking_operasiGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type booking_operasiSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    no_rawat?: boolean
+    kode_paket?: boolean
+    tanggal?: boolean
+    jam_mulai?: boolean
+    jam_selesai?: boolean
+    status?: boolean
+    kd_dokter?: boolean
+    kd_ruang_ok?: boolean
+  }, ExtArgs["result"]["booking_operasi"]>
+
+
+
+  export type booking_operasiSelectScalar = {
+    no_rawat?: boolean
+    kode_paket?: boolean
+    tanggal?: boolean
+    jam_mulai?: boolean
+    jam_selesai?: boolean
+    status?: boolean
+    kd_dokter?: boolean
+    kd_ruang_ok?: boolean
+  }
+
+  export type booking_operasiOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"no_rawat" | "kode_paket" | "tanggal" | "jam_mulai" | "jam_selesai" | "status" | "kd_dokter" | "kd_ruang_ok", ExtArgs["result"]["booking_operasi"]>
+
+  export type $booking_operasiPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "booking_operasi"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      no_rawat: string
+      kode_paket: string
+      tanggal: Date
+      jam_mulai: Date
+      jam_selesai: Date
+      status: $Enums.StatusBookingOperasi
+      kd_dokter: string
+      kd_ruang_ok: string
+    }, ExtArgs["result"]["booking_operasi"]>
+    composites: {}
+  }
+
+  type booking_operasiGetPayload<S extends boolean | null | undefined | booking_operasiDefaultArgs> = $Result.GetResult<Prisma.$booking_operasiPayload, S>
+
+  type booking_operasiCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<booking_operasiFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: Booking_operasiCountAggregateInputType | true
+    }
+
+  export interface booking_operasiDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['booking_operasi'], meta: { name: 'booking_operasi' } }
+    /**
+     * Find zero or one Booking_operasi that matches the filter.
+     * @param {booking_operasiFindUniqueArgs} args - Arguments to find a Booking_operasi
+     * @example
+     * // Get one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends booking_operasiFindUniqueArgs>(args: SelectSubset<T, booking_operasiFindUniqueArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Booking_operasi that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {booking_operasiFindUniqueOrThrowArgs} args - Arguments to find a Booking_operasi
+     * @example
+     * // Get one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends booking_operasiFindUniqueOrThrowArgs>(args: SelectSubset<T, booking_operasiFindUniqueOrThrowArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Booking_operasi that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiFindFirstArgs} args - Arguments to find a Booking_operasi
+     * @example
+     * // Get one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends booking_operasiFindFirstArgs>(args?: SelectSubset<T, booking_operasiFindFirstArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Booking_operasi that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiFindFirstOrThrowArgs} args - Arguments to find a Booking_operasi
+     * @example
+     * // Get one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends booking_operasiFindFirstOrThrowArgs>(args?: SelectSubset<T, booking_operasiFindFirstOrThrowArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Booking_operasis that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Booking_operasis
+     * const booking_operasis = await prisma.booking_operasi.findMany()
+     * 
+     * // Get first 10 Booking_operasis
+     * const booking_operasis = await prisma.booking_operasi.findMany({ take: 10 })
+     * 
+     * // Only select the `no_rawat`
+     * const booking_operasiWithNo_rawatOnly = await prisma.booking_operasi.findMany({ select: { no_rawat: true } })
+     * 
+     */
+    findMany<T extends booking_operasiFindManyArgs>(args?: SelectSubset<T, booking_operasiFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Booking_operasi.
+     * @param {booking_operasiCreateArgs} args - Arguments to create a Booking_operasi.
+     * @example
+     * // Create one Booking_operasi
+     * const Booking_operasi = await prisma.booking_operasi.create({
+     *   data: {
+     *     // ... data to create a Booking_operasi
+     *   }
+     * })
+     * 
+     */
+    create<T extends booking_operasiCreateArgs>(args: SelectSubset<T, booking_operasiCreateArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Booking_operasis.
+     * @param {booking_operasiCreateManyArgs} args - Arguments to create many Booking_operasis.
+     * @example
+     * // Create many Booking_operasis
+     * const booking_operasi = await prisma.booking_operasi.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends booking_operasiCreateManyArgs>(args?: SelectSubset<T, booking_operasiCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Booking_operasi.
+     * @param {booking_operasiDeleteArgs} args - Arguments to delete one Booking_operasi.
+     * @example
+     * // Delete one Booking_operasi
+     * const Booking_operasi = await prisma.booking_operasi.delete({
+     *   where: {
+     *     // ... filter to delete one Booking_operasi
+     *   }
+     * })
+     * 
+     */
+    delete<T extends booking_operasiDeleteArgs>(args: SelectSubset<T, booking_operasiDeleteArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Booking_operasi.
+     * @param {booking_operasiUpdateArgs} args - Arguments to update one Booking_operasi.
+     * @example
+     * // Update one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends booking_operasiUpdateArgs>(args: SelectSubset<T, booking_operasiUpdateArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Booking_operasis.
+     * @param {booking_operasiDeleteManyArgs} args - Arguments to filter Booking_operasis to delete.
+     * @example
+     * // Delete a few Booking_operasis
+     * const { count } = await prisma.booking_operasi.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends booking_operasiDeleteManyArgs>(args?: SelectSubset<T, booking_operasiDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Booking_operasis.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Booking_operasis
+     * const booking_operasi = await prisma.booking_operasi.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends booking_operasiUpdateManyArgs>(args: SelectSubset<T, booking_operasiUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Booking_operasi.
+     * @param {booking_operasiUpsertArgs} args - Arguments to update or create a Booking_operasi.
+     * @example
+     * // Update or create a Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.upsert({
+     *   create: {
+     *     // ... data to create a Booking_operasi
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Booking_operasi we want to update
+     *   }
+     * })
+     */
+    upsert<T extends booking_operasiUpsertArgs>(args: SelectSubset<T, booking_operasiUpsertArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Booking_operasis.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiCountArgs} args - Arguments to filter Booking_operasis to count.
+     * @example
+     * // Count the number of Booking_operasis
+     * const count = await prisma.booking_operasi.count({
+     *   where: {
+     *     // ... the filter for the Booking_operasis we want to count
+     *   }
+     * })
+    **/
+    count<T extends booking_operasiCountArgs>(
+      args?: Subset<T, booking_operasiCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], Booking_operasiCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Booking_operasi.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Booking_operasiAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends Booking_operasiAggregateArgs>(args: Subset<T, Booking_operasiAggregateArgs>): Prisma.PrismaPromise<GetBooking_operasiAggregateType<T>>
+
+    /**
+     * Group by Booking_operasi.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends booking_operasiGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: booking_operasiGroupByArgs['orderBy'] }
+        : { orderBy?: booking_operasiGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, booking_operasiGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBooking_operasiGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the booking_operasi model
+   */
+  readonly fields: booking_operasiFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for booking_operasi.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__booking_operasiClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the booking_operasi model
+   */
+  interface booking_operasiFieldRefs {
+    readonly no_rawat: FieldRef<"booking_operasi", 'String'>
+    readonly kode_paket: FieldRef<"booking_operasi", 'String'>
+    readonly tanggal: FieldRef<"booking_operasi", 'DateTime'>
+    readonly jam_mulai: FieldRef<"booking_operasi", 'DateTime'>
+    readonly jam_selesai: FieldRef<"booking_operasi", 'DateTime'>
+    readonly status: FieldRef<"booking_operasi", 'StatusBookingOperasi'>
+    readonly kd_dokter: FieldRef<"booking_operasi", 'String'>
+    readonly kd_ruang_ok: FieldRef<"booking_operasi", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * booking_operasi findUnique
+   */
+  export type booking_operasiFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasi to fetch.
+     */
+    where: booking_operasiWhereUniqueInput
+  }
+
+  /**
+   * booking_operasi findUniqueOrThrow
+   */
+  export type booking_operasiFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasi to fetch.
+     */
+    where: booking_operasiWhereUniqueInput
+  }
+
+  /**
+   * booking_operasi findFirst
+   */
+  export type booking_operasiFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasi to fetch.
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of booking_operasis to fetch.
+     */
+    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for booking_operasis.
+     */
+    cursor?: booking_operasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` booking_operasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` booking_operasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of booking_operasis.
+     */
+    distinct?: Booking_operasiScalarFieldEnum | Booking_operasiScalarFieldEnum[]
+  }
+
+  /**
+   * booking_operasi findFirstOrThrow
+   */
+  export type booking_operasiFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasi to fetch.
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of booking_operasis to fetch.
+     */
+    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for booking_operasis.
+     */
+    cursor?: booking_operasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` booking_operasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` booking_operasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of booking_operasis.
+     */
+    distinct?: Booking_operasiScalarFieldEnum | Booking_operasiScalarFieldEnum[]
+  }
+
+  /**
+   * booking_operasi findMany
+   */
+  export type booking_operasiFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasis to fetch.
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of booking_operasis to fetch.
+     */
+    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing booking_operasis.
+     */
+    cursor?: booking_operasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` booking_operasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` booking_operasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of booking_operasis.
+     */
+    distinct?: Booking_operasiScalarFieldEnum | Booking_operasiScalarFieldEnum[]
+  }
+
+  /**
+   * booking_operasi create
+   */
+  export type booking_operasiCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * The data needed to create a booking_operasi.
+     */
+    data: XOR<booking_operasiCreateInput, booking_operasiUncheckedCreateInput>
+  }
+
+  /**
+   * booking_operasi createMany
+   */
+  export type booking_operasiCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many booking_operasis.
+     */
+    data: booking_operasiCreateManyInput | booking_operasiCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * booking_operasi update
+   */
+  export type booking_operasiUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * The data needed to update a booking_operasi.
+     */
+    data: XOR<booking_operasiUpdateInput, booking_operasiUncheckedUpdateInput>
+    /**
+     * Choose, which booking_operasi to update.
+     */
+    where: booking_operasiWhereUniqueInput
+  }
+
+  /**
+   * booking_operasi updateMany
+   */
+  export type booking_operasiUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update booking_operasis.
+     */
+    data: XOR<booking_operasiUpdateManyMutationInput, booking_operasiUncheckedUpdateManyInput>
+    /**
+     * Filter which booking_operasis to update
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * Limit how many booking_operasis to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * booking_operasi upsert
+   */
+  export type booking_operasiUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * The filter to search for the booking_operasi to update in case it exists.
+     */
+    where: booking_operasiWhereUniqueInput
+    /**
+     * In case the booking_operasi found by the `where` argument doesn't exist, create a new booking_operasi with this data.
+     */
+    create: XOR<booking_operasiCreateInput, booking_operasiUncheckedCreateInput>
+    /**
+     * In case the booking_operasi was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<booking_operasiUpdateInput, booking_operasiUncheckedUpdateInput>
+  }
+
+  /**
+   * booking_operasi delete
+   */
+  export type booking_operasiDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter which booking_operasi to delete.
+     */
+    where: booking_operasiWhereUniqueInput
+  }
+
+  /**
+   * booking_operasi deleteMany
+   */
+  export type booking_operasiDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which booking_operasis to delete
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * Limit how many booking_operasis to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * booking_operasi without action
+   */
+  export type booking_operasiDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
   }
 
 
@@ -13072,6 +15391,38 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+  export const DatabarangScalarFieldEnum: {
+    kode_brng: 'kode_brng',
+    nama_brng: 'nama_brng',
+    kode_satbesar: 'kode_satbesar',
+    kode_sat: 'kode_sat',
+    letak_barang: 'letak_barang',
+    dasar: 'dasar',
+    h_beli: 'h_beli',
+    ralan: 'ralan',
+    kelas1: 'kelas1',
+    kelas2: 'kelas2',
+    kelas3: 'kelas3',
+    utama: 'utama',
+    vip: 'vip',
+    vvip: 'vvip',
+    beliluar: 'beliluar',
+    jualbebas: 'jualbebas',
+    karyawan: 'karyawan',
+    stokminimal: 'stokminimal',
+    kdjns: 'kdjns',
+    isi: 'isi',
+    kapasitas: 'kapasitas',
+    expire: 'expire',
+    status: 'status',
+    kode_industri: 'kode_industri',
+    kode_kategori: 'kode_kategori',
+    kode_golongan: 'kode_golongan'
+  };
+
+  export type DatabarangScalarFieldEnum = (typeof DatabarangScalarFieldEnum)[keyof typeof DatabarangScalarFieldEnum]
+
+
   export const DataTriaseIgdScalarFieldEnum: {
     no_rawat: 'no_rawat',
     tgl_kunjungan: 'tgl_kunjungan',
@@ -13142,6 +15493,20 @@ export namespace Prisma {
   };
 
   export type KamarScalarFieldEnum = (typeof KamarScalarFieldEnum)[keyof typeof KamarScalarFieldEnum]
+
+
+  export const Booking_operasiScalarFieldEnum: {
+    no_rawat: 'no_rawat',
+    kode_paket: 'kode_paket',
+    tanggal: 'tanggal',
+    jam_mulai: 'jam_mulai',
+    jam_selesai: 'jam_selesai',
+    status: 'status',
+    kd_dokter: 'kd_dokter',
+    kd_ruang_ok: 'kd_ruang_ok'
+  };
+
+  export type Booking_operasiScalarFieldEnum = (typeof Booking_operasiScalarFieldEnum)[keyof typeof Booking_operasiScalarFieldEnum]
 
 
   export const PeriksaLabScalarFieldEnum: {
@@ -13275,6 +15640,21 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const databarangOrderByRelevanceFieldEnum: {
+    kode_brng: 'kode_brng',
+    nama_brng: 'nama_brng',
+    kode_satbesar: 'kode_satbesar',
+    kode_sat: 'kode_sat',
+    letak_barang: 'letak_barang',
+    kdjns: 'kdjns',
+    kode_industri: 'kode_industri',
+    kode_kategori: 'kode_kategori',
+    kode_golongan: 'kode_golongan'
+  };
+
+  export type databarangOrderByRelevanceFieldEnum = (typeof databarangOrderByRelevanceFieldEnum)[keyof typeof databarangOrderByRelevanceFieldEnum]
+
+
   export const DataTriaseIgdOrderByRelevanceFieldEnum: {
     no_rawat: 'no_rawat',
     keterangan_kedatangan: 'keterangan_kedatangan',
@@ -13328,6 +15708,16 @@ export namespace Prisma {
   };
 
   export type KamarOrderByRelevanceFieldEnum = (typeof KamarOrderByRelevanceFieldEnum)[keyof typeof KamarOrderByRelevanceFieldEnum]
+
+
+  export const booking_operasiOrderByRelevanceFieldEnum: {
+    no_rawat: 'no_rawat',
+    kode_paket: 'kode_paket',
+    kd_dokter: 'kd_dokter',
+    kd_ruang_ok: 'kd_ruang_ok'
+  };
+
+  export type booking_operasiOrderByRelevanceFieldEnum = (typeof booking_operasiOrderByRelevanceFieldEnum)[keyof typeof booking_operasiOrderByRelevanceFieldEnum]
 
 
   export const NullsOrder: {
@@ -13424,9 +15814,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusBarang'
+   */
+  export type EnumStatusBarangFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusBarang'>
     
 
 
@@ -13448,13 +15852,6 @@ export namespace Prisma {
    * Reference to a field of type 'AlasanKedatangan'
    */
   export type EnumAlasanKedatanganFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlasanKedatangan'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float'
-   */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
 
 
@@ -13504,6 +15901,13 @@ export namespace Prisma {
    * Reference to a field of type 'StatusData'
    */
   export type EnumStatusDataFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusData'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusBookingOperasi'
+   */
+  export type EnumStatusBookingOperasiFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusBookingOperasi'>
     
 
 
@@ -13607,6 +16011,166 @@ export namespace Prisma {
    * Deep Input Types
    */
 
+
+  export type databarangWhereInput = {
+    AND?: databarangWhereInput | databarangWhereInput[]
+    OR?: databarangWhereInput[]
+    NOT?: databarangWhereInput | databarangWhereInput[]
+    kode_brng?: StringFilter<"databarang"> | string
+    nama_brng?: StringFilter<"databarang"> | string
+    kode_satbesar?: StringFilter<"databarang"> | string
+    kode_sat?: StringFilter<"databarang"> | string
+    letak_barang?: StringFilter<"databarang"> | string
+    dasar?: FloatFilter<"databarang"> | number
+    h_beli?: FloatFilter<"databarang"> | number
+    ralan?: FloatFilter<"databarang"> | number
+    kelas1?: FloatFilter<"databarang"> | number
+    kelas2?: FloatFilter<"databarang"> | number
+    kelas3?: FloatFilter<"databarang"> | number
+    utama?: FloatFilter<"databarang"> | number
+    vip?: FloatFilter<"databarang"> | number
+    vvip?: FloatFilter<"databarang"> | number
+    beliluar?: FloatFilter<"databarang"> | number
+    jualbebas?: FloatFilter<"databarang"> | number
+    karyawan?: FloatFilter<"databarang"> | number
+    stokminimal?: FloatFilter<"databarang"> | number
+    kdjns?: StringFilter<"databarang"> | string
+    isi?: FloatFilter<"databarang"> | number
+    kapasitas?: FloatFilter<"databarang"> | number
+    expire?: DateTimeFilter<"databarang"> | Date | string
+    status?: EnumStatusBarangFilter<"databarang"> | $Enums.StatusBarang
+    kode_industri?: StringFilter<"databarang"> | string
+    kode_kategori?: StringFilter<"databarang"> | string
+    kode_golongan?: StringFilter<"databarang"> | string
+  }
+
+  export type databarangOrderByWithRelationInput = {
+    kode_brng?: SortOrder
+    nama_brng?: SortOrder
+    kode_satbesar?: SortOrder
+    kode_sat?: SortOrder
+    letak_barang?: SortOrder
+    dasar?: SortOrder
+    h_beli?: SortOrder
+    ralan?: SortOrder
+    kelas1?: SortOrder
+    kelas2?: SortOrder
+    kelas3?: SortOrder
+    utama?: SortOrder
+    vip?: SortOrder
+    vvip?: SortOrder
+    beliluar?: SortOrder
+    jualbebas?: SortOrder
+    karyawan?: SortOrder
+    stokminimal?: SortOrder
+    kdjns?: SortOrder
+    isi?: SortOrder
+    kapasitas?: SortOrder
+    expire?: SortOrder
+    status?: SortOrder
+    kode_industri?: SortOrder
+    kode_kategori?: SortOrder
+    kode_golongan?: SortOrder
+    _relevance?: databarangOrderByRelevanceInput
+  }
+
+  export type databarangWhereUniqueInput = Prisma.AtLeast<{
+    kode_brng?: string
+    AND?: databarangWhereInput | databarangWhereInput[]
+    OR?: databarangWhereInput[]
+    NOT?: databarangWhereInput | databarangWhereInput[]
+    nama_brng?: StringFilter<"databarang"> | string
+    kode_satbesar?: StringFilter<"databarang"> | string
+    kode_sat?: StringFilter<"databarang"> | string
+    letak_barang?: StringFilter<"databarang"> | string
+    dasar?: FloatFilter<"databarang"> | number
+    h_beli?: FloatFilter<"databarang"> | number
+    ralan?: FloatFilter<"databarang"> | number
+    kelas1?: FloatFilter<"databarang"> | number
+    kelas2?: FloatFilter<"databarang"> | number
+    kelas3?: FloatFilter<"databarang"> | number
+    utama?: FloatFilter<"databarang"> | number
+    vip?: FloatFilter<"databarang"> | number
+    vvip?: FloatFilter<"databarang"> | number
+    beliluar?: FloatFilter<"databarang"> | number
+    jualbebas?: FloatFilter<"databarang"> | number
+    karyawan?: FloatFilter<"databarang"> | number
+    stokminimal?: FloatFilter<"databarang"> | number
+    kdjns?: StringFilter<"databarang"> | string
+    isi?: FloatFilter<"databarang"> | number
+    kapasitas?: FloatFilter<"databarang"> | number
+    expire?: DateTimeFilter<"databarang"> | Date | string
+    status?: EnumStatusBarangFilter<"databarang"> | $Enums.StatusBarang
+    kode_industri?: StringFilter<"databarang"> | string
+    kode_kategori?: StringFilter<"databarang"> | string
+    kode_golongan?: StringFilter<"databarang"> | string
+  }, "kode_brng">
+
+  export type databarangOrderByWithAggregationInput = {
+    kode_brng?: SortOrder
+    nama_brng?: SortOrder
+    kode_satbesar?: SortOrder
+    kode_sat?: SortOrder
+    letak_barang?: SortOrder
+    dasar?: SortOrder
+    h_beli?: SortOrder
+    ralan?: SortOrder
+    kelas1?: SortOrder
+    kelas2?: SortOrder
+    kelas3?: SortOrder
+    utama?: SortOrder
+    vip?: SortOrder
+    vvip?: SortOrder
+    beliluar?: SortOrder
+    jualbebas?: SortOrder
+    karyawan?: SortOrder
+    stokminimal?: SortOrder
+    kdjns?: SortOrder
+    isi?: SortOrder
+    kapasitas?: SortOrder
+    expire?: SortOrder
+    status?: SortOrder
+    kode_industri?: SortOrder
+    kode_kategori?: SortOrder
+    kode_golongan?: SortOrder
+    _count?: databarangCountOrderByAggregateInput
+    _avg?: databarangAvgOrderByAggregateInput
+    _max?: databarangMaxOrderByAggregateInput
+    _min?: databarangMinOrderByAggregateInput
+    _sum?: databarangSumOrderByAggregateInput
+  }
+
+  export type databarangScalarWhereWithAggregatesInput = {
+    AND?: databarangScalarWhereWithAggregatesInput | databarangScalarWhereWithAggregatesInput[]
+    OR?: databarangScalarWhereWithAggregatesInput[]
+    NOT?: databarangScalarWhereWithAggregatesInput | databarangScalarWhereWithAggregatesInput[]
+    kode_brng?: StringWithAggregatesFilter<"databarang"> | string
+    nama_brng?: StringWithAggregatesFilter<"databarang"> | string
+    kode_satbesar?: StringWithAggregatesFilter<"databarang"> | string
+    kode_sat?: StringWithAggregatesFilter<"databarang"> | string
+    letak_barang?: StringWithAggregatesFilter<"databarang"> | string
+    dasar?: FloatWithAggregatesFilter<"databarang"> | number
+    h_beli?: FloatWithAggregatesFilter<"databarang"> | number
+    ralan?: FloatWithAggregatesFilter<"databarang"> | number
+    kelas1?: FloatWithAggregatesFilter<"databarang"> | number
+    kelas2?: FloatWithAggregatesFilter<"databarang"> | number
+    kelas3?: FloatWithAggregatesFilter<"databarang"> | number
+    utama?: FloatWithAggregatesFilter<"databarang"> | number
+    vip?: FloatWithAggregatesFilter<"databarang"> | number
+    vvip?: FloatWithAggregatesFilter<"databarang"> | number
+    beliluar?: FloatWithAggregatesFilter<"databarang"> | number
+    jualbebas?: FloatWithAggregatesFilter<"databarang"> | number
+    karyawan?: FloatWithAggregatesFilter<"databarang"> | number
+    stokminimal?: FloatWithAggregatesFilter<"databarang"> | number
+    kdjns?: StringWithAggregatesFilter<"databarang"> | string
+    isi?: FloatWithAggregatesFilter<"databarang"> | number
+    kapasitas?: FloatWithAggregatesFilter<"databarang"> | number
+    expire?: DateTimeWithAggregatesFilter<"databarang"> | Date | string
+    status?: EnumStatusBarangWithAggregatesFilter<"databarang"> | $Enums.StatusBarang
+    kode_industri?: StringWithAggregatesFilter<"databarang"> | string
+    kode_kategori?: StringWithAggregatesFilter<"databarang"> | string
+    kode_golongan?: StringWithAggregatesFilter<"databarang"> | string
+  }
 
   export type DataTriaseIgdWhereInput = {
     AND?: DataTriaseIgdWhereInput | DataTriaseIgdWhereInput[]
@@ -13970,6 +16534,75 @@ export namespace Prisma {
     status?: EnumStatusKamarWithAggregatesFilter<"Kamar"> | $Enums.StatusKamar
     kelas?: EnumKelasKamarWithAggregatesFilter<"Kamar"> | $Enums.KelasKamar
     statusData?: EnumStatusDataWithAggregatesFilter<"Kamar"> | $Enums.StatusData
+  }
+
+  export type booking_operasiWhereInput = {
+    AND?: booking_operasiWhereInput | booking_operasiWhereInput[]
+    OR?: booking_operasiWhereInput[]
+    NOT?: booking_operasiWhereInput | booking_operasiWhereInput[]
+    no_rawat?: StringFilter<"booking_operasi"> | string
+    kode_paket?: StringFilter<"booking_operasi"> | string
+    tanggal?: DateTimeFilter<"booking_operasi"> | Date | string
+    jam_mulai?: DateTimeFilter<"booking_operasi"> | Date | string
+    jam_selesai?: DateTimeFilter<"booking_operasi"> | Date | string
+    status?: EnumStatusBookingOperasiFilter<"booking_operasi"> | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFilter<"booking_operasi"> | string
+    kd_ruang_ok?: StringFilter<"booking_operasi"> | string
+  }
+
+  export type booking_operasiOrderByWithRelationInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+    _relevance?: booking_operasiOrderByRelevanceInput
+  }
+
+  export type booking_operasiWhereUniqueInput = Prisma.AtLeast<{
+    no_rawat_kode_paket_tanggal_jam_mulai?: booking_operasiNo_rawatKode_paketTanggalJam_mulaiCompoundUniqueInput
+    AND?: booking_operasiWhereInput | booking_operasiWhereInput[]
+    OR?: booking_operasiWhereInput[]
+    NOT?: booking_operasiWhereInput | booking_operasiWhereInput[]
+    no_rawat?: StringFilter<"booking_operasi"> | string
+    kode_paket?: StringFilter<"booking_operasi"> | string
+    tanggal?: DateTimeFilter<"booking_operasi"> | Date | string
+    jam_mulai?: DateTimeFilter<"booking_operasi"> | Date | string
+    jam_selesai?: DateTimeFilter<"booking_operasi"> | Date | string
+    status?: EnumStatusBookingOperasiFilter<"booking_operasi"> | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFilter<"booking_operasi"> | string
+    kd_ruang_ok?: StringFilter<"booking_operasi"> | string
+  }, "no_rawat_kode_paket_tanggal_jam_mulai">
+
+  export type booking_operasiOrderByWithAggregationInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+    _count?: booking_operasiCountOrderByAggregateInput
+    _max?: booking_operasiMaxOrderByAggregateInput
+    _min?: booking_operasiMinOrderByAggregateInput
+  }
+
+  export type booking_operasiScalarWhereWithAggregatesInput = {
+    AND?: booking_operasiScalarWhereWithAggregatesInput | booking_operasiScalarWhereWithAggregatesInput[]
+    OR?: booking_operasiScalarWhereWithAggregatesInput[]
+    NOT?: booking_operasiScalarWhereWithAggregatesInput | booking_operasiScalarWhereWithAggregatesInput[]
+    no_rawat?: StringWithAggregatesFilter<"booking_operasi"> | string
+    kode_paket?: StringWithAggregatesFilter<"booking_operasi"> | string
+    tanggal?: DateTimeWithAggregatesFilter<"booking_operasi"> | Date | string
+    jam_mulai?: DateTimeWithAggregatesFilter<"booking_operasi"> | Date | string
+    jam_selesai?: DateTimeWithAggregatesFilter<"booking_operasi"> | Date | string
+    status?: EnumStatusBookingOperasiWithAggregatesFilter<"booking_operasi"> | $Enums.StatusBookingOperasi
+    kd_dokter?: StringWithAggregatesFilter<"booking_operasi"> | string
+    kd_ruang_ok?: StringWithAggregatesFilter<"booking_operasi"> | string
   }
 
   export type PeriksaLabWhereInput = {
@@ -14588,6 +17221,209 @@ export namespace Prisma {
     nip?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
   }
 
+  export type databarangCreateInput = {
+    kode_brng: string
+    nama_brng: string
+    kode_satbesar: string
+    kode_sat: string
+    letak_barang: string
+    dasar: number
+    h_beli: number
+    ralan: number
+    kelas1: number
+    kelas2: number
+    kelas3: number
+    utama: number
+    vip: number
+    vvip: number
+    beliluar: number
+    jualbebas: number
+    karyawan: number
+    stokminimal: number
+    kdjns: string
+    isi: number
+    kapasitas: number
+    expire: Date | string
+    status?: $Enums.StatusBarang
+    kode_industri: string
+    kode_kategori: string
+    kode_golongan: string
+  }
+
+  export type databarangUncheckedCreateInput = {
+    kode_brng: string
+    nama_brng: string
+    kode_satbesar: string
+    kode_sat: string
+    letak_barang: string
+    dasar: number
+    h_beli: number
+    ralan: number
+    kelas1: number
+    kelas2: number
+    kelas3: number
+    utama: number
+    vip: number
+    vvip: number
+    beliluar: number
+    jualbebas: number
+    karyawan: number
+    stokminimal: number
+    kdjns: string
+    isi: number
+    kapasitas: number
+    expire: Date | string
+    status?: $Enums.StatusBarang
+    kode_industri: string
+    kode_kategori: string
+    kode_golongan: string
+  }
+
+  export type databarangUpdateInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    nama_brng?: StringFieldUpdateOperationsInput | string
+    kode_satbesar?: StringFieldUpdateOperationsInput | string
+    kode_sat?: StringFieldUpdateOperationsInput | string
+    letak_barang?: StringFieldUpdateOperationsInput | string
+    dasar?: FloatFieldUpdateOperationsInput | number
+    h_beli?: FloatFieldUpdateOperationsInput | number
+    ralan?: FloatFieldUpdateOperationsInput | number
+    kelas1?: FloatFieldUpdateOperationsInput | number
+    kelas2?: FloatFieldUpdateOperationsInput | number
+    kelas3?: FloatFieldUpdateOperationsInput | number
+    utama?: FloatFieldUpdateOperationsInput | number
+    vip?: FloatFieldUpdateOperationsInput | number
+    vvip?: FloatFieldUpdateOperationsInput | number
+    beliluar?: FloatFieldUpdateOperationsInput | number
+    jualbebas?: FloatFieldUpdateOperationsInput | number
+    karyawan?: FloatFieldUpdateOperationsInput | number
+    stokminimal?: FloatFieldUpdateOperationsInput | number
+    kdjns?: StringFieldUpdateOperationsInput | string
+    isi?: FloatFieldUpdateOperationsInput | number
+    kapasitas?: FloatFieldUpdateOperationsInput | number
+    expire?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBarangFieldUpdateOperationsInput | $Enums.StatusBarang
+    kode_industri?: StringFieldUpdateOperationsInput | string
+    kode_kategori?: StringFieldUpdateOperationsInput | string
+    kode_golongan?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type databarangUncheckedUpdateInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    nama_brng?: StringFieldUpdateOperationsInput | string
+    kode_satbesar?: StringFieldUpdateOperationsInput | string
+    kode_sat?: StringFieldUpdateOperationsInput | string
+    letak_barang?: StringFieldUpdateOperationsInput | string
+    dasar?: FloatFieldUpdateOperationsInput | number
+    h_beli?: FloatFieldUpdateOperationsInput | number
+    ralan?: FloatFieldUpdateOperationsInput | number
+    kelas1?: FloatFieldUpdateOperationsInput | number
+    kelas2?: FloatFieldUpdateOperationsInput | number
+    kelas3?: FloatFieldUpdateOperationsInput | number
+    utama?: FloatFieldUpdateOperationsInput | number
+    vip?: FloatFieldUpdateOperationsInput | number
+    vvip?: FloatFieldUpdateOperationsInput | number
+    beliluar?: FloatFieldUpdateOperationsInput | number
+    jualbebas?: FloatFieldUpdateOperationsInput | number
+    karyawan?: FloatFieldUpdateOperationsInput | number
+    stokminimal?: FloatFieldUpdateOperationsInput | number
+    kdjns?: StringFieldUpdateOperationsInput | string
+    isi?: FloatFieldUpdateOperationsInput | number
+    kapasitas?: FloatFieldUpdateOperationsInput | number
+    expire?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBarangFieldUpdateOperationsInput | $Enums.StatusBarang
+    kode_industri?: StringFieldUpdateOperationsInput | string
+    kode_kategori?: StringFieldUpdateOperationsInput | string
+    kode_golongan?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type databarangCreateManyInput = {
+    kode_brng: string
+    nama_brng: string
+    kode_satbesar: string
+    kode_sat: string
+    letak_barang: string
+    dasar: number
+    h_beli: number
+    ralan: number
+    kelas1: number
+    kelas2: number
+    kelas3: number
+    utama: number
+    vip: number
+    vvip: number
+    beliluar: number
+    jualbebas: number
+    karyawan: number
+    stokminimal: number
+    kdjns: string
+    isi: number
+    kapasitas: number
+    expire: Date | string
+    status?: $Enums.StatusBarang
+    kode_industri: string
+    kode_kategori: string
+    kode_golongan: string
+  }
+
+  export type databarangUpdateManyMutationInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    nama_brng?: StringFieldUpdateOperationsInput | string
+    kode_satbesar?: StringFieldUpdateOperationsInput | string
+    kode_sat?: StringFieldUpdateOperationsInput | string
+    letak_barang?: StringFieldUpdateOperationsInput | string
+    dasar?: FloatFieldUpdateOperationsInput | number
+    h_beli?: FloatFieldUpdateOperationsInput | number
+    ralan?: FloatFieldUpdateOperationsInput | number
+    kelas1?: FloatFieldUpdateOperationsInput | number
+    kelas2?: FloatFieldUpdateOperationsInput | number
+    kelas3?: FloatFieldUpdateOperationsInput | number
+    utama?: FloatFieldUpdateOperationsInput | number
+    vip?: FloatFieldUpdateOperationsInput | number
+    vvip?: FloatFieldUpdateOperationsInput | number
+    beliluar?: FloatFieldUpdateOperationsInput | number
+    jualbebas?: FloatFieldUpdateOperationsInput | number
+    karyawan?: FloatFieldUpdateOperationsInput | number
+    stokminimal?: FloatFieldUpdateOperationsInput | number
+    kdjns?: StringFieldUpdateOperationsInput | string
+    isi?: FloatFieldUpdateOperationsInput | number
+    kapasitas?: FloatFieldUpdateOperationsInput | number
+    expire?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBarangFieldUpdateOperationsInput | $Enums.StatusBarang
+    kode_industri?: StringFieldUpdateOperationsInput | string
+    kode_kategori?: StringFieldUpdateOperationsInput | string
+    kode_golongan?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type databarangUncheckedUpdateManyInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    nama_brng?: StringFieldUpdateOperationsInput | string
+    kode_satbesar?: StringFieldUpdateOperationsInput | string
+    kode_sat?: StringFieldUpdateOperationsInput | string
+    letak_barang?: StringFieldUpdateOperationsInput | string
+    dasar?: FloatFieldUpdateOperationsInput | number
+    h_beli?: FloatFieldUpdateOperationsInput | number
+    ralan?: FloatFieldUpdateOperationsInput | number
+    kelas1?: FloatFieldUpdateOperationsInput | number
+    kelas2?: FloatFieldUpdateOperationsInput | number
+    kelas3?: FloatFieldUpdateOperationsInput | number
+    utama?: FloatFieldUpdateOperationsInput | number
+    vip?: FloatFieldUpdateOperationsInput | number
+    vvip?: FloatFieldUpdateOperationsInput | number
+    beliluar?: FloatFieldUpdateOperationsInput | number
+    jualbebas?: FloatFieldUpdateOperationsInput | number
+    karyawan?: FloatFieldUpdateOperationsInput | number
+    stokminimal?: FloatFieldUpdateOperationsInput | number
+    kdjns?: StringFieldUpdateOperationsInput | string
+    isi?: FloatFieldUpdateOperationsInput | number
+    kapasitas?: FloatFieldUpdateOperationsInput | number
+    expire?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBarangFieldUpdateOperationsInput | $Enums.StatusBarang
+    kode_industri?: StringFieldUpdateOperationsInput | string
+    kode_kategori?: StringFieldUpdateOperationsInput | string
+    kode_golongan?: StringFieldUpdateOperationsInput | string
+  }
+
   export type DataTriaseIgdCreateInput = {
     no_rawat: string
     tgl_kunjungan: Date | string
@@ -14983,6 +17819,83 @@ export namespace Prisma {
     status?: EnumStatusKamarFieldUpdateOperationsInput | $Enums.StatusKamar
     kelas?: EnumKelasKamarFieldUpdateOperationsInput | $Enums.KelasKamar
     statusData?: EnumStatusDataFieldUpdateOperationsInput | $Enums.StatusData
+  }
+
+  export type booking_operasiCreateInput = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date | string
+    jam_mulai: Date | string
+    jam_selesai: Date | string
+    status: $Enums.StatusBookingOperasi
+    kd_dokter: string
+    kd_ruang_ok: string
+  }
+
+  export type booking_operasiUncheckedCreateInput = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date | string
+    jam_mulai: Date | string
+    jam_selesai: Date | string
+    status: $Enums.StatusBookingOperasi
+    kd_dokter: string
+    kd_ruang_ok: string
+  }
+
+  export type booking_operasiUpdateInput = {
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kode_paket?: StringFieldUpdateOperationsInput | string
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type booking_operasiUncheckedUpdateInput = {
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kode_paket?: StringFieldUpdateOperationsInput | string
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type booking_operasiCreateManyInput = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date | string
+    jam_mulai: Date | string
+    jam_selesai: Date | string
+    status: $Enums.StatusBookingOperasi
+    kd_dokter: string
+    kd_ruang_ok: string
+  }
+
+  export type booking_operasiUpdateManyMutationInput = {
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kode_paket?: StringFieldUpdateOperationsInput | string
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type booking_operasiUncheckedUpdateManyInput = {
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kode_paket?: StringFieldUpdateOperationsInput | string
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
   }
 
   export type PeriksaLabCreateInput = {
@@ -15743,6 +18656,17 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -15752,6 +18676,200 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type EnumStatusBarangFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBarang | EnumStatusBarangFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBarang[]
+    notIn?: $Enums.StatusBarang[]
+    not?: NestedEnumStatusBarangFilter<$PrismaModel> | $Enums.StatusBarang
+  }
+
+  export type databarangOrderByRelevanceInput = {
+    fields: databarangOrderByRelevanceFieldEnum | databarangOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type databarangCountOrderByAggregateInput = {
+    kode_brng?: SortOrder
+    nama_brng?: SortOrder
+    kode_satbesar?: SortOrder
+    kode_sat?: SortOrder
+    letak_barang?: SortOrder
+    dasar?: SortOrder
+    h_beli?: SortOrder
+    ralan?: SortOrder
+    kelas1?: SortOrder
+    kelas2?: SortOrder
+    kelas3?: SortOrder
+    utama?: SortOrder
+    vip?: SortOrder
+    vvip?: SortOrder
+    beliluar?: SortOrder
+    jualbebas?: SortOrder
+    karyawan?: SortOrder
+    stokminimal?: SortOrder
+    kdjns?: SortOrder
+    isi?: SortOrder
+    kapasitas?: SortOrder
+    expire?: SortOrder
+    status?: SortOrder
+    kode_industri?: SortOrder
+    kode_kategori?: SortOrder
+    kode_golongan?: SortOrder
+  }
+
+  export type databarangAvgOrderByAggregateInput = {
+    dasar?: SortOrder
+    h_beli?: SortOrder
+    ralan?: SortOrder
+    kelas1?: SortOrder
+    kelas2?: SortOrder
+    kelas3?: SortOrder
+    utama?: SortOrder
+    vip?: SortOrder
+    vvip?: SortOrder
+    beliluar?: SortOrder
+    jualbebas?: SortOrder
+    karyawan?: SortOrder
+    stokminimal?: SortOrder
+    isi?: SortOrder
+    kapasitas?: SortOrder
+  }
+
+  export type databarangMaxOrderByAggregateInput = {
+    kode_brng?: SortOrder
+    nama_brng?: SortOrder
+    kode_satbesar?: SortOrder
+    kode_sat?: SortOrder
+    letak_barang?: SortOrder
+    dasar?: SortOrder
+    h_beli?: SortOrder
+    ralan?: SortOrder
+    kelas1?: SortOrder
+    kelas2?: SortOrder
+    kelas3?: SortOrder
+    utama?: SortOrder
+    vip?: SortOrder
+    vvip?: SortOrder
+    beliluar?: SortOrder
+    jualbebas?: SortOrder
+    karyawan?: SortOrder
+    stokminimal?: SortOrder
+    kdjns?: SortOrder
+    isi?: SortOrder
+    kapasitas?: SortOrder
+    expire?: SortOrder
+    status?: SortOrder
+    kode_industri?: SortOrder
+    kode_kategori?: SortOrder
+    kode_golongan?: SortOrder
+  }
+
+  export type databarangMinOrderByAggregateInput = {
+    kode_brng?: SortOrder
+    nama_brng?: SortOrder
+    kode_satbesar?: SortOrder
+    kode_sat?: SortOrder
+    letak_barang?: SortOrder
+    dasar?: SortOrder
+    h_beli?: SortOrder
+    ralan?: SortOrder
+    kelas1?: SortOrder
+    kelas2?: SortOrder
+    kelas3?: SortOrder
+    utama?: SortOrder
+    vip?: SortOrder
+    vvip?: SortOrder
+    beliluar?: SortOrder
+    jualbebas?: SortOrder
+    karyawan?: SortOrder
+    stokminimal?: SortOrder
+    kdjns?: SortOrder
+    isi?: SortOrder
+    kapasitas?: SortOrder
+    expire?: SortOrder
+    status?: SortOrder
+    kode_industri?: SortOrder
+    kode_kategori?: SortOrder
+    kode_golongan?: SortOrder
+  }
+
+  export type databarangSumOrderByAggregateInput = {
+    dasar?: SortOrder
+    h_beli?: SortOrder
+    ralan?: SortOrder
+    kelas1?: SortOrder
+    kelas2?: SortOrder
+    kelas3?: SortOrder
+    utama?: SortOrder
+    vip?: SortOrder
+    vvip?: SortOrder
+    beliluar?: SortOrder
+    jualbebas?: SortOrder
+    karyawan?: SortOrder
+    stokminimal?: SortOrder
+    isi?: SortOrder
+    kapasitas?: SortOrder
+  }
+
+  export type StringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type EnumStatusBarangWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBarang | EnumStatusBarangFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBarang[]
+    notIn?: $Enums.StatusBarang[]
+    not?: NestedEnumStatusBarangWithAggregatesFilter<$PrismaModel> | $Enums.StatusBarang
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusBarangFilter<$PrismaModel>
+    _max?: NestedEnumStatusBarangFilter<$PrismaModel>
   }
 
   export type EnumCaraMasukFilter<$PrismaModel = never> = {
@@ -15829,38 +18947,6 @@ export namespace Prisma {
     nyeri?: SortOrder
   }
 
-  export type StringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    search?: string
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
   export type EnumCaraMasukWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.CaraMasuk | EnumCaraMasukFieldRefInput<$PrismaModel>
     in?: $Enums.CaraMasuk[]
@@ -15889,17 +18975,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAlasanKedatanganFilter<$PrismaModel>
     _max?: NestedEnumAlasanKedatanganFilter<$PrismaModel>
-  }
-
-  export type FloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type RegPeriksaScalarRelationFilter = {
@@ -15947,22 +19022,6 @@ export namespace Prisma {
   export type DetailNotaInapSumOrderByAggregateInput = {
     besarPpn?: SortOrder
     besarBayar?: SortOrder
-  }
-
-  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type DetailNotaJalanOrderByRelevanceInput = {
@@ -16225,6 +19284,69 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusDataFilter<$PrismaModel>
     _max?: NestedEnumStatusDataFilter<$PrismaModel>
+  }
+
+  export type EnumStatusBookingOperasiFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBookingOperasi[]
+    notIn?: $Enums.StatusBookingOperasi[]
+    not?: NestedEnumStatusBookingOperasiFilter<$PrismaModel> | $Enums.StatusBookingOperasi
+  }
+
+  export type booking_operasiOrderByRelevanceInput = {
+    fields: booking_operasiOrderByRelevanceFieldEnum | booking_operasiOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type booking_operasiNo_rawatKode_paketTanggalJam_mulaiCompoundUniqueInput = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date | string
+    jam_mulai: Date | string
+  }
+
+  export type booking_operasiCountOrderByAggregateInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+  }
+
+  export type booking_operasiMaxOrderByAggregateInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+  }
+
+  export type booking_operasiMinOrderByAggregateInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+  }
+
+  export type EnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBookingOperasi[]
+    notIn?: $Enums.StatusBookingOperasi[]
+    not?: NestedEnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel> | $Enums.StatusBookingOperasi
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
+    _max?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
@@ -17006,8 +20128,20 @@ export namespace Prisma {
     set?: string
   }
 
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type EnumStatusBarangFieldUpdateOperationsInput = {
+    set?: $Enums.StatusBarang
   }
 
   export type EnumCaraMasukFieldUpdateOperationsInput = {
@@ -17026,14 +20160,6 @@ export namespace Prisma {
     create?: XOR<RegPeriksaCreateWithoutDetailNotaInapInput, RegPeriksaUncheckedCreateWithoutDetailNotaInapInput>
     connectOrCreate?: RegPeriksaCreateOrConnectWithoutDetailNotaInapInput
     connect?: RegPeriksaWhereUniqueInput
-  }
-
-  export type FloatFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type RegPeriksaUpdateOneRequiredWithoutDetailNotaInapNestedInput = {
@@ -17084,6 +20210,10 @@ export namespace Prisma {
 
   export type EnumStatusDataFieldUpdateOperationsInput = {
     set?: $Enums.StatusData
+  }
+
+  export type EnumStatusBookingOperasiFieldUpdateOperationsInput = {
+    set?: $Enums.StatusBookingOperasi
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -17265,6 +20395,17 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -17276,25 +20417,11 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type NestedEnumCaraMasukFilter<$PrismaModel = never> = {
-    equals?: $Enums.CaraMasuk | EnumCaraMasukFieldRefInput<$PrismaModel>
-    in?: $Enums.CaraMasuk[]
-    notIn?: $Enums.CaraMasuk[]
-    not?: NestedEnumCaraMasukFilter<$PrismaModel> | $Enums.CaraMasuk
-  }
-
-  export type NestedEnumAlatTransportasiFilter<$PrismaModel = never> = {
-    equals?: $Enums.AlatTransportasi | EnumAlatTransportasiFieldRefInput<$PrismaModel>
-    in?: $Enums.AlatTransportasi[]
-    notIn?: $Enums.AlatTransportasi[]
-    not?: NestedEnumAlatTransportasiFilter<$PrismaModel> | $Enums.AlatTransportasi
-  }
-
-  export type NestedEnumAlasanKedatanganFilter<$PrismaModel = never> = {
-    equals?: $Enums.AlasanKedatangan | EnumAlasanKedatanganFieldRefInput<$PrismaModel>
-    in?: $Enums.AlasanKedatangan[]
-    notIn?: $Enums.AlasanKedatangan[]
-    not?: NestedEnumAlasanKedatanganFilter<$PrismaModel> | $Enums.AlasanKedatangan
+  export type NestedEnumStatusBarangFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBarang | EnumStatusBarangFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBarang[]
+    notIn?: $Enums.StatusBarang[]
+    not?: NestedEnumStatusBarangFilter<$PrismaModel> | $Enums.StatusBarang
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -17326,6 +20453,22 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -17338,6 +20481,37 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStatusBarangWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBarang | EnumStatusBarangFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBarang[]
+    notIn?: $Enums.StatusBarang[]
+    not?: NestedEnumStatusBarangWithAggregatesFilter<$PrismaModel> | $Enums.StatusBarang
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusBarangFilter<$PrismaModel>
+    _max?: NestedEnumStatusBarangFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCaraMasukFilter<$PrismaModel = never> = {
+    equals?: $Enums.CaraMasuk | EnumCaraMasukFieldRefInput<$PrismaModel>
+    in?: $Enums.CaraMasuk[]
+    notIn?: $Enums.CaraMasuk[]
+    not?: NestedEnumCaraMasukFilter<$PrismaModel> | $Enums.CaraMasuk
+  }
+
+  export type NestedEnumAlatTransportasiFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlatTransportasi | EnumAlatTransportasiFieldRefInput<$PrismaModel>
+    in?: $Enums.AlatTransportasi[]
+    notIn?: $Enums.AlatTransportasi[]
+    not?: NestedEnumAlatTransportasiFilter<$PrismaModel> | $Enums.AlatTransportasi
+  }
+
+  export type NestedEnumAlasanKedatanganFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlasanKedatangan | EnumAlasanKedatanganFieldRefInput<$PrismaModel>
+    in?: $Enums.AlasanKedatangan[]
+    notIn?: $Enums.AlasanKedatangan[]
+    not?: NestedEnumAlasanKedatanganFilter<$PrismaModel> | $Enums.AlasanKedatangan
   }
 
   export type NestedEnumCaraMasukWithAggregatesFilter<$PrismaModel = never> = {
@@ -17368,33 +20542,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAlasanKedatanganFilter<$PrismaModel>
     _max?: NestedEnumAlasanKedatanganFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
-  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type NestedEnumJenisKelaminFilter<$PrismaModel = never> = {
@@ -17514,6 +20661,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusDataFilter<$PrismaModel>
     _max?: NestedEnumStatusDataFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStatusBookingOperasiFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBookingOperasi[]
+    notIn?: $Enums.StatusBookingOperasi[]
+    not?: NestedEnumStatusBookingOperasiFilter<$PrismaModel> | $Enums.StatusBookingOperasi
+  }
+
+  export type NestedEnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBookingOperasi[]
+    notIn?: $Enums.StatusBookingOperasi[]
+    not?: NestedEnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel> | $Enums.StatusBookingOperasi
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
+    _max?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
   }
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {

@@ -1,0 +1,24 @@
+
+
+model booking_operasi {
+  no_rawat    String              @db.VarChar(17)
+  kode_paket  String              @db.VarChar(15)
+  tanggal     DateTime            @db.Date
+  jam_mulai   DateTime            @db.Time(0)
+  jam_selesai DateTime            @db.Time(0)
+  status      StatusBookingOperasi
+  kd_dokter   String              @db.VarChar(20)
+  kd_ruang_ok String              @db.VarChar(3)
+
+  @@id([no_rawat, kode_paket, tanggal, jam_mulai])
+  @@map("booking_operasi")
+}
+
+
+enum StatusBookingOperasi {
+  Menunggu
+  Proses_Operasi @map("Proses Operasi")
+  Selesai
+
+  @@map("status_booking_operasi")
+}
