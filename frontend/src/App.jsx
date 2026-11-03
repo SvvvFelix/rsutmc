@@ -9,6 +9,7 @@ import BedPage from "./pages/BedPage";
 import "../src/styles/Sidebar.css";
 import { PoliPage } from "./pages/PoliPage";
 import FarmasiPage from "./pages/FarmasiPage";
+import BedahPage from "./pages/BedahPage";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
                     <Route path="/bed" element={<BedPage />} />
                     <Route path="/poli" element={<PoliPage />} />
                     <Route path="/farmasi" element={<FarmasiPage />} />
+                    <Route path="/bedah" element={<BedahPage />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </main>

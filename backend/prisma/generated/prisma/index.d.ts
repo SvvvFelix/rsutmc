@@ -14,6 +14,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model booking_operasi
+ * 
+ */
+export type booking_operasi = $Result.DefaultSelection<Prisma.$booking_operasiPayload>
+/**
  * Model databarang
  * 
  */
@@ -44,10 +49,10 @@ export type dokter = $Result.DefaultSelection<Prisma.$dokterPayload>
  */
 export type Kamar = $Result.DefaultSelection<Prisma.$KamarPayload>
 /**
- * Model booking_operasi
+ * Model Operasi
  * 
  */
-export type booking_operasi = $Result.DefaultSelection<Prisma.$booking_operasiPayload>
+export type Operasi = $Result.DefaultSelection<Prisma.$OperasiPayload>
 /**
  * Model PeriksaLab
  * 
@@ -74,6 +79,11 @@ export type RegPeriksa = $Result.DefaultSelection<Prisma.$RegPeriksaPayload>
  */
 export type ResepObat = $Result.DefaultSelection<Prisma.$ResepObatPayload>
 /**
+ * Model RuangOk
+ * 
+ */
+export type RuangOk = $Result.DefaultSelection<Prisma.$RuangOkPayload>
+/**
  * Model TelaahFarmasi
  * 
  */
@@ -83,7 +93,16 @@ export type TelaahFarmasi = $Result.DefaultSelection<Prisma.$TelaahFarmasiPayloa
  * Enums
  */
 export namespace $Enums {
-  export const StatusBarang: {
+  export const StatusBookingOperasi: {
+  Menunggu: 'Menunggu',
+  Proses_Operasi: 'Proses_Operasi',
+  Selesai: 'Selesai'
+};
+
+export type StatusBookingOperasi = (typeof StatusBookingOperasi)[keyof typeof StatusBookingOperasi]
+
+
+export const StatusBarang: {
   AKTIF: 'AKTIF',
   NONAKTIF: 'NONAKTIF'
 };
@@ -195,13 +214,25 @@ export const StatusData: {
 export type StatusData = (typeof StatusData)[keyof typeof StatusData]
 
 
-export const StatusBookingOperasi: {
-  Menunggu: 'Menunggu',
-  Proses_Operasi: 'Proses_Operasi',
-  Selesai: 'Selesai'
+export const KategoriOperasi: {
+  MINUS: 'MINUS',
+  KHUSUS: 'KHUSUS',
+  BESAR: 'BESAR',
+  SEDANG: 'SEDANG',
+  KECIL: 'KECIL',
+  ELEKTIVE: 'ELEKTIVE',
+  EMERGENCY: 'EMERGENCY'
 };
 
-export type StatusBookingOperasi = (typeof StatusBookingOperasi)[keyof typeof StatusBookingOperasi]
+export type KategoriOperasi = (typeof KategoriOperasi)[keyof typeof KategoriOperasi]
+
+
+export const StatusOperasi: {
+  RANAP: 'RANAP',
+  RALAN: 'RALAN'
+};
+
+export type StatusOperasi = (typeof StatusOperasi)[keyof typeof StatusOperasi]
 
 
 export const StatusPeriksaLab: {
@@ -321,6 +352,10 @@ export type TelaahStatus = (typeof TelaahStatus)[keyof typeof TelaahStatus]
 
 }
 
+export type StatusBookingOperasi = $Enums.StatusBookingOperasi
+
+export const StatusBookingOperasi: typeof $Enums.StatusBookingOperasi
+
 export type StatusBarang = $Enums.StatusBarang
 
 export const StatusBarang: typeof $Enums.StatusBarang
@@ -365,9 +400,13 @@ export type StatusData = $Enums.StatusData
 
 export const StatusData: typeof $Enums.StatusData
 
-export type StatusBookingOperasi = $Enums.StatusBookingOperasi
+export type KategoriOperasi = $Enums.KategoriOperasi
 
-export const StatusBookingOperasi: typeof $Enums.StatusBookingOperasi
+export const KategoriOperasi: typeof $Enums.KategoriOperasi
+
+export type StatusOperasi = $Enums.StatusOperasi
+
+export const StatusOperasi: typeof $Enums.StatusOperasi
 
 export type StatusPeriksaLab = $Enums.StatusPeriksaLab
 
@@ -430,8 +469,8 @@ export const TelaahStatus: typeof $Enums.TelaahStatus
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Databarangs
- * const databarangs = await prisma.databarang.findMany()
+ * // Fetch zero or more Booking_operasis
+ * const booking_operasis = await prisma.booking_operasi.findMany()
  * ```
  *
  *
@@ -453,8 +492,8 @@ export class PrismaClient<
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more Databarangs
-   * const databarangs = await prisma.databarang.findMany()
+   * // Fetch zero or more Booking_operasis
+   * const booking_operasis = await prisma.booking_operasi.findMany()
    * ```
    *
    *
@@ -543,6 +582,16 @@ export class PrismaClient<
   }>>
 
       /**
+   * `prisma.booking_operasi`: Exposes CRUD operations for the **booking_operasi** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Booking_operasis
+    * const booking_operasis = await prisma.booking_operasi.findMany()
+    * ```
+    */
+  get booking_operasi(): Prisma.booking_operasiDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.databarang`: Exposes CRUD operations for the **databarang** model.
     * Example usage:
     * ```ts
@@ -603,14 +652,14 @@ export class PrismaClient<
   get kamar(): Prisma.KamarDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.booking_operasi`: Exposes CRUD operations for the **booking_operasi** model.
+   * `prisma.operasi`: Exposes CRUD operations for the **Operasi** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Booking_operasis
-    * const booking_operasis = await prisma.booking_operasi.findMany()
+    * // Fetch zero or more Operasis
+    * const operasis = await prisma.operasi.findMany()
     * ```
     */
-  get booking_operasi(): Prisma.booking_operasiDelegate<ExtArgs, ClientOptions>;
+  get operasi(): Prisma.OperasiDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.periksaLab`: Exposes CRUD operations for the **PeriksaLab** model.
@@ -661,6 +710,16 @@ export class PrismaClient<
     * ```
     */
   get resepObat(): Prisma.ResepObatDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ruangOk`: Exposes CRUD operations for the **RuangOk** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RuangOks
+    * const ruangOks = await prisma.ruangOk.findMany()
+    * ```
+    */
+  get ruangOk(): Prisma.RuangOkDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.telaahFarmasi`: Exposes CRUD operations for the **TelaahFarmasi** model.
@@ -1105,18 +1164,20 @@ export namespace Prisma {
 
 
   export const ModelName: {
+    booking_operasi: 'booking_operasi',
     databarang: 'databarang',
     DataTriaseIgd: 'DataTriaseIgd',
     DetailNotaInap: 'DetailNotaInap',
     DetailNotaJalan: 'DetailNotaJalan',
     dokter: 'dokter',
     Kamar: 'Kamar',
-    booking_operasi: 'booking_operasi',
+    Operasi: 'Operasi',
     PeriksaLab: 'PeriksaLab',
     Petugas: 'Petugas',
     Poliklinik: 'Poliklinik',
     RegPeriksa: 'RegPeriksa',
     ResepObat: 'ResepObat',
+    RuangOk: 'RuangOk',
     TelaahFarmasi: 'TelaahFarmasi'
   };
 
@@ -1133,10 +1194,76 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "databarang" | "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "kamar" | "booking_operasi" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "telaahFarmasi"
+      modelProps: "booking_operasi" | "databarang" | "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "kamar" | "operasi" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "ruangOk" | "telaahFarmasi"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
+      booking_operasi: {
+        payload: Prisma.$booking_operasiPayload<ExtArgs>
+        fields: Prisma.booking_operasiFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.booking_operasiFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.booking_operasiFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          findFirst: {
+            args: Prisma.booking_operasiFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.booking_operasiFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          findMany: {
+            args: Prisma.booking_operasiFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>[]
+          }
+          create: {
+            args: Prisma.booking_operasiCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          createMany: {
+            args: Prisma.booking_operasiCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.booking_operasiDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          update: {
+            args: Prisma.booking_operasiUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          deleteMany: {
+            args: Prisma.booking_operasiDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.booking_operasiUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.booking_operasiUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+          }
+          aggregate: {
+            args: Prisma.Booking_operasiAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBooking_operasi>
+          }
+          groupBy: {
+            args: Prisma.booking_operasiGroupByArgs<ExtArgs>
+            result: $Utils.Optional<Booking_operasiGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.booking_operasiCountArgs<ExtArgs>
+            result: $Utils.Optional<Booking_operasiCountAggregateOutputType> | number
+          }
+        }
+      }
       databarang: {
         payload: Prisma.$databarangPayload<ExtArgs>
         fields: Prisma.databarangFieldRefs
@@ -1533,69 +1660,69 @@ export namespace Prisma {
           }
         }
       }
-      booking_operasi: {
-        payload: Prisma.$booking_operasiPayload<ExtArgs>
-        fields: Prisma.booking_operasiFieldRefs
+      Operasi: {
+        payload: Prisma.$OperasiPayload<ExtArgs>
+        fields: Prisma.OperasiFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.booking_operasiFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload> | null
+            args: Prisma.OperasiFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OperasiPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.booking_operasiFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+            args: Prisma.OperasiFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OperasiPayload>
           }
           findFirst: {
-            args: Prisma.booking_operasiFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload> | null
+            args: Prisma.OperasiFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OperasiPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.booking_operasiFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+            args: Prisma.OperasiFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OperasiPayload>
           }
           findMany: {
-            args: Prisma.booking_operasiFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>[]
+            args: Prisma.OperasiFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OperasiPayload>[]
           }
           create: {
-            args: Prisma.booking_operasiCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+            args: Prisma.OperasiCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OperasiPayload>
           }
           createMany: {
-            args: Prisma.booking_operasiCreateManyArgs<ExtArgs>
+            args: Prisma.OperasiCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           delete: {
-            args: Prisma.booking_operasiDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+            args: Prisma.OperasiDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OperasiPayload>
           }
           update: {
-            args: Prisma.booking_operasiUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+            args: Prisma.OperasiUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OperasiPayload>
           }
           deleteMany: {
-            args: Prisma.booking_operasiDeleteManyArgs<ExtArgs>
+            args: Prisma.OperasiDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.booking_operasiUpdateManyArgs<ExtArgs>
+            args: Prisma.OperasiUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           upsert: {
-            args: Prisma.booking_operasiUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$booking_operasiPayload>
+            args: Prisma.OperasiUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OperasiPayload>
           }
           aggregate: {
-            args: Prisma.Booking_operasiAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateBooking_operasi>
+            args: Prisma.OperasiAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOperasi>
           }
           groupBy: {
-            args: Prisma.booking_operasiGroupByArgs<ExtArgs>
-            result: $Utils.Optional<Booking_operasiGroupByOutputType>[]
+            args: Prisma.OperasiGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OperasiGroupByOutputType>[]
           }
           count: {
-            args: Prisma.booking_operasiCountArgs<ExtArgs>
-            result: $Utils.Optional<Booking_operasiCountAggregateOutputType> | number
+            args: Prisma.OperasiCountArgs<ExtArgs>
+            result: $Utils.Optional<OperasiCountAggregateOutputType> | number
           }
         }
       }
@@ -1929,6 +2056,72 @@ export namespace Prisma {
           }
         }
       }
+      RuangOk: {
+        payload: Prisma.$RuangOkPayload<ExtArgs>
+        fields: Prisma.RuangOkFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RuangOkFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuangOkPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RuangOkFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuangOkPayload>
+          }
+          findFirst: {
+            args: Prisma.RuangOkFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuangOkPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RuangOkFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuangOkPayload>
+          }
+          findMany: {
+            args: Prisma.RuangOkFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuangOkPayload>[]
+          }
+          create: {
+            args: Prisma.RuangOkCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuangOkPayload>
+          }
+          createMany: {
+            args: Prisma.RuangOkCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.RuangOkDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuangOkPayload>
+          }
+          update: {
+            args: Prisma.RuangOkUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuangOkPayload>
+          }
+          deleteMany: {
+            args: Prisma.RuangOkDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RuangOkUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.RuangOkUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RuangOkPayload>
+          }
+          aggregate: {
+            args: Prisma.RuangOkAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRuangOk>
+          }
+          groupBy: {
+            args: Prisma.RuangOkGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RuangOkGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RuangOkCountArgs<ExtArgs>
+            result: $Utils.Optional<RuangOkCountAggregateOutputType> | number
+          }
+        }
+      }
       TelaahFarmasi: {
         payload: Prisma.$TelaahFarmasiPayload<ExtArgs>
         fields: Prisma.TelaahFarmasiFieldRefs
@@ -2103,18 +2296,20 @@ export namespace Prisma {
     comments?: runtime.SqlCommenterPlugin[]
   }
   export type GlobalOmitConfig = {
+    booking_operasi?: booking_operasiOmit
     databarang?: databarangOmit
     dataTriaseIgd?: DataTriaseIgdOmit
     detailNotaInap?: DetailNotaInapOmit
     detailNotaJalan?: DetailNotaJalanOmit
     dokter?: dokterOmit
     kamar?: KamarOmit
-    booking_operasi?: booking_operasiOmit
+    operasi?: OperasiOmit
     periksaLab?: PeriksaLabOmit
     petugas?: PetugasOmit
     poliklinik?: PoliklinikOmit
     regPeriksa?: RegPeriksaOmit
     resepObat?: ResepObatOmit
+    ruangOk?: RuangOkOmit
     telaahFarmasi?: TelaahFarmasiOmit
   }
 
@@ -2234,6 +2429,926 @@ export namespace Prisma {
   /**
    * Models
    */
+
+  /**
+   * Model booking_operasi
+   */
+
+  export type AggregateBooking_operasi = {
+    _count: Booking_operasiCountAggregateOutputType | null
+    _min: Booking_operasiMinAggregateOutputType | null
+    _max: Booking_operasiMaxAggregateOutputType | null
+  }
+
+  export type Booking_operasiMinAggregateOutputType = {
+    no_rawat: string | null
+    kode_paket: string | null
+    tanggal: Date | null
+    jam_mulai: Date | null
+    jam_selesai: Date | null
+    status: $Enums.StatusBookingOperasi | null
+    kd_dokter: string | null
+    kd_ruang_ok: string | null
+  }
+
+  export type Booking_operasiMaxAggregateOutputType = {
+    no_rawat: string | null
+    kode_paket: string | null
+    tanggal: Date | null
+    jam_mulai: Date | null
+    jam_selesai: Date | null
+    status: $Enums.StatusBookingOperasi | null
+    kd_dokter: string | null
+    kd_ruang_ok: string | null
+  }
+
+  export type Booking_operasiCountAggregateOutputType = {
+    no_rawat: number
+    kode_paket: number
+    tanggal: number
+    jam_mulai: number
+    jam_selesai: number
+    status: number
+    kd_dokter: number
+    kd_ruang_ok: number
+    _all: number
+  }
+
+
+  export type Booking_operasiMinAggregateInputType = {
+    no_rawat?: true
+    kode_paket?: true
+    tanggal?: true
+    jam_mulai?: true
+    jam_selesai?: true
+    status?: true
+    kd_dokter?: true
+    kd_ruang_ok?: true
+  }
+
+  export type Booking_operasiMaxAggregateInputType = {
+    no_rawat?: true
+    kode_paket?: true
+    tanggal?: true
+    jam_mulai?: true
+    jam_selesai?: true
+    status?: true
+    kd_dokter?: true
+    kd_ruang_ok?: true
+  }
+
+  export type Booking_operasiCountAggregateInputType = {
+    no_rawat?: true
+    kode_paket?: true
+    tanggal?: true
+    jam_mulai?: true
+    jam_selesai?: true
+    status?: true
+    kd_dokter?: true
+    kd_ruang_ok?: true
+    _all?: true
+  }
+
+  export type Booking_operasiAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which booking_operasi to aggregate.
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of booking_operasis to fetch.
+     */
+    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: booking_operasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` booking_operasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` booking_operasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned booking_operasis
+    **/
+    _count?: true | Booking_operasiCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: Booking_operasiMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: Booking_operasiMaxAggregateInputType
+  }
+
+  export type GetBooking_operasiAggregateType<T extends Booking_operasiAggregateArgs> = {
+        [P in keyof T & keyof AggregateBooking_operasi]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBooking_operasi[P]>
+      : GetScalarType<T[P], AggregateBooking_operasi[P]>
+  }
+
+
+
+
+  export type booking_operasiGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: booking_operasiWhereInput
+    orderBy?: booking_operasiOrderByWithAggregationInput | booking_operasiOrderByWithAggregationInput[]
+    by: Booking_operasiScalarFieldEnum[] | Booking_operasiScalarFieldEnum
+    having?: booking_operasiScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: Booking_operasiCountAggregateInputType | true
+    _min?: Booking_operasiMinAggregateInputType
+    _max?: Booking_operasiMaxAggregateInputType
+  }
+
+  export type Booking_operasiGroupByOutputType = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date
+    jam_mulai: Date
+    jam_selesai: Date
+    status: $Enums.StatusBookingOperasi
+    kd_dokter: string
+    kd_ruang_ok: string
+    _count: Booking_operasiCountAggregateOutputType | null
+    _min: Booking_operasiMinAggregateOutputType | null
+    _max: Booking_operasiMaxAggregateOutputType | null
+  }
+
+  type GetBooking_operasiGroupByPayload<T extends booking_operasiGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<Booking_operasiGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof Booking_operasiGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], Booking_operasiGroupByOutputType[P]>
+            : GetScalarType<T[P], Booking_operasiGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type booking_operasiSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    no_rawat?: boolean
+    kode_paket?: boolean
+    tanggal?: boolean
+    jam_mulai?: boolean
+    jam_selesai?: boolean
+    status?: boolean
+    kd_dokter?: boolean
+    kd_ruang_ok?: boolean
+  }, ExtArgs["result"]["booking_operasi"]>
+
+
+
+  export type booking_operasiSelectScalar = {
+    no_rawat?: boolean
+    kode_paket?: boolean
+    tanggal?: boolean
+    jam_mulai?: boolean
+    jam_selesai?: boolean
+    status?: boolean
+    kd_dokter?: boolean
+    kd_ruang_ok?: boolean
+  }
+
+  export type booking_operasiOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"no_rawat" | "kode_paket" | "tanggal" | "jam_mulai" | "jam_selesai" | "status" | "kd_dokter" | "kd_ruang_ok", ExtArgs["result"]["booking_operasi"]>
+
+  export type $booking_operasiPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "booking_operasi"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      no_rawat: string
+      kode_paket: string
+      tanggal: Date
+      jam_mulai: Date
+      jam_selesai: Date
+      status: $Enums.StatusBookingOperasi
+      kd_dokter: string
+      kd_ruang_ok: string
+    }, ExtArgs["result"]["booking_operasi"]>
+    composites: {}
+  }
+
+  type booking_operasiGetPayload<S extends boolean | null | undefined | booking_operasiDefaultArgs> = $Result.GetResult<Prisma.$booking_operasiPayload, S>
+
+  type booking_operasiCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<booking_operasiFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: Booking_operasiCountAggregateInputType | true
+    }
+
+  export interface booking_operasiDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['booking_operasi'], meta: { name: 'booking_operasi' } }
+    /**
+     * Find zero or one Booking_operasi that matches the filter.
+     * @param {booking_operasiFindUniqueArgs} args - Arguments to find a Booking_operasi
+     * @example
+     * // Get one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends booking_operasiFindUniqueArgs>(args: SelectSubset<T, booking_operasiFindUniqueArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Booking_operasi that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {booking_operasiFindUniqueOrThrowArgs} args - Arguments to find a Booking_operasi
+     * @example
+     * // Get one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends booking_operasiFindUniqueOrThrowArgs>(args: SelectSubset<T, booking_operasiFindUniqueOrThrowArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Booking_operasi that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiFindFirstArgs} args - Arguments to find a Booking_operasi
+     * @example
+     * // Get one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends booking_operasiFindFirstArgs>(args?: SelectSubset<T, booking_operasiFindFirstArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Booking_operasi that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiFindFirstOrThrowArgs} args - Arguments to find a Booking_operasi
+     * @example
+     * // Get one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends booking_operasiFindFirstOrThrowArgs>(args?: SelectSubset<T, booking_operasiFindFirstOrThrowArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Booking_operasis that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Booking_operasis
+     * const booking_operasis = await prisma.booking_operasi.findMany()
+     * 
+     * // Get first 10 Booking_operasis
+     * const booking_operasis = await prisma.booking_operasi.findMany({ take: 10 })
+     * 
+     * // Only select the `no_rawat`
+     * const booking_operasiWithNo_rawatOnly = await prisma.booking_operasi.findMany({ select: { no_rawat: true } })
+     * 
+     */
+    findMany<T extends booking_operasiFindManyArgs>(args?: SelectSubset<T, booking_operasiFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Booking_operasi.
+     * @param {booking_operasiCreateArgs} args - Arguments to create a Booking_operasi.
+     * @example
+     * // Create one Booking_operasi
+     * const Booking_operasi = await prisma.booking_operasi.create({
+     *   data: {
+     *     // ... data to create a Booking_operasi
+     *   }
+     * })
+     * 
+     */
+    create<T extends booking_operasiCreateArgs>(args: SelectSubset<T, booking_operasiCreateArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Booking_operasis.
+     * @param {booking_operasiCreateManyArgs} args - Arguments to create many Booking_operasis.
+     * @example
+     * // Create many Booking_operasis
+     * const booking_operasi = await prisma.booking_operasi.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends booking_operasiCreateManyArgs>(args?: SelectSubset<T, booking_operasiCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Booking_operasi.
+     * @param {booking_operasiDeleteArgs} args - Arguments to delete one Booking_operasi.
+     * @example
+     * // Delete one Booking_operasi
+     * const Booking_operasi = await prisma.booking_operasi.delete({
+     *   where: {
+     *     // ... filter to delete one Booking_operasi
+     *   }
+     * })
+     * 
+     */
+    delete<T extends booking_operasiDeleteArgs>(args: SelectSubset<T, booking_operasiDeleteArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Booking_operasi.
+     * @param {booking_operasiUpdateArgs} args - Arguments to update one Booking_operasi.
+     * @example
+     * // Update one Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends booking_operasiUpdateArgs>(args: SelectSubset<T, booking_operasiUpdateArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Booking_operasis.
+     * @param {booking_operasiDeleteManyArgs} args - Arguments to filter Booking_operasis to delete.
+     * @example
+     * // Delete a few Booking_operasis
+     * const { count } = await prisma.booking_operasi.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends booking_operasiDeleteManyArgs>(args?: SelectSubset<T, booking_operasiDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Booking_operasis.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Booking_operasis
+     * const booking_operasi = await prisma.booking_operasi.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends booking_operasiUpdateManyArgs>(args: SelectSubset<T, booking_operasiUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Booking_operasi.
+     * @param {booking_operasiUpsertArgs} args - Arguments to update or create a Booking_operasi.
+     * @example
+     * // Update or create a Booking_operasi
+     * const booking_operasi = await prisma.booking_operasi.upsert({
+     *   create: {
+     *     // ... data to create a Booking_operasi
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Booking_operasi we want to update
+     *   }
+     * })
+     */
+    upsert<T extends booking_operasiUpsertArgs>(args: SelectSubset<T, booking_operasiUpsertArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Booking_operasis.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiCountArgs} args - Arguments to filter Booking_operasis to count.
+     * @example
+     * // Count the number of Booking_operasis
+     * const count = await prisma.booking_operasi.count({
+     *   where: {
+     *     // ... the filter for the Booking_operasis we want to count
+     *   }
+     * })
+    **/
+    count<T extends booking_operasiCountArgs>(
+      args?: Subset<T, booking_operasiCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], Booking_operasiCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Booking_operasi.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Booking_operasiAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends Booking_operasiAggregateArgs>(args: Subset<T, Booking_operasiAggregateArgs>): Prisma.PrismaPromise<GetBooking_operasiAggregateType<T>>
+
+    /**
+     * Group by Booking_operasi.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {booking_operasiGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends booking_operasiGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: booking_operasiGroupByArgs['orderBy'] }
+        : { orderBy?: booking_operasiGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, booking_operasiGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBooking_operasiGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the booking_operasi model
+   */
+  readonly fields: booking_operasiFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for booking_operasi.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__booking_operasiClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the booking_operasi model
+   */
+  interface booking_operasiFieldRefs {
+    readonly no_rawat: FieldRef<"booking_operasi", 'String'>
+    readonly kode_paket: FieldRef<"booking_operasi", 'String'>
+    readonly tanggal: FieldRef<"booking_operasi", 'DateTime'>
+    readonly jam_mulai: FieldRef<"booking_operasi", 'DateTime'>
+    readonly jam_selesai: FieldRef<"booking_operasi", 'DateTime'>
+    readonly status: FieldRef<"booking_operasi", 'StatusBookingOperasi'>
+    readonly kd_dokter: FieldRef<"booking_operasi", 'String'>
+    readonly kd_ruang_ok: FieldRef<"booking_operasi", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * booking_operasi findUnique
+   */
+  export type booking_operasiFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasi to fetch.
+     */
+    where: booking_operasiWhereUniqueInput
+  }
+
+  /**
+   * booking_operasi findUniqueOrThrow
+   */
+  export type booking_operasiFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasi to fetch.
+     */
+    where: booking_operasiWhereUniqueInput
+  }
+
+  /**
+   * booking_operasi findFirst
+   */
+  export type booking_operasiFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasi to fetch.
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of booking_operasis to fetch.
+     */
+    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for booking_operasis.
+     */
+    cursor?: booking_operasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` booking_operasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` booking_operasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of booking_operasis.
+     */
+    distinct?: Booking_operasiScalarFieldEnum | Booking_operasiScalarFieldEnum[]
+  }
+
+  /**
+   * booking_operasi findFirstOrThrow
+   */
+  export type booking_operasiFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasi to fetch.
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of booking_operasis to fetch.
+     */
+    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for booking_operasis.
+     */
+    cursor?: booking_operasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` booking_operasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` booking_operasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of booking_operasis.
+     */
+    distinct?: Booking_operasiScalarFieldEnum | Booking_operasiScalarFieldEnum[]
+  }
+
+  /**
+   * booking_operasi findMany
+   */
+  export type booking_operasiFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter, which booking_operasis to fetch.
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of booking_operasis to fetch.
+     */
+    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing booking_operasis.
+     */
+    cursor?: booking_operasiWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` booking_operasis from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` booking_operasis.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of booking_operasis.
+     */
+    distinct?: Booking_operasiScalarFieldEnum | Booking_operasiScalarFieldEnum[]
+  }
+
+  /**
+   * booking_operasi create
+   */
+  export type booking_operasiCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * The data needed to create a booking_operasi.
+     */
+    data: XOR<booking_operasiCreateInput, booking_operasiUncheckedCreateInput>
+  }
+
+  /**
+   * booking_operasi createMany
+   */
+  export type booking_operasiCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many booking_operasis.
+     */
+    data: booking_operasiCreateManyInput | booking_operasiCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * booking_operasi update
+   */
+  export type booking_operasiUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * The data needed to update a booking_operasi.
+     */
+    data: XOR<booking_operasiUpdateInput, booking_operasiUncheckedUpdateInput>
+    /**
+     * Choose, which booking_operasi to update.
+     */
+    where: booking_operasiWhereUniqueInput
+  }
+
+  /**
+   * booking_operasi updateMany
+   */
+  export type booking_operasiUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update booking_operasis.
+     */
+    data: XOR<booking_operasiUpdateManyMutationInput, booking_operasiUncheckedUpdateManyInput>
+    /**
+     * Filter which booking_operasis to update
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * Limit how many booking_operasis to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * booking_operasi upsert
+   */
+  export type booking_operasiUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * The filter to search for the booking_operasi to update in case it exists.
+     */
+    where: booking_operasiWhereUniqueInput
+    /**
+     * In case the booking_operasi found by the `where` argument doesn't exist, create a new booking_operasi with this data.
+     */
+    create: XOR<booking_operasiCreateInput, booking_operasiUncheckedCreateInput>
+    /**
+     * In case the booking_operasi was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<booking_operasiUpdateInput, booking_operasiUncheckedUpdateInput>
+  }
+
+  /**
+   * booking_operasi delete
+   */
+  export type booking_operasiDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+    /**
+     * Filter which booking_operasi to delete.
+     */
+    where: booking_operasiWhereUniqueInput
+  }
+
+  /**
+   * booking_operasi deleteMany
+   */
+  export type booking_operasiDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which booking_operasis to delete
+     */
+    where?: booking_operasiWhereInput
+    /**
+     * Limit how many booking_operasis to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * booking_operasi without action
+   */
+  export type booking_operasiDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the booking_operasi
+     */
+    select?: booking_operasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the booking_operasi
+     */
+    omit?: booking_operasiOmit<ExtArgs> | null
+  }
+
 
   /**
    * Model databarang
@@ -8270,359 +9385,991 @@ export namespace Prisma {
 
 
   /**
-   * Model booking_operasi
+   * Model Operasi
    */
 
-  export type AggregateBooking_operasi = {
-    _count: Booking_operasiCountAggregateOutputType | null
-    _min: Booking_operasiMinAggregateOutputType | null
-    _max: Booking_operasiMaxAggregateOutputType | null
+  export type AggregateOperasi = {
+    _count: OperasiCountAggregateOutputType | null
+    _avg: OperasiAvgAggregateOutputType | null
+    _sum: OperasiSumAggregateOutputType | null
+    _min: OperasiMinAggregateOutputType | null
+    _max: OperasiMaxAggregateOutputType | null
   }
 
-  export type Booking_operasiMinAggregateOutputType = {
+  export type OperasiAvgAggregateOutputType = {
+    biayaoperator1: number | null
+    biayaoperator2: number | null
+    biayaoperator3: number | null
+    biayaasisten_operator1: number | null
+    biayaasisten_operator2: number | null
+    biayaasisten_operator3: number | null
+    biayainstrumen: number | null
+    biayadokter_anak: number | null
+    biayaperawaat_resusitas: number | null
+    biayadokter_anestesi: number | null
+    biayaasisten_anestesi: number | null
+    biayaasisten_anestesi2: number | null
+    biayabidan: number | null
+    biayabidan2: number | null
+    biayabidan3: number | null
+    biayaperawat_luar: number | null
+    biayaalat: number | null
+    biayasewaok: number | null
+    akomodasi: number | null
+    bagian_rs: number | null
+    biaya_omloop: number | null
+    biaya_omloop2: number | null
+    biaya_omloop3: number | null
+    biaya_omloop4: number | null
+    biaya_omloop5: number | null
+    biayasarpras: number | null
+    biaya_dokter_pjanak: number | null
+    biaya_dokter_umum: number | null
+  }
+
+  export type OperasiSumAggregateOutputType = {
+    biayaoperator1: number | null
+    biayaoperator2: number | null
+    biayaoperator3: number | null
+    biayaasisten_operator1: number | null
+    biayaasisten_operator2: number | null
+    biayaasisten_operator3: number | null
+    biayainstrumen: number | null
+    biayadokter_anak: number | null
+    biayaperawaat_resusitas: number | null
+    biayadokter_anestesi: number | null
+    biayaasisten_anestesi: number | null
+    biayaasisten_anestesi2: number | null
+    biayabidan: number | null
+    biayabidan2: number | null
+    biayabidan3: number | null
+    biayaperawat_luar: number | null
+    biayaalat: number | null
+    biayasewaok: number | null
+    akomodasi: number | null
+    bagian_rs: number | null
+    biaya_omloop: number | null
+    biaya_omloop2: number | null
+    biaya_omloop3: number | null
+    biaya_omloop4: number | null
+    biaya_omloop5: number | null
+    biayasarpras: number | null
+    biaya_dokter_pjanak: number | null
+    biaya_dokter_umum: number | null
+  }
+
+  export type OperasiMinAggregateOutputType = {
     no_rawat: string | null
+    tgl_operasi: Date | null
+    jenis_anasthesi: string | null
+    kategori: string | null
+    operator1: string | null
+    operator2: string | null
+    operator3: string | null
+    asisten_operator1: string | null
+    asisten_operator2: string | null
+    asisten_operator3: string | null
+    instrumen: string | null
+    dokter_anak: string | null
+    perawaat_resusitas: string | null
+    dokter_anestesi: string | null
+    asisten_anestesi: string | null
+    asisten_anestesi2: string | null
+    bidan: string | null
+    bidan2: string | null
+    bidan3: string | null
+    perawat_luar: string | null
+    omloop: string | null
+    omloop2: string | null
+    omloop3: string | null
+    omloop4: string | null
+    omloop5: string | null
+    dokter_pjanak: string | null
+    dokter_umum: string | null
     kode_paket: string | null
-    tanggal: Date | null
-    jam_mulai: Date | null
-    jam_selesai: Date | null
-    status: $Enums.StatusBookingOperasi | null
-    kd_dokter: string | null
-    kd_ruang_ok: string | null
+    biayaoperator1: number | null
+    biayaoperator2: number | null
+    biayaoperator3: number | null
+    biayaasisten_operator1: number | null
+    biayaasisten_operator2: number | null
+    biayaasisten_operator3: number | null
+    biayainstrumen: number | null
+    biayadokter_anak: number | null
+    biayaperawaat_resusitas: number | null
+    biayadokter_anestesi: number | null
+    biayaasisten_anestesi: number | null
+    biayaasisten_anestesi2: number | null
+    biayabidan: number | null
+    biayabidan2: number | null
+    biayabidan3: number | null
+    biayaperawat_luar: number | null
+    biayaalat: number | null
+    biayasewaok: number | null
+    akomodasi: number | null
+    bagian_rs: number | null
+    biaya_omloop: number | null
+    biaya_omloop2: number | null
+    biaya_omloop3: number | null
+    biaya_omloop4: number | null
+    biaya_omloop5: number | null
+    biayasarpras: number | null
+    biaya_dokter_pjanak: number | null
+    biaya_dokter_umum: number | null
+    status: string | null
   }
 
-  export type Booking_operasiMaxAggregateOutputType = {
+  export type OperasiMaxAggregateOutputType = {
     no_rawat: string | null
+    tgl_operasi: Date | null
+    jenis_anasthesi: string | null
+    kategori: string | null
+    operator1: string | null
+    operator2: string | null
+    operator3: string | null
+    asisten_operator1: string | null
+    asisten_operator2: string | null
+    asisten_operator3: string | null
+    instrumen: string | null
+    dokter_anak: string | null
+    perawaat_resusitas: string | null
+    dokter_anestesi: string | null
+    asisten_anestesi: string | null
+    asisten_anestesi2: string | null
+    bidan: string | null
+    bidan2: string | null
+    bidan3: string | null
+    perawat_luar: string | null
+    omloop: string | null
+    omloop2: string | null
+    omloop3: string | null
+    omloop4: string | null
+    omloop5: string | null
+    dokter_pjanak: string | null
+    dokter_umum: string | null
     kode_paket: string | null
-    tanggal: Date | null
-    jam_mulai: Date | null
-    jam_selesai: Date | null
-    status: $Enums.StatusBookingOperasi | null
-    kd_dokter: string | null
-    kd_ruang_ok: string | null
+    biayaoperator1: number | null
+    biayaoperator2: number | null
+    biayaoperator3: number | null
+    biayaasisten_operator1: number | null
+    biayaasisten_operator2: number | null
+    biayaasisten_operator3: number | null
+    biayainstrumen: number | null
+    biayadokter_anak: number | null
+    biayaperawaat_resusitas: number | null
+    biayadokter_anestesi: number | null
+    biayaasisten_anestesi: number | null
+    biayaasisten_anestesi2: number | null
+    biayabidan: number | null
+    biayabidan2: number | null
+    biayabidan3: number | null
+    biayaperawat_luar: number | null
+    biayaalat: number | null
+    biayasewaok: number | null
+    akomodasi: number | null
+    bagian_rs: number | null
+    biaya_omloop: number | null
+    biaya_omloop2: number | null
+    biaya_omloop3: number | null
+    biaya_omloop4: number | null
+    biaya_omloop5: number | null
+    biayasarpras: number | null
+    biaya_dokter_pjanak: number | null
+    biaya_dokter_umum: number | null
+    status: string | null
   }
 
-  export type Booking_operasiCountAggregateOutputType = {
+  export type OperasiCountAggregateOutputType = {
     no_rawat: number
+    tgl_operasi: number
+    jenis_anasthesi: number
+    kategori: number
+    operator1: number
+    operator2: number
+    operator3: number
+    asisten_operator1: number
+    asisten_operator2: number
+    asisten_operator3: number
+    instrumen: number
+    dokter_anak: number
+    perawaat_resusitas: number
+    dokter_anestesi: number
+    asisten_anestesi: number
+    asisten_anestesi2: number
+    bidan: number
+    bidan2: number
+    bidan3: number
+    perawat_luar: number
+    omloop: number
+    omloop2: number
+    omloop3: number
+    omloop4: number
+    omloop5: number
+    dokter_pjanak: number
+    dokter_umum: number
     kode_paket: number
-    tanggal: number
-    jam_mulai: number
-    jam_selesai: number
+    biayaoperator1: number
+    biayaoperator2: number
+    biayaoperator3: number
+    biayaasisten_operator1: number
+    biayaasisten_operator2: number
+    biayaasisten_operator3: number
+    biayainstrumen: number
+    biayadokter_anak: number
+    biayaperawaat_resusitas: number
+    biayadokter_anestesi: number
+    biayaasisten_anestesi: number
+    biayaasisten_anestesi2: number
+    biayabidan: number
+    biayabidan2: number
+    biayabidan3: number
+    biayaperawat_luar: number
+    biayaalat: number
+    biayasewaok: number
+    akomodasi: number
+    bagian_rs: number
+    biaya_omloop: number
+    biaya_omloop2: number
+    biaya_omloop3: number
+    biaya_omloop4: number
+    biaya_omloop5: number
+    biayasarpras: number
+    biaya_dokter_pjanak: number
+    biaya_dokter_umum: number
     status: number
-    kd_dokter: number
-    kd_ruang_ok: number
     _all: number
   }
 
 
-  export type Booking_operasiMinAggregateInputType = {
-    no_rawat?: true
-    kode_paket?: true
-    tanggal?: true
-    jam_mulai?: true
-    jam_selesai?: true
-    status?: true
-    kd_dokter?: true
-    kd_ruang_ok?: true
+  export type OperasiAvgAggregateInputType = {
+    biayaoperator1?: true
+    biayaoperator2?: true
+    biayaoperator3?: true
+    biayaasisten_operator1?: true
+    biayaasisten_operator2?: true
+    biayaasisten_operator3?: true
+    biayainstrumen?: true
+    biayadokter_anak?: true
+    biayaperawaat_resusitas?: true
+    biayadokter_anestesi?: true
+    biayaasisten_anestesi?: true
+    biayaasisten_anestesi2?: true
+    biayabidan?: true
+    biayabidan2?: true
+    biayabidan3?: true
+    biayaperawat_luar?: true
+    biayaalat?: true
+    biayasewaok?: true
+    akomodasi?: true
+    bagian_rs?: true
+    biaya_omloop?: true
+    biaya_omloop2?: true
+    biaya_omloop3?: true
+    biaya_omloop4?: true
+    biaya_omloop5?: true
+    biayasarpras?: true
+    biaya_dokter_pjanak?: true
+    biaya_dokter_umum?: true
   }
 
-  export type Booking_operasiMaxAggregateInputType = {
-    no_rawat?: true
-    kode_paket?: true
-    tanggal?: true
-    jam_mulai?: true
-    jam_selesai?: true
-    status?: true
-    kd_dokter?: true
-    kd_ruang_ok?: true
+  export type OperasiSumAggregateInputType = {
+    biayaoperator1?: true
+    biayaoperator2?: true
+    biayaoperator3?: true
+    biayaasisten_operator1?: true
+    biayaasisten_operator2?: true
+    biayaasisten_operator3?: true
+    biayainstrumen?: true
+    biayadokter_anak?: true
+    biayaperawaat_resusitas?: true
+    biayadokter_anestesi?: true
+    biayaasisten_anestesi?: true
+    biayaasisten_anestesi2?: true
+    biayabidan?: true
+    biayabidan2?: true
+    biayabidan3?: true
+    biayaperawat_luar?: true
+    biayaalat?: true
+    biayasewaok?: true
+    akomodasi?: true
+    bagian_rs?: true
+    biaya_omloop?: true
+    biaya_omloop2?: true
+    biaya_omloop3?: true
+    biaya_omloop4?: true
+    biaya_omloop5?: true
+    biayasarpras?: true
+    biaya_dokter_pjanak?: true
+    biaya_dokter_umum?: true
   }
 
-  export type Booking_operasiCountAggregateInputType = {
+  export type OperasiMinAggregateInputType = {
     no_rawat?: true
+    tgl_operasi?: true
+    jenis_anasthesi?: true
+    kategori?: true
+    operator1?: true
+    operator2?: true
+    operator3?: true
+    asisten_operator1?: true
+    asisten_operator2?: true
+    asisten_operator3?: true
+    instrumen?: true
+    dokter_anak?: true
+    perawaat_resusitas?: true
+    dokter_anestesi?: true
+    asisten_anestesi?: true
+    asisten_anestesi2?: true
+    bidan?: true
+    bidan2?: true
+    bidan3?: true
+    perawat_luar?: true
+    omloop?: true
+    omloop2?: true
+    omloop3?: true
+    omloop4?: true
+    omloop5?: true
+    dokter_pjanak?: true
+    dokter_umum?: true
     kode_paket?: true
-    tanggal?: true
-    jam_mulai?: true
-    jam_selesai?: true
+    biayaoperator1?: true
+    biayaoperator2?: true
+    biayaoperator3?: true
+    biayaasisten_operator1?: true
+    biayaasisten_operator2?: true
+    biayaasisten_operator3?: true
+    biayainstrumen?: true
+    biayadokter_anak?: true
+    biayaperawaat_resusitas?: true
+    biayadokter_anestesi?: true
+    biayaasisten_anestesi?: true
+    biayaasisten_anestesi2?: true
+    biayabidan?: true
+    biayabidan2?: true
+    biayabidan3?: true
+    biayaperawat_luar?: true
+    biayaalat?: true
+    biayasewaok?: true
+    akomodasi?: true
+    bagian_rs?: true
+    biaya_omloop?: true
+    biaya_omloop2?: true
+    biaya_omloop3?: true
+    biaya_omloop4?: true
+    biaya_omloop5?: true
+    biayasarpras?: true
+    biaya_dokter_pjanak?: true
+    biaya_dokter_umum?: true
     status?: true
-    kd_dokter?: true
-    kd_ruang_ok?: true
+  }
+
+  export type OperasiMaxAggregateInputType = {
+    no_rawat?: true
+    tgl_operasi?: true
+    jenis_anasthesi?: true
+    kategori?: true
+    operator1?: true
+    operator2?: true
+    operator3?: true
+    asisten_operator1?: true
+    asisten_operator2?: true
+    asisten_operator3?: true
+    instrumen?: true
+    dokter_anak?: true
+    perawaat_resusitas?: true
+    dokter_anestesi?: true
+    asisten_anestesi?: true
+    asisten_anestesi2?: true
+    bidan?: true
+    bidan2?: true
+    bidan3?: true
+    perawat_luar?: true
+    omloop?: true
+    omloop2?: true
+    omloop3?: true
+    omloop4?: true
+    omloop5?: true
+    dokter_pjanak?: true
+    dokter_umum?: true
+    kode_paket?: true
+    biayaoperator1?: true
+    biayaoperator2?: true
+    biayaoperator3?: true
+    biayaasisten_operator1?: true
+    biayaasisten_operator2?: true
+    biayaasisten_operator3?: true
+    biayainstrumen?: true
+    biayadokter_anak?: true
+    biayaperawaat_resusitas?: true
+    biayadokter_anestesi?: true
+    biayaasisten_anestesi?: true
+    biayaasisten_anestesi2?: true
+    biayabidan?: true
+    biayabidan2?: true
+    biayabidan3?: true
+    biayaperawat_luar?: true
+    biayaalat?: true
+    biayasewaok?: true
+    akomodasi?: true
+    bagian_rs?: true
+    biaya_omloop?: true
+    biaya_omloop2?: true
+    biaya_omloop3?: true
+    biaya_omloop4?: true
+    biaya_omloop5?: true
+    biayasarpras?: true
+    biaya_dokter_pjanak?: true
+    biaya_dokter_umum?: true
+    status?: true
+  }
+
+  export type OperasiCountAggregateInputType = {
+    no_rawat?: true
+    tgl_operasi?: true
+    jenis_anasthesi?: true
+    kategori?: true
+    operator1?: true
+    operator2?: true
+    operator3?: true
+    asisten_operator1?: true
+    asisten_operator2?: true
+    asisten_operator3?: true
+    instrumen?: true
+    dokter_anak?: true
+    perawaat_resusitas?: true
+    dokter_anestesi?: true
+    asisten_anestesi?: true
+    asisten_anestesi2?: true
+    bidan?: true
+    bidan2?: true
+    bidan3?: true
+    perawat_luar?: true
+    omloop?: true
+    omloop2?: true
+    omloop3?: true
+    omloop4?: true
+    omloop5?: true
+    dokter_pjanak?: true
+    dokter_umum?: true
+    kode_paket?: true
+    biayaoperator1?: true
+    biayaoperator2?: true
+    biayaoperator3?: true
+    biayaasisten_operator1?: true
+    biayaasisten_operator2?: true
+    biayaasisten_operator3?: true
+    biayainstrumen?: true
+    biayadokter_anak?: true
+    biayaperawaat_resusitas?: true
+    biayadokter_anestesi?: true
+    biayaasisten_anestesi?: true
+    biayaasisten_anestesi2?: true
+    biayabidan?: true
+    biayabidan2?: true
+    biayabidan3?: true
+    biayaperawat_luar?: true
+    biayaalat?: true
+    biayasewaok?: true
+    akomodasi?: true
+    bagian_rs?: true
+    biaya_omloop?: true
+    biaya_omloop2?: true
+    biaya_omloop3?: true
+    biaya_omloop4?: true
+    biaya_omloop5?: true
+    biayasarpras?: true
+    biaya_dokter_pjanak?: true
+    biaya_dokter_umum?: true
+    status?: true
     _all?: true
   }
 
-  export type Booking_operasiAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which booking_operasi to aggregate.
+     * Filter which Operasi to aggregate.
      */
-    where?: booking_operasiWhereInput
+    where?: OperasiWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of booking_operasis to fetch.
+     * Determine the order of Operasis to fetch.
      */
-    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    orderBy?: OperasiOrderByWithRelationInput | OperasiOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: booking_operasiWhereUniqueInput
+    cursor?: OperasiWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` booking_operasis from the position of the cursor.
+     * Take `±n` Operasis from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` booking_operasis.
+     * Skip the first `n` Operasis.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned booking_operasis
+     * Count returned Operasis
     **/
-    _count?: true | Booking_operasiCountAggregateInputType
+    _count?: true | OperasiCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OperasiAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OperasiSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: Booking_operasiMinAggregateInputType
+    _min?: OperasiMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: Booking_operasiMaxAggregateInputType
+    _max?: OperasiMaxAggregateInputType
   }
 
-  export type GetBooking_operasiAggregateType<T extends Booking_operasiAggregateArgs> = {
-        [P in keyof T & keyof AggregateBooking_operasi]: P extends '_count' | 'count'
+  export type GetOperasiAggregateType<T extends OperasiAggregateArgs> = {
+        [P in keyof T & keyof AggregateOperasi]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateBooking_operasi[P]>
-      : GetScalarType<T[P], AggregateBooking_operasi[P]>
+        : GetScalarType<T[P], AggregateOperasi[P]>
+      : GetScalarType<T[P], AggregateOperasi[P]>
   }
 
 
 
 
-  export type booking_operasiGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: booking_operasiWhereInput
-    orderBy?: booking_operasiOrderByWithAggregationInput | booking_operasiOrderByWithAggregationInput[]
-    by: Booking_operasiScalarFieldEnum[] | Booking_operasiScalarFieldEnum
-    having?: booking_operasiScalarWhereWithAggregatesInput
+  export type OperasiGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OperasiWhereInput
+    orderBy?: OperasiOrderByWithAggregationInput | OperasiOrderByWithAggregationInput[]
+    by: OperasiScalarFieldEnum[] | OperasiScalarFieldEnum
+    having?: OperasiScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: Booking_operasiCountAggregateInputType | true
-    _min?: Booking_operasiMinAggregateInputType
-    _max?: Booking_operasiMaxAggregateInputType
+    _count?: OperasiCountAggregateInputType | true
+    _avg?: OperasiAvgAggregateInputType
+    _sum?: OperasiSumAggregateInputType
+    _min?: OperasiMinAggregateInputType
+    _max?: OperasiMaxAggregateInputType
   }
 
-  export type Booking_operasiGroupByOutputType = {
+  export type OperasiGroupByOutputType = {
     no_rawat: string
+    tgl_operasi: Date
+    jenis_anasthesi: string | null
+    kategori: string | null
+    operator1: string
+    operator2: string | null
+    operator3: string | null
+    asisten_operator1: string | null
+    asisten_operator2: string | null
+    asisten_operator3: string | null
+    instrumen: string | null
+    dokter_anak: string | null
+    perawaat_resusitas: string | null
+    dokter_anestesi: string | null
+    asisten_anestesi: string | null
+    asisten_anestesi2: string | null
+    bidan: string | null
+    bidan2: string | null
+    bidan3: string | null
+    perawat_luar: string | null
+    omloop: string | null
+    omloop2: string | null
+    omloop3: string | null
+    omloop4: string | null
+    omloop5: string | null
+    dokter_pjanak: string | null
+    dokter_umum: string | null
     kode_paket: string
-    tanggal: Date
-    jam_mulai: Date
-    jam_selesai: Date
-    status: $Enums.StatusBookingOperasi
-    kd_dokter: string
-    kd_ruang_ok: string
-    _count: Booking_operasiCountAggregateOutputType | null
-    _min: Booking_operasiMinAggregateOutputType | null
-    _max: Booking_operasiMaxAggregateOutputType | null
+    biayaoperator1: number | null
+    biayaoperator2: number | null
+    biayaoperator3: number | null
+    biayaasisten_operator1: number | null
+    biayaasisten_operator2: number | null
+    biayaasisten_operator3: number | null
+    biayainstrumen: number | null
+    biayadokter_anak: number | null
+    biayaperawaat_resusitas: number | null
+    biayadokter_anestesi: number | null
+    biayaasisten_anestesi: number | null
+    biayaasisten_anestesi2: number | null
+    biayabidan: number | null
+    biayabidan2: number | null
+    biayabidan3: number | null
+    biayaperawat_luar: number | null
+    biayaalat: number | null
+    biayasewaok: number | null
+    akomodasi: number | null
+    bagian_rs: number | null
+    biaya_omloop: number | null
+    biaya_omloop2: number | null
+    biaya_omloop3: number | null
+    biaya_omloop4: number | null
+    biaya_omloop5: number | null
+    biayasarpras: number | null
+    biaya_dokter_pjanak: number | null
+    biaya_dokter_umum: number | null
+    status: string | null
+    _count: OperasiCountAggregateOutputType | null
+    _avg: OperasiAvgAggregateOutputType | null
+    _sum: OperasiSumAggregateOutputType | null
+    _min: OperasiMinAggregateOutputType | null
+    _max: OperasiMaxAggregateOutputType | null
   }
 
-  type GetBooking_operasiGroupByPayload<T extends booking_operasiGroupByArgs> = Prisma.PrismaPromise<
+  type GetOperasiGroupByPayload<T extends OperasiGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<Booking_operasiGroupByOutputType, T['by']> &
+      PickEnumerable<OperasiGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof Booking_operasiGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof OperasiGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], Booking_operasiGroupByOutputType[P]>
-            : GetScalarType<T[P], Booking_operasiGroupByOutputType[P]>
+              : GetScalarType<T[P], OperasiGroupByOutputType[P]>
+            : GetScalarType<T[P], OperasiGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type booking_operasiSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type OperasiSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     no_rawat?: boolean
+    tgl_operasi?: boolean
+    jenis_anasthesi?: boolean
+    kategori?: boolean
+    operator1?: boolean
+    operator2?: boolean
+    operator3?: boolean
+    asisten_operator1?: boolean
+    asisten_operator2?: boolean
+    asisten_operator3?: boolean
+    instrumen?: boolean
+    dokter_anak?: boolean
+    perawaat_resusitas?: boolean
+    dokter_anestesi?: boolean
+    asisten_anestesi?: boolean
+    asisten_anestesi2?: boolean
+    bidan?: boolean
+    bidan2?: boolean
+    bidan3?: boolean
+    perawat_luar?: boolean
+    omloop?: boolean
+    omloop2?: boolean
+    omloop3?: boolean
+    omloop4?: boolean
+    omloop5?: boolean
+    dokter_pjanak?: boolean
+    dokter_umum?: boolean
     kode_paket?: boolean
-    tanggal?: boolean
-    jam_mulai?: boolean
-    jam_selesai?: boolean
+    biayaoperator1?: boolean
+    biayaoperator2?: boolean
+    biayaoperator3?: boolean
+    biayaasisten_operator1?: boolean
+    biayaasisten_operator2?: boolean
+    biayaasisten_operator3?: boolean
+    biayainstrumen?: boolean
+    biayadokter_anak?: boolean
+    biayaperawaat_resusitas?: boolean
+    biayadokter_anestesi?: boolean
+    biayaasisten_anestesi?: boolean
+    biayaasisten_anestesi2?: boolean
+    biayabidan?: boolean
+    biayabidan2?: boolean
+    biayabidan3?: boolean
+    biayaperawat_luar?: boolean
+    biayaalat?: boolean
+    biayasewaok?: boolean
+    akomodasi?: boolean
+    bagian_rs?: boolean
+    biaya_omloop?: boolean
+    biaya_omloop2?: boolean
+    biaya_omloop3?: boolean
+    biaya_omloop4?: boolean
+    biaya_omloop5?: boolean
+    biayasarpras?: boolean
+    biaya_dokter_pjanak?: boolean
+    biaya_dokter_umum?: boolean
     status?: boolean
-    kd_dokter?: boolean
-    kd_ruang_ok?: boolean
-  }, ExtArgs["result"]["booking_operasi"]>
+  }, ExtArgs["result"]["operasi"]>
 
 
 
-  export type booking_operasiSelectScalar = {
+  export type OperasiSelectScalar = {
     no_rawat?: boolean
+    tgl_operasi?: boolean
+    jenis_anasthesi?: boolean
+    kategori?: boolean
+    operator1?: boolean
+    operator2?: boolean
+    operator3?: boolean
+    asisten_operator1?: boolean
+    asisten_operator2?: boolean
+    asisten_operator3?: boolean
+    instrumen?: boolean
+    dokter_anak?: boolean
+    perawaat_resusitas?: boolean
+    dokter_anestesi?: boolean
+    asisten_anestesi?: boolean
+    asisten_anestesi2?: boolean
+    bidan?: boolean
+    bidan2?: boolean
+    bidan3?: boolean
+    perawat_luar?: boolean
+    omloop?: boolean
+    omloop2?: boolean
+    omloop3?: boolean
+    omloop4?: boolean
+    omloop5?: boolean
+    dokter_pjanak?: boolean
+    dokter_umum?: boolean
     kode_paket?: boolean
-    tanggal?: boolean
-    jam_mulai?: boolean
-    jam_selesai?: boolean
+    biayaoperator1?: boolean
+    biayaoperator2?: boolean
+    biayaoperator3?: boolean
+    biayaasisten_operator1?: boolean
+    biayaasisten_operator2?: boolean
+    biayaasisten_operator3?: boolean
+    biayainstrumen?: boolean
+    biayadokter_anak?: boolean
+    biayaperawaat_resusitas?: boolean
+    biayadokter_anestesi?: boolean
+    biayaasisten_anestesi?: boolean
+    biayaasisten_anestesi2?: boolean
+    biayabidan?: boolean
+    biayabidan2?: boolean
+    biayabidan3?: boolean
+    biayaperawat_luar?: boolean
+    biayaalat?: boolean
+    biayasewaok?: boolean
+    akomodasi?: boolean
+    bagian_rs?: boolean
+    biaya_omloop?: boolean
+    biaya_omloop2?: boolean
+    biaya_omloop3?: boolean
+    biaya_omloop4?: boolean
+    biaya_omloop5?: boolean
+    biayasarpras?: boolean
+    biaya_dokter_pjanak?: boolean
+    biaya_dokter_umum?: boolean
     status?: boolean
-    kd_dokter?: boolean
-    kd_ruang_ok?: boolean
   }
 
-  export type booking_operasiOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"no_rawat" | "kode_paket" | "tanggal" | "jam_mulai" | "jam_selesai" | "status" | "kd_dokter" | "kd_ruang_ok", ExtArgs["result"]["booking_operasi"]>
+  export type OperasiOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"no_rawat" | "tgl_operasi" | "jenis_anasthesi" | "kategori" | "operator1" | "operator2" | "operator3" | "asisten_operator1" | "asisten_operator2" | "asisten_operator3" | "instrumen" | "dokter_anak" | "perawaat_resusitas" | "dokter_anestesi" | "asisten_anestesi" | "asisten_anestesi2" | "bidan" | "bidan2" | "bidan3" | "perawat_luar" | "omloop" | "omloop2" | "omloop3" | "omloop4" | "omloop5" | "dokter_pjanak" | "dokter_umum" | "kode_paket" | "biayaoperator1" | "biayaoperator2" | "biayaoperator3" | "biayaasisten_operator1" | "biayaasisten_operator2" | "biayaasisten_operator3" | "biayainstrumen" | "biayadokter_anak" | "biayaperawaat_resusitas" | "biayadokter_anestesi" | "biayaasisten_anestesi" | "biayaasisten_anestesi2" | "biayabidan" | "biayabidan2" | "biayabidan3" | "biayaperawat_luar" | "biayaalat" | "biayasewaok" | "akomodasi" | "bagian_rs" | "biaya_omloop" | "biaya_omloop2" | "biaya_omloop3" | "biaya_omloop4" | "biaya_omloop5" | "biayasarpras" | "biaya_dokter_pjanak" | "biaya_dokter_umum" | "status", ExtArgs["result"]["operasi"]>
 
-  export type $booking_operasiPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "booking_operasi"
+  export type $OperasiPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Operasi"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       no_rawat: string
+      tgl_operasi: Date
+      jenis_anasthesi: string | null
+      kategori: string | null
+      operator1: string
+      operator2: string | null
+      operator3: string | null
+      asisten_operator1: string | null
+      asisten_operator2: string | null
+      asisten_operator3: string | null
+      instrumen: string | null
+      dokter_anak: string | null
+      perawaat_resusitas: string | null
+      dokter_anestesi: string | null
+      asisten_anestesi: string | null
+      asisten_anestesi2: string | null
+      bidan: string | null
+      bidan2: string | null
+      bidan3: string | null
+      perawat_luar: string | null
+      omloop: string | null
+      omloop2: string | null
+      omloop3: string | null
+      omloop4: string | null
+      omloop5: string | null
+      dokter_pjanak: string | null
+      dokter_umum: string | null
       kode_paket: string
-      tanggal: Date
-      jam_mulai: Date
-      jam_selesai: Date
-      status: $Enums.StatusBookingOperasi
-      kd_dokter: string
-      kd_ruang_ok: string
-    }, ExtArgs["result"]["booking_operasi"]>
+      biayaoperator1: number | null
+      biayaoperator2: number | null
+      biayaoperator3: number | null
+      biayaasisten_operator1: number | null
+      biayaasisten_operator2: number | null
+      biayaasisten_operator3: number | null
+      biayainstrumen: number | null
+      biayadokter_anak: number | null
+      biayaperawaat_resusitas: number | null
+      biayadokter_anestesi: number | null
+      biayaasisten_anestesi: number | null
+      biayaasisten_anestesi2: number | null
+      biayabidan: number | null
+      biayabidan2: number | null
+      biayabidan3: number | null
+      biayaperawat_luar: number | null
+      biayaalat: number | null
+      biayasewaok: number | null
+      akomodasi: number | null
+      bagian_rs: number | null
+      biaya_omloop: number | null
+      biaya_omloop2: number | null
+      biaya_omloop3: number | null
+      biaya_omloop4: number | null
+      biaya_omloop5: number | null
+      biayasarpras: number | null
+      biaya_dokter_pjanak: number | null
+      biaya_dokter_umum: number | null
+      status: string | null
+    }, ExtArgs["result"]["operasi"]>
     composites: {}
   }
 
-  type booking_operasiGetPayload<S extends boolean | null | undefined | booking_operasiDefaultArgs> = $Result.GetResult<Prisma.$booking_operasiPayload, S>
+  type OperasiGetPayload<S extends boolean | null | undefined | OperasiDefaultArgs> = $Result.GetResult<Prisma.$OperasiPayload, S>
 
-  type booking_operasiCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<booking_operasiFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: Booking_operasiCountAggregateInputType | true
+  type OperasiCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OperasiFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OperasiCountAggregateInputType | true
     }
 
-  export interface booking_operasiDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['booking_operasi'], meta: { name: 'booking_operasi' } }
+  export interface OperasiDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Operasi'], meta: { name: 'Operasi' } }
     /**
-     * Find zero or one Booking_operasi that matches the filter.
-     * @param {booking_operasiFindUniqueArgs} args - Arguments to find a Booking_operasi
+     * Find zero or one Operasi that matches the filter.
+     * @param {OperasiFindUniqueArgs} args - Arguments to find a Operasi
      * @example
-     * // Get one Booking_operasi
-     * const booking_operasi = await prisma.booking_operasi.findUnique({
+     * // Get one Operasi
+     * const operasi = await prisma.operasi.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends booking_operasiFindUniqueArgs>(args: SelectSubset<T, booking_operasiFindUniqueArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends OperasiFindUniqueArgs>(args: SelectSubset<T, OperasiFindUniqueArgs<ExtArgs>>): Prisma__OperasiClient<$Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Booking_operasi that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Operasi that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {booking_operasiFindUniqueOrThrowArgs} args - Arguments to find a Booking_operasi
+     * @param {OperasiFindUniqueOrThrowArgs} args - Arguments to find a Operasi
      * @example
-     * // Get one Booking_operasi
-     * const booking_operasi = await prisma.booking_operasi.findUniqueOrThrow({
+     * // Get one Operasi
+     * const operasi = await prisma.operasi.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends booking_operasiFindUniqueOrThrowArgs>(args: SelectSubset<T, booking_operasiFindUniqueOrThrowArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends OperasiFindUniqueOrThrowArgs>(args: SelectSubset<T, OperasiFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OperasiClient<$Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Booking_operasi that matches the filter.
+     * Find the first Operasi that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {booking_operasiFindFirstArgs} args - Arguments to find a Booking_operasi
+     * @param {OperasiFindFirstArgs} args - Arguments to find a Operasi
      * @example
-     * // Get one Booking_operasi
-     * const booking_operasi = await prisma.booking_operasi.findFirst({
+     * // Get one Operasi
+     * const operasi = await prisma.operasi.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends booking_operasiFindFirstArgs>(args?: SelectSubset<T, booking_operasiFindFirstArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends OperasiFindFirstArgs>(args?: SelectSubset<T, OperasiFindFirstArgs<ExtArgs>>): Prisma__OperasiClient<$Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Booking_operasi that matches the filter or
+     * Find the first Operasi that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {booking_operasiFindFirstOrThrowArgs} args - Arguments to find a Booking_operasi
+     * @param {OperasiFindFirstOrThrowArgs} args - Arguments to find a Operasi
      * @example
-     * // Get one Booking_operasi
-     * const booking_operasi = await prisma.booking_operasi.findFirstOrThrow({
+     * // Get one Operasi
+     * const operasi = await prisma.operasi.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends booking_operasiFindFirstOrThrowArgs>(args?: SelectSubset<T, booking_operasiFindFirstOrThrowArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends OperasiFindFirstOrThrowArgs>(args?: SelectSubset<T, OperasiFindFirstOrThrowArgs<ExtArgs>>): Prisma__OperasiClient<$Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more Booking_operasis that matches the filter.
+     * Find zero or more Operasis that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {booking_operasiFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {OperasiFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all Booking_operasis
-     * const booking_operasis = await prisma.booking_operasi.findMany()
+     * // Get all Operasis
+     * const operasis = await prisma.operasi.findMany()
      * 
-     * // Get first 10 Booking_operasis
-     * const booking_operasis = await prisma.booking_operasi.findMany({ take: 10 })
+     * // Get first 10 Operasis
+     * const operasis = await prisma.operasi.findMany({ take: 10 })
      * 
      * // Only select the `no_rawat`
-     * const booking_operasiWithNo_rawatOnly = await prisma.booking_operasi.findMany({ select: { no_rawat: true } })
+     * const operasiWithNo_rawatOnly = await prisma.operasi.findMany({ select: { no_rawat: true } })
      * 
      */
-    findMany<T extends booking_operasiFindManyArgs>(args?: SelectSubset<T, booking_operasiFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends OperasiFindManyArgs>(args?: SelectSubset<T, OperasiFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a Booking_operasi.
-     * @param {booking_operasiCreateArgs} args - Arguments to create a Booking_operasi.
+     * Create a Operasi.
+     * @param {OperasiCreateArgs} args - Arguments to create a Operasi.
      * @example
-     * // Create one Booking_operasi
-     * const Booking_operasi = await prisma.booking_operasi.create({
+     * // Create one Operasi
+     * const Operasi = await prisma.operasi.create({
      *   data: {
-     *     // ... data to create a Booking_operasi
+     *     // ... data to create a Operasi
      *   }
      * })
      * 
      */
-    create<T extends booking_operasiCreateArgs>(args: SelectSubset<T, booking_operasiCreateArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends OperasiCreateArgs>(args: SelectSubset<T, OperasiCreateArgs<ExtArgs>>): Prisma__OperasiClient<$Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many Booking_operasis.
-     * @param {booking_operasiCreateManyArgs} args - Arguments to create many Booking_operasis.
+     * Create many Operasis.
+     * @param {OperasiCreateManyArgs} args - Arguments to create many Operasis.
      * @example
-     * // Create many Booking_operasis
-     * const booking_operasi = await prisma.booking_operasi.createMany({
+     * // Create many Operasis
+     * const operasi = await prisma.operasi.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends booking_operasiCreateManyArgs>(args?: SelectSubset<T, booking_operasiCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends OperasiCreateManyArgs>(args?: SelectSubset<T, OperasiCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Delete a Booking_operasi.
-     * @param {booking_operasiDeleteArgs} args - Arguments to delete one Booking_operasi.
+     * Delete a Operasi.
+     * @param {OperasiDeleteArgs} args - Arguments to delete one Operasi.
      * @example
-     * // Delete one Booking_operasi
-     * const Booking_operasi = await prisma.booking_operasi.delete({
+     * // Delete one Operasi
+     * const Operasi = await prisma.operasi.delete({
      *   where: {
-     *     // ... filter to delete one Booking_operasi
+     *     // ... filter to delete one Operasi
      *   }
      * })
      * 
      */
-    delete<T extends booking_operasiDeleteArgs>(args: SelectSubset<T, booking_operasiDeleteArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends OperasiDeleteArgs>(args: SelectSubset<T, OperasiDeleteArgs<ExtArgs>>): Prisma__OperasiClient<$Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one Booking_operasi.
-     * @param {booking_operasiUpdateArgs} args - Arguments to update one Booking_operasi.
+     * Update one Operasi.
+     * @param {OperasiUpdateArgs} args - Arguments to update one Operasi.
      * @example
-     * // Update one Booking_operasi
-     * const booking_operasi = await prisma.booking_operasi.update({
+     * // Update one Operasi
+     * const operasi = await prisma.operasi.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -8632,30 +10379,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends booking_operasiUpdateArgs>(args: SelectSubset<T, booking_operasiUpdateArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends OperasiUpdateArgs>(args: SelectSubset<T, OperasiUpdateArgs<ExtArgs>>): Prisma__OperasiClient<$Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more Booking_operasis.
-     * @param {booking_operasiDeleteManyArgs} args - Arguments to filter Booking_operasis to delete.
+     * Delete zero or more Operasis.
+     * @param {OperasiDeleteManyArgs} args - Arguments to filter Operasis to delete.
      * @example
-     * // Delete a few Booking_operasis
-     * const { count } = await prisma.booking_operasi.deleteMany({
+     * // Delete a few Operasis
+     * const { count } = await prisma.operasi.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends booking_operasiDeleteManyArgs>(args?: SelectSubset<T, booking_operasiDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends OperasiDeleteManyArgs>(args?: SelectSubset<T, OperasiDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Booking_operasis.
+     * Update zero or more Operasis.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {booking_operasiUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {OperasiUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many Booking_operasis
-     * const booking_operasi = await prisma.booking_operasi.updateMany({
+     * // Update many Operasis
+     * const operasi = await prisma.operasi.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -8665,56 +10412,56 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends booking_operasiUpdateManyArgs>(args: SelectSubset<T, booking_operasiUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends OperasiUpdateManyArgs>(args: SelectSubset<T, OperasiUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create or update one Booking_operasi.
-     * @param {booking_operasiUpsertArgs} args - Arguments to update or create a Booking_operasi.
+     * Create or update one Operasi.
+     * @param {OperasiUpsertArgs} args - Arguments to update or create a Operasi.
      * @example
-     * // Update or create a Booking_operasi
-     * const booking_operasi = await prisma.booking_operasi.upsert({
+     * // Update or create a Operasi
+     * const operasi = await prisma.operasi.upsert({
      *   create: {
-     *     // ... data to create a Booking_operasi
+     *     // ... data to create a Operasi
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the Booking_operasi we want to update
+     *     // ... the filter for the Operasi we want to update
      *   }
      * })
      */
-    upsert<T extends booking_operasiUpsertArgs>(args: SelectSubset<T, booking_operasiUpsertArgs<ExtArgs>>): Prisma__booking_operasiClient<$Result.GetResult<Prisma.$booking_operasiPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends OperasiUpsertArgs>(args: SelectSubset<T, OperasiUpsertArgs<ExtArgs>>): Prisma__OperasiClient<$Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of Booking_operasis.
+     * Count the number of Operasis.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {booking_operasiCountArgs} args - Arguments to filter Booking_operasis to count.
+     * @param {OperasiCountArgs} args - Arguments to filter Operasis to count.
      * @example
-     * // Count the number of Booking_operasis
-     * const count = await prisma.booking_operasi.count({
+     * // Count the number of Operasis
+     * const count = await prisma.operasi.count({
      *   where: {
-     *     // ... the filter for the Booking_operasis we want to count
+     *     // ... the filter for the Operasis we want to count
      *   }
      * })
     **/
-    count<T extends booking_operasiCountArgs>(
-      args?: Subset<T, booking_operasiCountArgs>,
+    count<T extends OperasiCountArgs>(
+      args?: Subset<T, OperasiCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], Booking_operasiCountAggregateOutputType>
+          : GetScalarType<T['select'], OperasiCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a Booking_operasi.
+     * Allows you to perform aggregations operations on a Operasi.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {Booking_operasiAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {OperasiAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -8734,13 +10481,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends Booking_operasiAggregateArgs>(args: Subset<T, Booking_operasiAggregateArgs>): Prisma.PrismaPromise<GetBooking_operasiAggregateType<T>>
+    aggregate<T extends OperasiAggregateArgs>(args: Subset<T, OperasiAggregateArgs>): Prisma.PrismaPromise<GetOperasiAggregateType<T>>
 
     /**
-     * Group by Booking_operasi.
+     * Group by Operasi.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {booking_operasiGroupByArgs} args - Group by arguments.
+     * @param {OperasiGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -8755,14 +10502,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends booking_operasiGroupByArgs,
+      T extends OperasiGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: booking_operasiGroupByArgs['orderBy'] }
-        : { orderBy?: booking_operasiGroupByArgs['orderBy'] },
+        ? { orderBy: OperasiGroupByArgs['orderBy'] }
+        : { orderBy?: OperasiGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -8811,20 +10558,20 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, booking_operasiGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBooking_operasiGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, OperasiGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOperasiGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the booking_operasi model
+   * Fields of the Operasi model
    */
-  readonly fields: booking_operasiFieldRefs;
+  readonly fields: OperasiFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for booking_operasi.
+   * The delegate class that acts as a "Promise-like" for Operasi.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__booking_operasiClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__OperasiClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -8852,340 +10599,389 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the booking_operasi model
+   * Fields of the Operasi model
    */
-  interface booking_operasiFieldRefs {
-    readonly no_rawat: FieldRef<"booking_operasi", 'String'>
-    readonly kode_paket: FieldRef<"booking_operasi", 'String'>
-    readonly tanggal: FieldRef<"booking_operasi", 'DateTime'>
-    readonly jam_mulai: FieldRef<"booking_operasi", 'DateTime'>
-    readonly jam_selesai: FieldRef<"booking_operasi", 'DateTime'>
-    readonly status: FieldRef<"booking_operasi", 'StatusBookingOperasi'>
-    readonly kd_dokter: FieldRef<"booking_operasi", 'String'>
-    readonly kd_ruang_ok: FieldRef<"booking_operasi", 'String'>
+  interface OperasiFieldRefs {
+    readonly no_rawat: FieldRef<"Operasi", 'String'>
+    readonly tgl_operasi: FieldRef<"Operasi", 'DateTime'>
+    readonly jenis_anasthesi: FieldRef<"Operasi", 'String'>
+    readonly kategori: FieldRef<"Operasi", 'String'>
+    readonly operator1: FieldRef<"Operasi", 'String'>
+    readonly operator2: FieldRef<"Operasi", 'String'>
+    readonly operator3: FieldRef<"Operasi", 'String'>
+    readonly asisten_operator1: FieldRef<"Operasi", 'String'>
+    readonly asisten_operator2: FieldRef<"Operasi", 'String'>
+    readonly asisten_operator3: FieldRef<"Operasi", 'String'>
+    readonly instrumen: FieldRef<"Operasi", 'String'>
+    readonly dokter_anak: FieldRef<"Operasi", 'String'>
+    readonly perawaat_resusitas: FieldRef<"Operasi", 'String'>
+    readonly dokter_anestesi: FieldRef<"Operasi", 'String'>
+    readonly asisten_anestesi: FieldRef<"Operasi", 'String'>
+    readonly asisten_anestesi2: FieldRef<"Operasi", 'String'>
+    readonly bidan: FieldRef<"Operasi", 'String'>
+    readonly bidan2: FieldRef<"Operasi", 'String'>
+    readonly bidan3: FieldRef<"Operasi", 'String'>
+    readonly perawat_luar: FieldRef<"Operasi", 'String'>
+    readonly omloop: FieldRef<"Operasi", 'String'>
+    readonly omloop2: FieldRef<"Operasi", 'String'>
+    readonly omloop3: FieldRef<"Operasi", 'String'>
+    readonly omloop4: FieldRef<"Operasi", 'String'>
+    readonly omloop5: FieldRef<"Operasi", 'String'>
+    readonly dokter_pjanak: FieldRef<"Operasi", 'String'>
+    readonly dokter_umum: FieldRef<"Operasi", 'String'>
+    readonly kode_paket: FieldRef<"Operasi", 'String'>
+    readonly biayaoperator1: FieldRef<"Operasi", 'Float'>
+    readonly biayaoperator2: FieldRef<"Operasi", 'Float'>
+    readonly biayaoperator3: FieldRef<"Operasi", 'Float'>
+    readonly biayaasisten_operator1: FieldRef<"Operasi", 'Float'>
+    readonly biayaasisten_operator2: FieldRef<"Operasi", 'Float'>
+    readonly biayaasisten_operator3: FieldRef<"Operasi", 'Float'>
+    readonly biayainstrumen: FieldRef<"Operasi", 'Float'>
+    readonly biayadokter_anak: FieldRef<"Operasi", 'Float'>
+    readonly biayaperawaat_resusitas: FieldRef<"Operasi", 'Float'>
+    readonly biayadokter_anestesi: FieldRef<"Operasi", 'Float'>
+    readonly biayaasisten_anestesi: FieldRef<"Operasi", 'Float'>
+    readonly biayaasisten_anestesi2: FieldRef<"Operasi", 'Float'>
+    readonly biayabidan: FieldRef<"Operasi", 'Float'>
+    readonly biayabidan2: FieldRef<"Operasi", 'Float'>
+    readonly biayabidan3: FieldRef<"Operasi", 'Float'>
+    readonly biayaperawat_luar: FieldRef<"Operasi", 'Float'>
+    readonly biayaalat: FieldRef<"Operasi", 'Float'>
+    readonly biayasewaok: FieldRef<"Operasi", 'Float'>
+    readonly akomodasi: FieldRef<"Operasi", 'Float'>
+    readonly bagian_rs: FieldRef<"Operasi", 'Float'>
+    readonly biaya_omloop: FieldRef<"Operasi", 'Float'>
+    readonly biaya_omloop2: FieldRef<"Operasi", 'Float'>
+    readonly biaya_omloop3: FieldRef<"Operasi", 'Float'>
+    readonly biaya_omloop4: FieldRef<"Operasi", 'Float'>
+    readonly biaya_omloop5: FieldRef<"Operasi", 'Float'>
+    readonly biayasarpras: FieldRef<"Operasi", 'Float'>
+    readonly biaya_dokter_pjanak: FieldRef<"Operasi", 'Float'>
+    readonly biaya_dokter_umum: FieldRef<"Operasi", 'Float'>
+    readonly status: FieldRef<"Operasi", 'String'>
   }
     
 
   // Custom InputTypes
   /**
-   * booking_operasi findUnique
+   * Operasi findUnique
    */
-  export type booking_operasiFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
     /**
-     * Filter, which booking_operasi to fetch.
+     * Filter, which Operasi to fetch.
      */
-    where: booking_operasiWhereUniqueInput
+    where: OperasiWhereUniqueInput
   }
 
   /**
-   * booking_operasi findUniqueOrThrow
+   * Operasi findUniqueOrThrow
    */
-  export type booking_operasiFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
     /**
-     * Filter, which booking_operasi to fetch.
+     * Filter, which Operasi to fetch.
      */
-    where: booking_operasiWhereUniqueInput
+    where: OperasiWhereUniqueInput
   }
 
   /**
-   * booking_operasi findFirst
+   * Operasi findFirst
    */
-  export type booking_operasiFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
     /**
-     * Filter, which booking_operasi to fetch.
+     * Filter, which Operasi to fetch.
      */
-    where?: booking_operasiWhereInput
+    where?: OperasiWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of booking_operasis to fetch.
+     * Determine the order of Operasis to fetch.
      */
-    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    orderBy?: OperasiOrderByWithRelationInput | OperasiOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for booking_operasis.
+     * Sets the position for searching for Operasis.
      */
-    cursor?: booking_operasiWhereUniqueInput
+    cursor?: OperasiWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` booking_operasis from the position of the cursor.
+     * Take `±n` Operasis from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` booking_operasis.
+     * Skip the first `n` Operasis.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of booking_operasis.
+     * Filter by unique combinations of Operasis.
      */
-    distinct?: Booking_operasiScalarFieldEnum | Booking_operasiScalarFieldEnum[]
+    distinct?: OperasiScalarFieldEnum | OperasiScalarFieldEnum[]
   }
 
   /**
-   * booking_operasi findFirstOrThrow
+   * Operasi findFirstOrThrow
    */
-  export type booking_operasiFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
     /**
-     * Filter, which booking_operasi to fetch.
+     * Filter, which Operasi to fetch.
      */
-    where?: booking_operasiWhereInput
+    where?: OperasiWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of booking_operasis to fetch.
+     * Determine the order of Operasis to fetch.
      */
-    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    orderBy?: OperasiOrderByWithRelationInput | OperasiOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for booking_operasis.
+     * Sets the position for searching for Operasis.
      */
-    cursor?: booking_operasiWhereUniqueInput
+    cursor?: OperasiWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` booking_operasis from the position of the cursor.
+     * Take `±n` Operasis from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` booking_operasis.
+     * Skip the first `n` Operasis.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of booking_operasis.
+     * Filter by unique combinations of Operasis.
      */
-    distinct?: Booking_operasiScalarFieldEnum | Booking_operasiScalarFieldEnum[]
+    distinct?: OperasiScalarFieldEnum | OperasiScalarFieldEnum[]
   }
 
   /**
-   * booking_operasi findMany
+   * Operasi findMany
    */
-  export type booking_operasiFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
     /**
-     * Filter, which booking_operasis to fetch.
+     * Filter, which Operasis to fetch.
      */
-    where?: booking_operasiWhereInput
+    where?: OperasiWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of booking_operasis to fetch.
+     * Determine the order of Operasis to fetch.
      */
-    orderBy?: booking_operasiOrderByWithRelationInput | booking_operasiOrderByWithRelationInput[]
+    orderBy?: OperasiOrderByWithRelationInput | OperasiOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing booking_operasis.
+     * Sets the position for listing Operasis.
      */
-    cursor?: booking_operasiWhereUniqueInput
+    cursor?: OperasiWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` booking_operasis from the position of the cursor.
+     * Take `±n` Operasis from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` booking_operasis.
+     * Skip the first `n` Operasis.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of booking_operasis.
+     * Filter by unique combinations of Operasis.
      */
-    distinct?: Booking_operasiScalarFieldEnum | Booking_operasiScalarFieldEnum[]
+    distinct?: OperasiScalarFieldEnum | OperasiScalarFieldEnum[]
   }
 
   /**
-   * booking_operasi create
+   * Operasi create
    */
-  export type booking_operasiCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
     /**
-     * The data needed to create a booking_operasi.
+     * The data needed to create a Operasi.
      */
-    data: XOR<booking_operasiCreateInput, booking_operasiUncheckedCreateInput>
+    data: XOR<OperasiCreateInput, OperasiUncheckedCreateInput>
   }
 
   /**
-   * booking_operasi createMany
+   * Operasi createMany
    */
-  export type booking_operasiCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many booking_operasis.
+     * The data used to create many Operasis.
      */
-    data: booking_operasiCreateManyInput | booking_operasiCreateManyInput[]
+    data: OperasiCreateManyInput | OperasiCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * booking_operasi update
+   * Operasi update
    */
-  export type booking_operasiUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
     /**
-     * The data needed to update a booking_operasi.
+     * The data needed to update a Operasi.
      */
-    data: XOR<booking_operasiUpdateInput, booking_operasiUncheckedUpdateInput>
+    data: XOR<OperasiUpdateInput, OperasiUncheckedUpdateInput>
     /**
-     * Choose, which booking_operasi to update.
+     * Choose, which Operasi to update.
      */
-    where: booking_operasiWhereUniqueInput
+    where: OperasiWhereUniqueInput
   }
 
   /**
-   * booking_operasi updateMany
+   * Operasi updateMany
    */
-  export type booking_operasiUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update booking_operasis.
+     * The data used to update Operasis.
      */
-    data: XOR<booking_operasiUpdateManyMutationInput, booking_operasiUncheckedUpdateManyInput>
+    data: XOR<OperasiUpdateManyMutationInput, OperasiUncheckedUpdateManyInput>
     /**
-     * Filter which booking_operasis to update
+     * Filter which Operasis to update
      */
-    where?: booking_operasiWhereInput
+    where?: OperasiWhereInput
     /**
-     * Limit how many booking_operasis to update.
+     * Limit how many Operasis to update.
      */
     limit?: number
   }
 
   /**
-   * booking_operasi upsert
+   * Operasi upsert
    */
-  export type booking_operasiUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
     /**
-     * The filter to search for the booking_operasi to update in case it exists.
+     * The filter to search for the Operasi to update in case it exists.
      */
-    where: booking_operasiWhereUniqueInput
+    where: OperasiWhereUniqueInput
     /**
-     * In case the booking_operasi found by the `where` argument doesn't exist, create a new booking_operasi with this data.
+     * In case the Operasi found by the `where` argument doesn't exist, create a new Operasi with this data.
      */
-    create: XOR<booking_operasiCreateInput, booking_operasiUncheckedCreateInput>
+    create: XOR<OperasiCreateInput, OperasiUncheckedCreateInput>
     /**
-     * In case the booking_operasi was found with the provided `where` argument, update it with this data.
+     * In case the Operasi was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<booking_operasiUpdateInput, booking_operasiUncheckedUpdateInput>
+    update: XOR<OperasiUpdateInput, OperasiUncheckedUpdateInput>
   }
 
   /**
-   * booking_operasi delete
+   * Operasi delete
    */
-  export type booking_operasiDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
     /**
-     * Filter which booking_operasi to delete.
+     * Filter which Operasi to delete.
      */
-    where: booking_operasiWhereUniqueInput
+    where: OperasiWhereUniqueInput
   }
 
   /**
-   * booking_operasi deleteMany
+   * Operasi deleteMany
    */
-  export type booking_operasiDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which booking_operasis to delete
+     * Filter which Operasis to delete
      */
-    where?: booking_operasiWhereInput
+    where?: OperasiWhereInput
     /**
-     * Limit how many booking_operasis to delete.
+     * Limit how many Operasis to delete.
      */
     limit?: number
   }
 
   /**
-   * booking_operasi without action
+   * Operasi without action
    */
-  export type booking_operasiDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OperasiDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the booking_operasi
+     * Select specific fields to fetch from the Operasi
      */
-    select?: booking_operasiSelect<ExtArgs> | null
+    select?: OperasiSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the booking_operasi
+     * Omit specific fields from the Operasi
      */
-    omit?: booking_operasiOmit<ExtArgs> | null
+    omit?: OperasiOmit<ExtArgs> | null
   }
 
 
@@ -14293,6 +16089,860 @@ export namespace Prisma {
 
 
   /**
+   * Model RuangOk
+   */
+
+  export type AggregateRuangOk = {
+    _count: RuangOkCountAggregateOutputType | null
+    _min: RuangOkMinAggregateOutputType | null
+    _max: RuangOkMaxAggregateOutputType | null
+  }
+
+  export type RuangOkMinAggregateOutputType = {
+    kd_ruang_ok: string | null
+    nm_ruang_ok: string | null
+  }
+
+  export type RuangOkMaxAggregateOutputType = {
+    kd_ruang_ok: string | null
+    nm_ruang_ok: string | null
+  }
+
+  export type RuangOkCountAggregateOutputType = {
+    kd_ruang_ok: number
+    nm_ruang_ok: number
+    _all: number
+  }
+
+
+  export type RuangOkMinAggregateInputType = {
+    kd_ruang_ok?: true
+    nm_ruang_ok?: true
+  }
+
+  export type RuangOkMaxAggregateInputType = {
+    kd_ruang_ok?: true
+    nm_ruang_ok?: true
+  }
+
+  export type RuangOkCountAggregateInputType = {
+    kd_ruang_ok?: true
+    nm_ruang_ok?: true
+    _all?: true
+  }
+
+  export type RuangOkAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RuangOk to aggregate.
+     */
+    where?: RuangOkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RuangOks to fetch.
+     */
+    orderBy?: RuangOkOrderByWithRelationInput | RuangOkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RuangOkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RuangOks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RuangOks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RuangOks
+    **/
+    _count?: true | RuangOkCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RuangOkMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RuangOkMaxAggregateInputType
+  }
+
+  export type GetRuangOkAggregateType<T extends RuangOkAggregateArgs> = {
+        [P in keyof T & keyof AggregateRuangOk]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRuangOk[P]>
+      : GetScalarType<T[P], AggregateRuangOk[P]>
+  }
+
+
+
+
+  export type RuangOkGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RuangOkWhereInput
+    orderBy?: RuangOkOrderByWithAggregationInput | RuangOkOrderByWithAggregationInput[]
+    by: RuangOkScalarFieldEnum[] | RuangOkScalarFieldEnum
+    having?: RuangOkScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RuangOkCountAggregateInputType | true
+    _min?: RuangOkMinAggregateInputType
+    _max?: RuangOkMaxAggregateInputType
+  }
+
+  export type RuangOkGroupByOutputType = {
+    kd_ruang_ok: string
+    nm_ruang_ok: string
+    _count: RuangOkCountAggregateOutputType | null
+    _min: RuangOkMinAggregateOutputType | null
+    _max: RuangOkMaxAggregateOutputType | null
+  }
+
+  type GetRuangOkGroupByPayload<T extends RuangOkGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RuangOkGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RuangOkGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RuangOkGroupByOutputType[P]>
+            : GetScalarType<T[P], RuangOkGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RuangOkSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    kd_ruang_ok?: boolean
+    nm_ruang_ok?: boolean
+  }, ExtArgs["result"]["ruangOk"]>
+
+
+
+  export type RuangOkSelectScalar = {
+    kd_ruang_ok?: boolean
+    nm_ruang_ok?: boolean
+  }
+
+  export type RuangOkOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"kd_ruang_ok" | "nm_ruang_ok", ExtArgs["result"]["ruangOk"]>
+
+  export type $RuangOkPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RuangOk"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      kd_ruang_ok: string
+      nm_ruang_ok: string
+    }, ExtArgs["result"]["ruangOk"]>
+    composites: {}
+  }
+
+  type RuangOkGetPayload<S extends boolean | null | undefined | RuangOkDefaultArgs> = $Result.GetResult<Prisma.$RuangOkPayload, S>
+
+  type RuangOkCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RuangOkFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RuangOkCountAggregateInputType | true
+    }
+
+  export interface RuangOkDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RuangOk'], meta: { name: 'RuangOk' } }
+    /**
+     * Find zero or one RuangOk that matches the filter.
+     * @param {RuangOkFindUniqueArgs} args - Arguments to find a RuangOk
+     * @example
+     * // Get one RuangOk
+     * const ruangOk = await prisma.ruangOk.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RuangOkFindUniqueArgs>(args: SelectSubset<T, RuangOkFindUniqueArgs<ExtArgs>>): Prisma__RuangOkClient<$Result.GetResult<Prisma.$RuangOkPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RuangOk that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RuangOkFindUniqueOrThrowArgs} args - Arguments to find a RuangOk
+     * @example
+     * // Get one RuangOk
+     * const ruangOk = await prisma.ruangOk.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RuangOkFindUniqueOrThrowArgs>(args: SelectSubset<T, RuangOkFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RuangOkClient<$Result.GetResult<Prisma.$RuangOkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RuangOk that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuangOkFindFirstArgs} args - Arguments to find a RuangOk
+     * @example
+     * // Get one RuangOk
+     * const ruangOk = await prisma.ruangOk.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RuangOkFindFirstArgs>(args?: SelectSubset<T, RuangOkFindFirstArgs<ExtArgs>>): Prisma__RuangOkClient<$Result.GetResult<Prisma.$RuangOkPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RuangOk that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuangOkFindFirstOrThrowArgs} args - Arguments to find a RuangOk
+     * @example
+     * // Get one RuangOk
+     * const ruangOk = await prisma.ruangOk.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RuangOkFindFirstOrThrowArgs>(args?: SelectSubset<T, RuangOkFindFirstOrThrowArgs<ExtArgs>>): Prisma__RuangOkClient<$Result.GetResult<Prisma.$RuangOkPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RuangOks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuangOkFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RuangOks
+     * const ruangOks = await prisma.ruangOk.findMany()
+     * 
+     * // Get first 10 RuangOks
+     * const ruangOks = await prisma.ruangOk.findMany({ take: 10 })
+     * 
+     * // Only select the `kd_ruang_ok`
+     * const ruangOkWithKd_ruang_okOnly = await prisma.ruangOk.findMany({ select: { kd_ruang_ok: true } })
+     * 
+     */
+    findMany<T extends RuangOkFindManyArgs>(args?: SelectSubset<T, RuangOkFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RuangOkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RuangOk.
+     * @param {RuangOkCreateArgs} args - Arguments to create a RuangOk.
+     * @example
+     * // Create one RuangOk
+     * const RuangOk = await prisma.ruangOk.create({
+     *   data: {
+     *     // ... data to create a RuangOk
+     *   }
+     * })
+     * 
+     */
+    create<T extends RuangOkCreateArgs>(args: SelectSubset<T, RuangOkCreateArgs<ExtArgs>>): Prisma__RuangOkClient<$Result.GetResult<Prisma.$RuangOkPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RuangOks.
+     * @param {RuangOkCreateManyArgs} args - Arguments to create many RuangOks.
+     * @example
+     * // Create many RuangOks
+     * const ruangOk = await prisma.ruangOk.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RuangOkCreateManyArgs>(args?: SelectSubset<T, RuangOkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a RuangOk.
+     * @param {RuangOkDeleteArgs} args - Arguments to delete one RuangOk.
+     * @example
+     * // Delete one RuangOk
+     * const RuangOk = await prisma.ruangOk.delete({
+     *   where: {
+     *     // ... filter to delete one RuangOk
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RuangOkDeleteArgs>(args: SelectSubset<T, RuangOkDeleteArgs<ExtArgs>>): Prisma__RuangOkClient<$Result.GetResult<Prisma.$RuangOkPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RuangOk.
+     * @param {RuangOkUpdateArgs} args - Arguments to update one RuangOk.
+     * @example
+     * // Update one RuangOk
+     * const ruangOk = await prisma.ruangOk.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RuangOkUpdateArgs>(args: SelectSubset<T, RuangOkUpdateArgs<ExtArgs>>): Prisma__RuangOkClient<$Result.GetResult<Prisma.$RuangOkPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RuangOks.
+     * @param {RuangOkDeleteManyArgs} args - Arguments to filter RuangOks to delete.
+     * @example
+     * // Delete a few RuangOks
+     * const { count } = await prisma.ruangOk.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RuangOkDeleteManyArgs>(args?: SelectSubset<T, RuangOkDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RuangOks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuangOkUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RuangOks
+     * const ruangOk = await prisma.ruangOk.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RuangOkUpdateManyArgs>(args: SelectSubset<T, RuangOkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one RuangOk.
+     * @param {RuangOkUpsertArgs} args - Arguments to update or create a RuangOk.
+     * @example
+     * // Update or create a RuangOk
+     * const ruangOk = await prisma.ruangOk.upsert({
+     *   create: {
+     *     // ... data to create a RuangOk
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RuangOk we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RuangOkUpsertArgs>(args: SelectSubset<T, RuangOkUpsertArgs<ExtArgs>>): Prisma__RuangOkClient<$Result.GetResult<Prisma.$RuangOkPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RuangOks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuangOkCountArgs} args - Arguments to filter RuangOks to count.
+     * @example
+     * // Count the number of RuangOks
+     * const count = await prisma.ruangOk.count({
+     *   where: {
+     *     // ... the filter for the RuangOks we want to count
+     *   }
+     * })
+    **/
+    count<T extends RuangOkCountArgs>(
+      args?: Subset<T, RuangOkCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RuangOkCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RuangOk.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuangOkAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RuangOkAggregateArgs>(args: Subset<T, RuangOkAggregateArgs>): Prisma.PrismaPromise<GetRuangOkAggregateType<T>>
+
+    /**
+     * Group by RuangOk.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RuangOkGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RuangOkGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RuangOkGroupByArgs['orderBy'] }
+        : { orderBy?: RuangOkGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RuangOkGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRuangOkGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RuangOk model
+   */
+  readonly fields: RuangOkFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RuangOk.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RuangOkClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RuangOk model
+   */
+  interface RuangOkFieldRefs {
+    readonly kd_ruang_ok: FieldRef<"RuangOk", 'String'>
+    readonly nm_ruang_ok: FieldRef<"RuangOk", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RuangOk findUnique
+   */
+  export type RuangOkFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+    /**
+     * Filter, which RuangOk to fetch.
+     */
+    where: RuangOkWhereUniqueInput
+  }
+
+  /**
+   * RuangOk findUniqueOrThrow
+   */
+  export type RuangOkFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+    /**
+     * Filter, which RuangOk to fetch.
+     */
+    where: RuangOkWhereUniqueInput
+  }
+
+  /**
+   * RuangOk findFirst
+   */
+  export type RuangOkFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+    /**
+     * Filter, which RuangOk to fetch.
+     */
+    where?: RuangOkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RuangOks to fetch.
+     */
+    orderBy?: RuangOkOrderByWithRelationInput | RuangOkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RuangOks.
+     */
+    cursor?: RuangOkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RuangOks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RuangOks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RuangOks.
+     */
+    distinct?: RuangOkScalarFieldEnum | RuangOkScalarFieldEnum[]
+  }
+
+  /**
+   * RuangOk findFirstOrThrow
+   */
+  export type RuangOkFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+    /**
+     * Filter, which RuangOk to fetch.
+     */
+    where?: RuangOkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RuangOks to fetch.
+     */
+    orderBy?: RuangOkOrderByWithRelationInput | RuangOkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RuangOks.
+     */
+    cursor?: RuangOkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RuangOks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RuangOks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RuangOks.
+     */
+    distinct?: RuangOkScalarFieldEnum | RuangOkScalarFieldEnum[]
+  }
+
+  /**
+   * RuangOk findMany
+   */
+  export type RuangOkFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+    /**
+     * Filter, which RuangOks to fetch.
+     */
+    where?: RuangOkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RuangOks to fetch.
+     */
+    orderBy?: RuangOkOrderByWithRelationInput | RuangOkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RuangOks.
+     */
+    cursor?: RuangOkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RuangOks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RuangOks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RuangOks.
+     */
+    distinct?: RuangOkScalarFieldEnum | RuangOkScalarFieldEnum[]
+  }
+
+  /**
+   * RuangOk create
+   */
+  export type RuangOkCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+    /**
+     * The data needed to create a RuangOk.
+     */
+    data: XOR<RuangOkCreateInput, RuangOkUncheckedCreateInput>
+  }
+
+  /**
+   * RuangOk createMany
+   */
+  export type RuangOkCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RuangOks.
+     */
+    data: RuangOkCreateManyInput | RuangOkCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RuangOk update
+   */
+  export type RuangOkUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+    /**
+     * The data needed to update a RuangOk.
+     */
+    data: XOR<RuangOkUpdateInput, RuangOkUncheckedUpdateInput>
+    /**
+     * Choose, which RuangOk to update.
+     */
+    where: RuangOkWhereUniqueInput
+  }
+
+  /**
+   * RuangOk updateMany
+   */
+  export type RuangOkUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RuangOks.
+     */
+    data: XOR<RuangOkUpdateManyMutationInput, RuangOkUncheckedUpdateManyInput>
+    /**
+     * Filter which RuangOks to update
+     */
+    where?: RuangOkWhereInput
+    /**
+     * Limit how many RuangOks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RuangOk upsert
+   */
+  export type RuangOkUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+    /**
+     * The filter to search for the RuangOk to update in case it exists.
+     */
+    where: RuangOkWhereUniqueInput
+    /**
+     * In case the RuangOk found by the `where` argument doesn't exist, create a new RuangOk with this data.
+     */
+    create: XOR<RuangOkCreateInput, RuangOkUncheckedCreateInput>
+    /**
+     * In case the RuangOk was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RuangOkUpdateInput, RuangOkUncheckedUpdateInput>
+  }
+
+  /**
+   * RuangOk delete
+   */
+  export type RuangOkDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+    /**
+     * Filter which RuangOk to delete.
+     */
+    where: RuangOkWhereUniqueInput
+  }
+
+  /**
+   * RuangOk deleteMany
+   */
+  export type RuangOkDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RuangOks to delete
+     */
+    where?: RuangOkWhereInput
+    /**
+     * Limit how many RuangOks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RuangOk without action
+   */
+  export type RuangOkDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RuangOk
+     */
+    select?: RuangOkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RuangOk
+     */
+    omit?: RuangOkOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model TelaahFarmasi
    */
 
@@ -15391,6 +18041,20 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+  export const Booking_operasiScalarFieldEnum: {
+    no_rawat: 'no_rawat',
+    kode_paket: 'kode_paket',
+    tanggal: 'tanggal',
+    jam_mulai: 'jam_mulai',
+    jam_selesai: 'jam_selesai',
+    status: 'status',
+    kd_dokter: 'kd_dokter',
+    kd_ruang_ok: 'kd_ruang_ok'
+  };
+
+  export type Booking_operasiScalarFieldEnum = (typeof Booking_operasiScalarFieldEnum)[keyof typeof Booking_operasiScalarFieldEnum]
+
+
   export const DatabarangScalarFieldEnum: {
     kode_brng: 'kode_brng',
     nama_brng: 'nama_brng',
@@ -15495,18 +18159,67 @@ export namespace Prisma {
   export type KamarScalarFieldEnum = (typeof KamarScalarFieldEnum)[keyof typeof KamarScalarFieldEnum]
 
 
-  export const Booking_operasiScalarFieldEnum: {
+  export const OperasiScalarFieldEnum: {
     no_rawat: 'no_rawat',
+    tgl_operasi: 'tgl_operasi',
+    jenis_anasthesi: 'jenis_anasthesi',
+    kategori: 'kategori',
+    operator1: 'operator1',
+    operator2: 'operator2',
+    operator3: 'operator3',
+    asisten_operator1: 'asisten_operator1',
+    asisten_operator2: 'asisten_operator2',
+    asisten_operator3: 'asisten_operator3',
+    instrumen: 'instrumen',
+    dokter_anak: 'dokter_anak',
+    perawaat_resusitas: 'perawaat_resusitas',
+    dokter_anestesi: 'dokter_anestesi',
+    asisten_anestesi: 'asisten_anestesi',
+    asisten_anestesi2: 'asisten_anestesi2',
+    bidan: 'bidan',
+    bidan2: 'bidan2',
+    bidan3: 'bidan3',
+    perawat_luar: 'perawat_luar',
+    omloop: 'omloop',
+    omloop2: 'omloop2',
+    omloop3: 'omloop3',
+    omloop4: 'omloop4',
+    omloop5: 'omloop5',
+    dokter_pjanak: 'dokter_pjanak',
+    dokter_umum: 'dokter_umum',
     kode_paket: 'kode_paket',
-    tanggal: 'tanggal',
-    jam_mulai: 'jam_mulai',
-    jam_selesai: 'jam_selesai',
-    status: 'status',
-    kd_dokter: 'kd_dokter',
-    kd_ruang_ok: 'kd_ruang_ok'
+    biayaoperator1: 'biayaoperator1',
+    biayaoperator2: 'biayaoperator2',
+    biayaoperator3: 'biayaoperator3',
+    biayaasisten_operator1: 'biayaasisten_operator1',
+    biayaasisten_operator2: 'biayaasisten_operator2',
+    biayaasisten_operator3: 'biayaasisten_operator3',
+    biayainstrumen: 'biayainstrumen',
+    biayadokter_anak: 'biayadokter_anak',
+    biayaperawaat_resusitas: 'biayaperawaat_resusitas',
+    biayadokter_anestesi: 'biayadokter_anestesi',
+    biayaasisten_anestesi: 'biayaasisten_anestesi',
+    biayaasisten_anestesi2: 'biayaasisten_anestesi2',
+    biayabidan: 'biayabidan',
+    biayabidan2: 'biayabidan2',
+    biayabidan3: 'biayabidan3',
+    biayaperawat_luar: 'biayaperawat_luar',
+    biayaalat: 'biayaalat',
+    biayasewaok: 'biayasewaok',
+    akomodasi: 'akomodasi',
+    bagian_rs: 'bagian_rs',
+    biaya_omloop: 'biaya_omloop',
+    biaya_omloop2: 'biaya_omloop2',
+    biaya_omloop3: 'biaya_omloop3',
+    biaya_omloop4: 'biaya_omloop4',
+    biaya_omloop5: 'biaya_omloop5',
+    biayasarpras: 'biayasarpras',
+    biaya_dokter_pjanak: 'biaya_dokter_pjanak',
+    biaya_dokter_umum: 'biaya_dokter_umum',
+    status: 'status'
   };
 
-  export type Booking_operasiScalarFieldEnum = (typeof Booking_operasiScalarFieldEnum)[keyof typeof Booking_operasiScalarFieldEnum]
+  export type OperasiScalarFieldEnum = (typeof OperasiScalarFieldEnum)[keyof typeof OperasiScalarFieldEnum]
 
 
   export const PeriksaLabScalarFieldEnum: {
@@ -15603,6 +18316,14 @@ export namespace Prisma {
   export type ResepObatScalarFieldEnum = (typeof ResepObatScalarFieldEnum)[keyof typeof ResepObatScalarFieldEnum]
 
 
+  export const RuangOkScalarFieldEnum: {
+    kd_ruang_ok: 'kd_ruang_ok',
+    nm_ruang_ok: 'nm_ruang_ok'
+  };
+
+  export type RuangOkScalarFieldEnum = (typeof RuangOkScalarFieldEnum)[keyof typeof RuangOkScalarFieldEnum]
+
+
   export const TelaahFarmasiScalarFieldEnum: {
     no_resep: 'no_resep',
     resep_identifikasi_pasien: 'resep_identifikasi_pasien',
@@ -15638,6 +18359,16 @@ export namespace Prisma {
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const booking_operasiOrderByRelevanceFieldEnum: {
+    no_rawat: 'no_rawat',
+    kode_paket: 'kode_paket',
+    kd_dokter: 'kd_dokter',
+    kd_ruang_ok: 'kd_ruang_ok'
+  };
+
+  export type booking_operasiOrderByRelevanceFieldEnum = (typeof booking_operasiOrderByRelevanceFieldEnum)[keyof typeof booking_operasiOrderByRelevanceFieldEnum]
 
 
   export const databarangOrderByRelevanceFieldEnum: {
@@ -15710,22 +18441,46 @@ export namespace Prisma {
   export type KamarOrderByRelevanceFieldEnum = (typeof KamarOrderByRelevanceFieldEnum)[keyof typeof KamarOrderByRelevanceFieldEnum]
 
 
-  export const booking_operasiOrderByRelevanceFieldEnum: {
-    no_rawat: 'no_rawat',
-    kode_paket: 'kode_paket',
-    kd_dokter: 'kd_dokter',
-    kd_ruang_ok: 'kd_ruang_ok'
-  };
-
-  export type booking_operasiOrderByRelevanceFieldEnum = (typeof booking_operasiOrderByRelevanceFieldEnum)[keyof typeof booking_operasiOrderByRelevanceFieldEnum]
-
-
   export const NullsOrder: {
     first: 'first',
     last: 'last'
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const OperasiOrderByRelevanceFieldEnum: {
+    no_rawat: 'no_rawat',
+    jenis_anasthesi: 'jenis_anasthesi',
+    kategori: 'kategori',
+    operator1: 'operator1',
+    operator2: 'operator2',
+    operator3: 'operator3',
+    asisten_operator1: 'asisten_operator1',
+    asisten_operator2: 'asisten_operator2',
+    asisten_operator3: 'asisten_operator3',
+    instrumen: 'instrumen',
+    dokter_anak: 'dokter_anak',
+    perawaat_resusitas: 'perawaat_resusitas',
+    dokter_anestesi: 'dokter_anestesi',
+    asisten_anestesi: 'asisten_anestesi',
+    asisten_anestesi2: 'asisten_anestesi2',
+    bidan: 'bidan',
+    bidan2: 'bidan2',
+    bidan3: 'bidan3',
+    perawat_luar: 'perawat_luar',
+    omloop: 'omloop',
+    omloop2: 'omloop2',
+    omloop3: 'omloop3',
+    omloop4: 'omloop4',
+    omloop5: 'omloop5',
+    dokter_pjanak: 'dokter_pjanak',
+    dokter_umum: 'dokter_umum',
+    kode_paket: 'kode_paket',
+    status: 'status'
+  };
+
+  export type OperasiOrderByRelevanceFieldEnum = (typeof OperasiOrderByRelevanceFieldEnum)[keyof typeof OperasiOrderByRelevanceFieldEnum]
 
 
   export const PeriksaLabOrderByRelevanceFieldEnum: {
@@ -15785,6 +18540,14 @@ export namespace Prisma {
   export type ResepObatOrderByRelevanceFieldEnum = (typeof ResepObatOrderByRelevanceFieldEnum)[keyof typeof ResepObatOrderByRelevanceFieldEnum]
 
 
+  export const RuangOkOrderByRelevanceFieldEnum: {
+    kd_ruang_ok: 'kd_ruang_ok',
+    nm_ruang_ok: 'nm_ruang_ok'
+  };
+
+  export type RuangOkOrderByRelevanceFieldEnum = (typeof RuangOkOrderByRelevanceFieldEnum)[keyof typeof RuangOkOrderByRelevanceFieldEnum]
+
+
   export const TelaahFarmasiOrderByRelevanceFieldEnum: {
     no_resep: 'no_resep',
     resep_ket_identifikasi_pasien: 'resep_ket_identifikasi_pasien',
@@ -15814,16 +18577,23 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Float'
+   * Reference to a field of type 'DateTime'
    */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
     
 
 
   /**
-   * Reference to a field of type 'DateTime'
+   * Reference to a field of type 'StatusBookingOperasi'
    */
-  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+  export type EnumStatusBookingOperasiFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusBookingOperasi'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
 
 
@@ -15901,13 +18671,6 @@ export namespace Prisma {
    * Reference to a field of type 'StatusData'
    */
   export type EnumStatusDataFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusData'>
-    
-
-
-  /**
-   * Reference to a field of type 'StatusBookingOperasi'
-   */
-  export type EnumStatusBookingOperasiFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusBookingOperasi'>
     
 
 
@@ -16011,6 +18774,75 @@ export namespace Prisma {
    * Deep Input Types
    */
 
+
+  export type booking_operasiWhereInput = {
+    AND?: booking_operasiWhereInput | booking_operasiWhereInput[]
+    OR?: booking_operasiWhereInput[]
+    NOT?: booking_operasiWhereInput | booking_operasiWhereInput[]
+    no_rawat?: StringFilter<"booking_operasi"> | string
+    kode_paket?: StringFilter<"booking_operasi"> | string
+    tanggal?: DateTimeFilter<"booking_operasi"> | Date | string
+    jam_mulai?: DateTimeFilter<"booking_operasi"> | Date | string
+    jam_selesai?: DateTimeFilter<"booking_operasi"> | Date | string
+    status?: EnumStatusBookingOperasiFilter<"booking_operasi"> | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFilter<"booking_operasi"> | string
+    kd_ruang_ok?: StringFilter<"booking_operasi"> | string
+  }
+
+  export type booking_operasiOrderByWithRelationInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+    _relevance?: booking_operasiOrderByRelevanceInput
+  }
+
+  export type booking_operasiWhereUniqueInput = Prisma.AtLeast<{
+    no_rawat_kode_paket_tanggal_jam_mulai?: booking_operasiNo_rawatKode_paketTanggalJam_mulaiCompoundUniqueInput
+    AND?: booking_operasiWhereInput | booking_operasiWhereInput[]
+    OR?: booking_operasiWhereInput[]
+    NOT?: booking_operasiWhereInput | booking_operasiWhereInput[]
+    no_rawat?: StringFilter<"booking_operasi"> | string
+    kode_paket?: StringFilter<"booking_operasi"> | string
+    tanggal?: DateTimeFilter<"booking_operasi"> | Date | string
+    jam_mulai?: DateTimeFilter<"booking_operasi"> | Date | string
+    jam_selesai?: DateTimeFilter<"booking_operasi"> | Date | string
+    status?: EnumStatusBookingOperasiFilter<"booking_operasi"> | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFilter<"booking_operasi"> | string
+    kd_ruang_ok?: StringFilter<"booking_operasi"> | string
+  }, "no_rawat_kode_paket_tanggal_jam_mulai">
+
+  export type booking_operasiOrderByWithAggregationInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+    _count?: booking_operasiCountOrderByAggregateInput
+    _max?: booking_operasiMaxOrderByAggregateInput
+    _min?: booking_operasiMinOrderByAggregateInput
+  }
+
+  export type booking_operasiScalarWhereWithAggregatesInput = {
+    AND?: booking_operasiScalarWhereWithAggregatesInput | booking_operasiScalarWhereWithAggregatesInput[]
+    OR?: booking_operasiScalarWhereWithAggregatesInput[]
+    NOT?: booking_operasiScalarWhereWithAggregatesInput | booking_operasiScalarWhereWithAggregatesInput[]
+    no_rawat?: StringWithAggregatesFilter<"booking_operasi"> | string
+    kode_paket?: StringWithAggregatesFilter<"booking_operasi"> | string
+    tanggal?: DateTimeWithAggregatesFilter<"booking_operasi"> | Date | string
+    jam_mulai?: DateTimeWithAggregatesFilter<"booking_operasi"> | Date | string
+    jam_selesai?: DateTimeWithAggregatesFilter<"booking_operasi"> | Date | string
+    status?: EnumStatusBookingOperasiWithAggregatesFilter<"booking_operasi"> | $Enums.StatusBookingOperasi
+    kd_dokter?: StringWithAggregatesFilter<"booking_operasi"> | string
+    kd_ruang_ok?: StringWithAggregatesFilter<"booking_operasi"> | string
+  }
 
   export type databarangWhereInput = {
     AND?: databarangWhereInput | databarangWhereInput[]
@@ -16536,73 +19368,320 @@ export namespace Prisma {
     statusData?: EnumStatusDataWithAggregatesFilter<"Kamar"> | $Enums.StatusData
   }
 
-  export type booking_operasiWhereInput = {
-    AND?: booking_operasiWhereInput | booking_operasiWhereInput[]
-    OR?: booking_operasiWhereInput[]
-    NOT?: booking_operasiWhereInput | booking_operasiWhereInput[]
-    no_rawat?: StringFilter<"booking_operasi"> | string
-    kode_paket?: StringFilter<"booking_operasi"> | string
-    tanggal?: DateTimeFilter<"booking_operasi"> | Date | string
-    jam_mulai?: DateTimeFilter<"booking_operasi"> | Date | string
-    jam_selesai?: DateTimeFilter<"booking_operasi"> | Date | string
-    status?: EnumStatusBookingOperasiFilter<"booking_operasi"> | $Enums.StatusBookingOperasi
-    kd_dokter?: StringFilter<"booking_operasi"> | string
-    kd_ruang_ok?: StringFilter<"booking_operasi"> | string
+  export type OperasiWhereInput = {
+    AND?: OperasiWhereInput | OperasiWhereInput[]
+    OR?: OperasiWhereInput[]
+    NOT?: OperasiWhereInput | OperasiWhereInput[]
+    no_rawat?: StringFilter<"Operasi"> | string
+    tgl_operasi?: DateTimeFilter<"Operasi"> | Date | string
+    jenis_anasthesi?: StringNullableFilter<"Operasi"> | string | null
+    kategori?: StringNullableFilter<"Operasi"> | string | null
+    operator1?: StringFilter<"Operasi"> | string
+    operator2?: StringNullableFilter<"Operasi"> | string | null
+    operator3?: StringNullableFilter<"Operasi"> | string | null
+    asisten_operator1?: StringNullableFilter<"Operasi"> | string | null
+    asisten_operator2?: StringNullableFilter<"Operasi"> | string | null
+    asisten_operator3?: StringNullableFilter<"Operasi"> | string | null
+    instrumen?: StringNullableFilter<"Operasi"> | string | null
+    dokter_anak?: StringNullableFilter<"Operasi"> | string | null
+    perawaat_resusitas?: StringNullableFilter<"Operasi"> | string | null
+    dokter_anestesi?: StringNullableFilter<"Operasi"> | string | null
+    asisten_anestesi?: StringNullableFilter<"Operasi"> | string | null
+    asisten_anestesi2?: StringNullableFilter<"Operasi"> | string | null
+    bidan?: StringNullableFilter<"Operasi"> | string | null
+    bidan2?: StringNullableFilter<"Operasi"> | string | null
+    bidan3?: StringNullableFilter<"Operasi"> | string | null
+    perawat_luar?: StringNullableFilter<"Operasi"> | string | null
+    omloop?: StringNullableFilter<"Operasi"> | string | null
+    omloop2?: StringNullableFilter<"Operasi"> | string | null
+    omloop3?: StringNullableFilter<"Operasi"> | string | null
+    omloop4?: StringNullableFilter<"Operasi"> | string | null
+    omloop5?: StringNullableFilter<"Operasi"> | string | null
+    dokter_pjanak?: StringNullableFilter<"Operasi"> | string | null
+    dokter_umum?: StringNullableFilter<"Operasi"> | string | null
+    kode_paket?: StringFilter<"Operasi"> | string
+    biayaoperator1?: FloatNullableFilter<"Operasi"> | number | null
+    biayaoperator2?: FloatNullableFilter<"Operasi"> | number | null
+    biayaoperator3?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_operator1?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_operator2?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_operator3?: FloatNullableFilter<"Operasi"> | number | null
+    biayainstrumen?: FloatNullableFilter<"Operasi"> | number | null
+    biayadokter_anak?: FloatNullableFilter<"Operasi"> | number | null
+    biayaperawaat_resusitas?: FloatNullableFilter<"Operasi"> | number | null
+    biayadokter_anestesi?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_anestesi?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_anestesi2?: FloatNullableFilter<"Operasi"> | number | null
+    biayabidan?: FloatNullableFilter<"Operasi"> | number | null
+    biayabidan2?: FloatNullableFilter<"Operasi"> | number | null
+    biayabidan3?: FloatNullableFilter<"Operasi"> | number | null
+    biayaperawat_luar?: FloatNullableFilter<"Operasi"> | number | null
+    biayaalat?: FloatNullableFilter<"Operasi"> | number | null
+    biayasewaok?: FloatNullableFilter<"Operasi"> | number | null
+    akomodasi?: FloatNullableFilter<"Operasi"> | number | null
+    bagian_rs?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop2?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop3?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop4?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop5?: FloatNullableFilter<"Operasi"> | number | null
+    biayasarpras?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_dokter_pjanak?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_dokter_umum?: FloatNullableFilter<"Operasi"> | number | null
+    status?: StringNullableFilter<"Operasi"> | string | null
   }
 
-  export type booking_operasiOrderByWithRelationInput = {
+  export type OperasiOrderByWithRelationInput = {
     no_rawat?: SortOrder
+    tgl_operasi?: SortOrder
+    jenis_anasthesi?: SortOrderInput | SortOrder
+    kategori?: SortOrderInput | SortOrder
+    operator1?: SortOrder
+    operator2?: SortOrderInput | SortOrder
+    operator3?: SortOrderInput | SortOrder
+    asisten_operator1?: SortOrderInput | SortOrder
+    asisten_operator2?: SortOrderInput | SortOrder
+    asisten_operator3?: SortOrderInput | SortOrder
+    instrumen?: SortOrderInput | SortOrder
+    dokter_anak?: SortOrderInput | SortOrder
+    perawaat_resusitas?: SortOrderInput | SortOrder
+    dokter_anestesi?: SortOrderInput | SortOrder
+    asisten_anestesi?: SortOrderInput | SortOrder
+    asisten_anestesi2?: SortOrderInput | SortOrder
+    bidan?: SortOrderInput | SortOrder
+    bidan2?: SortOrderInput | SortOrder
+    bidan3?: SortOrderInput | SortOrder
+    perawat_luar?: SortOrderInput | SortOrder
+    omloop?: SortOrderInput | SortOrder
+    omloop2?: SortOrderInput | SortOrder
+    omloop3?: SortOrderInput | SortOrder
+    omloop4?: SortOrderInput | SortOrder
+    omloop5?: SortOrderInput | SortOrder
+    dokter_pjanak?: SortOrderInput | SortOrder
+    dokter_umum?: SortOrderInput | SortOrder
     kode_paket?: SortOrder
-    tanggal?: SortOrder
-    jam_mulai?: SortOrder
-    jam_selesai?: SortOrder
-    status?: SortOrder
-    kd_dokter?: SortOrder
-    kd_ruang_ok?: SortOrder
-    _relevance?: booking_operasiOrderByRelevanceInput
+    biayaoperator1?: SortOrderInput | SortOrder
+    biayaoperator2?: SortOrderInput | SortOrder
+    biayaoperator3?: SortOrderInput | SortOrder
+    biayaasisten_operator1?: SortOrderInput | SortOrder
+    biayaasisten_operator2?: SortOrderInput | SortOrder
+    biayaasisten_operator3?: SortOrderInput | SortOrder
+    biayainstrumen?: SortOrderInput | SortOrder
+    biayadokter_anak?: SortOrderInput | SortOrder
+    biayaperawaat_resusitas?: SortOrderInput | SortOrder
+    biayadokter_anestesi?: SortOrderInput | SortOrder
+    biayaasisten_anestesi?: SortOrderInput | SortOrder
+    biayaasisten_anestesi2?: SortOrderInput | SortOrder
+    biayabidan?: SortOrderInput | SortOrder
+    biayabidan2?: SortOrderInput | SortOrder
+    biayabidan3?: SortOrderInput | SortOrder
+    biayaperawat_luar?: SortOrderInput | SortOrder
+    biayaalat?: SortOrderInput | SortOrder
+    biayasewaok?: SortOrderInput | SortOrder
+    akomodasi?: SortOrderInput | SortOrder
+    bagian_rs?: SortOrderInput | SortOrder
+    biaya_omloop?: SortOrderInput | SortOrder
+    biaya_omloop2?: SortOrderInput | SortOrder
+    biaya_omloop3?: SortOrderInput | SortOrder
+    biaya_omloop4?: SortOrderInput | SortOrder
+    biaya_omloop5?: SortOrderInput | SortOrder
+    biayasarpras?: SortOrderInput | SortOrder
+    biaya_dokter_pjanak?: SortOrderInput | SortOrder
+    biaya_dokter_umum?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    _relevance?: OperasiOrderByRelevanceInput
   }
 
-  export type booking_operasiWhereUniqueInput = Prisma.AtLeast<{
-    no_rawat_kode_paket_tanggal_jam_mulai?: booking_operasiNo_rawatKode_paketTanggalJam_mulaiCompoundUniqueInput
-    AND?: booking_operasiWhereInput | booking_operasiWhereInput[]
-    OR?: booking_operasiWhereInput[]
-    NOT?: booking_operasiWhereInput | booking_operasiWhereInput[]
-    no_rawat?: StringFilter<"booking_operasi"> | string
-    kode_paket?: StringFilter<"booking_operasi"> | string
-    tanggal?: DateTimeFilter<"booking_operasi"> | Date | string
-    jam_mulai?: DateTimeFilter<"booking_operasi"> | Date | string
-    jam_selesai?: DateTimeFilter<"booking_operasi"> | Date | string
-    status?: EnumStatusBookingOperasiFilter<"booking_operasi"> | $Enums.StatusBookingOperasi
-    kd_dokter?: StringFilter<"booking_operasi"> | string
-    kd_ruang_ok?: StringFilter<"booking_operasi"> | string
-  }, "no_rawat_kode_paket_tanggal_jam_mulai">
+  export type OperasiWhereUniqueInput = Prisma.AtLeast<{
+    no_rawat_tgl_operasi_kode_paket?: OperasiNo_rawatTgl_operasiKode_paketCompoundUniqueInput
+    AND?: OperasiWhereInput | OperasiWhereInput[]
+    OR?: OperasiWhereInput[]
+    NOT?: OperasiWhereInput | OperasiWhereInput[]
+    no_rawat?: StringFilter<"Operasi"> | string
+    tgl_operasi?: DateTimeFilter<"Operasi"> | Date | string
+    jenis_anasthesi?: StringNullableFilter<"Operasi"> | string | null
+    kategori?: StringNullableFilter<"Operasi"> | string | null
+    operator1?: StringFilter<"Operasi"> | string
+    operator2?: StringNullableFilter<"Operasi"> | string | null
+    operator3?: StringNullableFilter<"Operasi"> | string | null
+    asisten_operator1?: StringNullableFilter<"Operasi"> | string | null
+    asisten_operator2?: StringNullableFilter<"Operasi"> | string | null
+    asisten_operator3?: StringNullableFilter<"Operasi"> | string | null
+    instrumen?: StringNullableFilter<"Operasi"> | string | null
+    dokter_anak?: StringNullableFilter<"Operasi"> | string | null
+    perawaat_resusitas?: StringNullableFilter<"Operasi"> | string | null
+    dokter_anestesi?: StringNullableFilter<"Operasi"> | string | null
+    asisten_anestesi?: StringNullableFilter<"Operasi"> | string | null
+    asisten_anestesi2?: StringNullableFilter<"Operasi"> | string | null
+    bidan?: StringNullableFilter<"Operasi"> | string | null
+    bidan2?: StringNullableFilter<"Operasi"> | string | null
+    bidan3?: StringNullableFilter<"Operasi"> | string | null
+    perawat_luar?: StringNullableFilter<"Operasi"> | string | null
+    omloop?: StringNullableFilter<"Operasi"> | string | null
+    omloop2?: StringNullableFilter<"Operasi"> | string | null
+    omloop3?: StringNullableFilter<"Operasi"> | string | null
+    omloop4?: StringNullableFilter<"Operasi"> | string | null
+    omloop5?: StringNullableFilter<"Operasi"> | string | null
+    dokter_pjanak?: StringNullableFilter<"Operasi"> | string | null
+    dokter_umum?: StringNullableFilter<"Operasi"> | string | null
+    kode_paket?: StringFilter<"Operasi"> | string
+    biayaoperator1?: FloatNullableFilter<"Operasi"> | number | null
+    biayaoperator2?: FloatNullableFilter<"Operasi"> | number | null
+    biayaoperator3?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_operator1?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_operator2?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_operator3?: FloatNullableFilter<"Operasi"> | number | null
+    biayainstrumen?: FloatNullableFilter<"Operasi"> | number | null
+    biayadokter_anak?: FloatNullableFilter<"Operasi"> | number | null
+    biayaperawaat_resusitas?: FloatNullableFilter<"Operasi"> | number | null
+    biayadokter_anestesi?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_anestesi?: FloatNullableFilter<"Operasi"> | number | null
+    biayaasisten_anestesi2?: FloatNullableFilter<"Operasi"> | number | null
+    biayabidan?: FloatNullableFilter<"Operasi"> | number | null
+    biayabidan2?: FloatNullableFilter<"Operasi"> | number | null
+    biayabidan3?: FloatNullableFilter<"Operasi"> | number | null
+    biayaperawat_luar?: FloatNullableFilter<"Operasi"> | number | null
+    biayaalat?: FloatNullableFilter<"Operasi"> | number | null
+    biayasewaok?: FloatNullableFilter<"Operasi"> | number | null
+    akomodasi?: FloatNullableFilter<"Operasi"> | number | null
+    bagian_rs?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop2?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop3?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop4?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_omloop5?: FloatNullableFilter<"Operasi"> | number | null
+    biayasarpras?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_dokter_pjanak?: FloatNullableFilter<"Operasi"> | number | null
+    biaya_dokter_umum?: FloatNullableFilter<"Operasi"> | number | null
+    status?: StringNullableFilter<"Operasi"> | string | null
+  }, "no_rawat_tgl_operasi_kode_paket">
 
-  export type booking_operasiOrderByWithAggregationInput = {
+  export type OperasiOrderByWithAggregationInput = {
     no_rawat?: SortOrder
+    tgl_operasi?: SortOrder
+    jenis_anasthesi?: SortOrderInput | SortOrder
+    kategori?: SortOrderInput | SortOrder
+    operator1?: SortOrder
+    operator2?: SortOrderInput | SortOrder
+    operator3?: SortOrderInput | SortOrder
+    asisten_operator1?: SortOrderInput | SortOrder
+    asisten_operator2?: SortOrderInput | SortOrder
+    asisten_operator3?: SortOrderInput | SortOrder
+    instrumen?: SortOrderInput | SortOrder
+    dokter_anak?: SortOrderInput | SortOrder
+    perawaat_resusitas?: SortOrderInput | SortOrder
+    dokter_anestesi?: SortOrderInput | SortOrder
+    asisten_anestesi?: SortOrderInput | SortOrder
+    asisten_anestesi2?: SortOrderInput | SortOrder
+    bidan?: SortOrderInput | SortOrder
+    bidan2?: SortOrderInput | SortOrder
+    bidan3?: SortOrderInput | SortOrder
+    perawat_luar?: SortOrderInput | SortOrder
+    omloop?: SortOrderInput | SortOrder
+    omloop2?: SortOrderInput | SortOrder
+    omloop3?: SortOrderInput | SortOrder
+    omloop4?: SortOrderInput | SortOrder
+    omloop5?: SortOrderInput | SortOrder
+    dokter_pjanak?: SortOrderInput | SortOrder
+    dokter_umum?: SortOrderInput | SortOrder
     kode_paket?: SortOrder
-    tanggal?: SortOrder
-    jam_mulai?: SortOrder
-    jam_selesai?: SortOrder
-    status?: SortOrder
-    kd_dokter?: SortOrder
-    kd_ruang_ok?: SortOrder
-    _count?: booking_operasiCountOrderByAggregateInput
-    _max?: booking_operasiMaxOrderByAggregateInput
-    _min?: booking_operasiMinOrderByAggregateInput
+    biayaoperator1?: SortOrderInput | SortOrder
+    biayaoperator2?: SortOrderInput | SortOrder
+    biayaoperator3?: SortOrderInput | SortOrder
+    biayaasisten_operator1?: SortOrderInput | SortOrder
+    biayaasisten_operator2?: SortOrderInput | SortOrder
+    biayaasisten_operator3?: SortOrderInput | SortOrder
+    biayainstrumen?: SortOrderInput | SortOrder
+    biayadokter_anak?: SortOrderInput | SortOrder
+    biayaperawaat_resusitas?: SortOrderInput | SortOrder
+    biayadokter_anestesi?: SortOrderInput | SortOrder
+    biayaasisten_anestesi?: SortOrderInput | SortOrder
+    biayaasisten_anestesi2?: SortOrderInput | SortOrder
+    biayabidan?: SortOrderInput | SortOrder
+    biayabidan2?: SortOrderInput | SortOrder
+    biayabidan3?: SortOrderInput | SortOrder
+    biayaperawat_luar?: SortOrderInput | SortOrder
+    biayaalat?: SortOrderInput | SortOrder
+    biayasewaok?: SortOrderInput | SortOrder
+    akomodasi?: SortOrderInput | SortOrder
+    bagian_rs?: SortOrderInput | SortOrder
+    biaya_omloop?: SortOrderInput | SortOrder
+    biaya_omloop2?: SortOrderInput | SortOrder
+    biaya_omloop3?: SortOrderInput | SortOrder
+    biaya_omloop4?: SortOrderInput | SortOrder
+    biaya_omloop5?: SortOrderInput | SortOrder
+    biayasarpras?: SortOrderInput | SortOrder
+    biaya_dokter_pjanak?: SortOrderInput | SortOrder
+    biaya_dokter_umum?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    _count?: OperasiCountOrderByAggregateInput
+    _avg?: OperasiAvgOrderByAggregateInput
+    _max?: OperasiMaxOrderByAggregateInput
+    _min?: OperasiMinOrderByAggregateInput
+    _sum?: OperasiSumOrderByAggregateInput
   }
 
-  export type booking_operasiScalarWhereWithAggregatesInput = {
-    AND?: booking_operasiScalarWhereWithAggregatesInput | booking_operasiScalarWhereWithAggregatesInput[]
-    OR?: booking_operasiScalarWhereWithAggregatesInput[]
-    NOT?: booking_operasiScalarWhereWithAggregatesInput | booking_operasiScalarWhereWithAggregatesInput[]
-    no_rawat?: StringWithAggregatesFilter<"booking_operasi"> | string
-    kode_paket?: StringWithAggregatesFilter<"booking_operasi"> | string
-    tanggal?: DateTimeWithAggregatesFilter<"booking_operasi"> | Date | string
-    jam_mulai?: DateTimeWithAggregatesFilter<"booking_operasi"> | Date | string
-    jam_selesai?: DateTimeWithAggregatesFilter<"booking_operasi"> | Date | string
-    status?: EnumStatusBookingOperasiWithAggregatesFilter<"booking_operasi"> | $Enums.StatusBookingOperasi
-    kd_dokter?: StringWithAggregatesFilter<"booking_operasi"> | string
-    kd_ruang_ok?: StringWithAggregatesFilter<"booking_operasi"> | string
+  export type OperasiScalarWhereWithAggregatesInput = {
+    AND?: OperasiScalarWhereWithAggregatesInput | OperasiScalarWhereWithAggregatesInput[]
+    OR?: OperasiScalarWhereWithAggregatesInput[]
+    NOT?: OperasiScalarWhereWithAggregatesInput | OperasiScalarWhereWithAggregatesInput[]
+    no_rawat?: StringWithAggregatesFilter<"Operasi"> | string
+    tgl_operasi?: DateTimeWithAggregatesFilter<"Operasi"> | Date | string
+    jenis_anasthesi?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    kategori?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    operator1?: StringWithAggregatesFilter<"Operasi"> | string
+    operator2?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    operator3?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    asisten_operator1?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    asisten_operator2?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    asisten_operator3?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    instrumen?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    dokter_anak?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    perawaat_resusitas?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    dokter_anestesi?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    asisten_anestesi?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    asisten_anestesi2?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    bidan?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    bidan2?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    bidan3?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    perawat_luar?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    omloop?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    omloop2?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    omloop3?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    omloop4?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    omloop5?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    dokter_pjanak?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    dokter_umum?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+    kode_paket?: StringWithAggregatesFilter<"Operasi"> | string
+    biayaoperator1?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaoperator2?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaoperator3?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaasisten_operator1?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaasisten_operator2?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaasisten_operator3?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayainstrumen?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayadokter_anak?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaperawaat_resusitas?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayadokter_anestesi?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaasisten_anestesi?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaasisten_anestesi2?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayabidan?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayabidan2?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayabidan3?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaperawat_luar?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayaalat?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayasewaok?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    akomodasi?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    bagian_rs?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biaya_omloop?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biaya_omloop2?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biaya_omloop3?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biaya_omloop4?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biaya_omloop5?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biayasarpras?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biaya_dokter_pjanak?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    biaya_dokter_umum?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
+    status?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
   }
 
   export type PeriksaLabWhereInput = {
@@ -17078,6 +20157,44 @@ export namespace Prisma {
     jam_penyerahan?: DateTimeWithAggregatesFilter<"ResepObat"> | Date | string
   }
 
+  export type RuangOkWhereInput = {
+    AND?: RuangOkWhereInput | RuangOkWhereInput[]
+    OR?: RuangOkWhereInput[]
+    NOT?: RuangOkWhereInput | RuangOkWhereInput[]
+    kd_ruang_ok?: StringFilter<"RuangOk"> | string
+    nm_ruang_ok?: StringFilter<"RuangOk"> | string
+  }
+
+  export type RuangOkOrderByWithRelationInput = {
+    kd_ruang_ok?: SortOrder
+    nm_ruang_ok?: SortOrder
+    _relevance?: RuangOkOrderByRelevanceInput
+  }
+
+  export type RuangOkWhereUniqueInput = Prisma.AtLeast<{
+    kd_ruang_ok?: string
+    AND?: RuangOkWhereInput | RuangOkWhereInput[]
+    OR?: RuangOkWhereInput[]
+    NOT?: RuangOkWhereInput | RuangOkWhereInput[]
+    nm_ruang_ok?: StringFilter<"RuangOk"> | string
+  }, "kd_ruang_ok">
+
+  export type RuangOkOrderByWithAggregationInput = {
+    kd_ruang_ok?: SortOrder
+    nm_ruang_ok?: SortOrder
+    _count?: RuangOkCountOrderByAggregateInput
+    _max?: RuangOkMaxOrderByAggregateInput
+    _min?: RuangOkMinOrderByAggregateInput
+  }
+
+  export type RuangOkScalarWhereWithAggregatesInput = {
+    AND?: RuangOkScalarWhereWithAggregatesInput | RuangOkScalarWhereWithAggregatesInput[]
+    OR?: RuangOkScalarWhereWithAggregatesInput[]
+    NOT?: RuangOkScalarWhereWithAggregatesInput | RuangOkScalarWhereWithAggregatesInput[]
+    kd_ruang_ok?: StringWithAggregatesFilter<"RuangOk"> | string
+    nm_ruang_ok?: StringWithAggregatesFilter<"RuangOk"> | string
+  }
+
   export type TelaahFarmasiWhereInput = {
     AND?: TelaahFarmasiWhereInput | TelaahFarmasiWhereInput[]
     OR?: TelaahFarmasiWhereInput[]
@@ -17219,6 +20336,83 @@ export namespace Prisma {
     obat_tepat_cara_pemberian?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
     obat_tepat_waktu_pemberian?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
     nip?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+  }
+
+  export type booking_operasiCreateInput = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date | string
+    jam_mulai: Date | string
+    jam_selesai: Date | string
+    status: $Enums.StatusBookingOperasi
+    kd_dokter: string
+    kd_ruang_ok: string
+  }
+
+  export type booking_operasiUncheckedCreateInput = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date | string
+    jam_mulai: Date | string
+    jam_selesai: Date | string
+    status: $Enums.StatusBookingOperasi
+    kd_dokter: string
+    kd_ruang_ok: string
+  }
+
+  export type booking_operasiUpdateInput = {
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kode_paket?: StringFieldUpdateOperationsInput | string
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type booking_operasiUncheckedUpdateInput = {
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kode_paket?: StringFieldUpdateOperationsInput | string
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type booking_operasiCreateManyInput = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date | string
+    jam_mulai: Date | string
+    jam_selesai: Date | string
+    status: $Enums.StatusBookingOperasi
+    kd_dokter: string
+    kd_ruang_ok: string
+  }
+
+  export type booking_operasiUpdateManyMutationInput = {
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kode_paket?: StringFieldUpdateOperationsInput | string
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type booking_operasiUncheckedUpdateManyInput = {
+    no_rawat?: StringFieldUpdateOperationsInput | string
+    kode_paket?: StringFieldUpdateOperationsInput | string
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
+    kd_dokter?: StringFieldUpdateOperationsInput | string
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
   }
 
   export type databarangCreateInput = {
@@ -17821,81 +21015,424 @@ export namespace Prisma {
     statusData?: EnumStatusDataFieldUpdateOperationsInput | $Enums.StatusData
   }
 
-  export type booking_operasiCreateInput = {
+  export type OperasiCreateInput = {
     no_rawat: string
+    tgl_operasi: Date | string
+    jenis_anasthesi?: string | null
+    kategori?: string | null
+    operator1: string
+    operator2?: string | null
+    operator3?: string | null
+    asisten_operator1?: string | null
+    asisten_operator2?: string | null
+    asisten_operator3?: string | null
+    instrumen?: string | null
+    dokter_anak?: string | null
+    perawaat_resusitas?: string | null
+    dokter_anestesi?: string | null
+    asisten_anestesi?: string | null
+    asisten_anestesi2?: string | null
+    bidan?: string | null
+    bidan2?: string | null
+    bidan3?: string | null
+    perawat_luar?: string | null
+    omloop?: string | null
+    omloop2?: string | null
+    omloop3?: string | null
+    omloop4?: string | null
+    omloop5?: string | null
+    dokter_pjanak?: string | null
+    dokter_umum?: string | null
     kode_paket: string
-    tanggal: Date | string
-    jam_mulai: Date | string
-    jam_selesai: Date | string
-    status: $Enums.StatusBookingOperasi
-    kd_dokter: string
-    kd_ruang_ok: string
+    biayaoperator1?: number | null
+    biayaoperator2?: number | null
+    biayaoperator3?: number | null
+    biayaasisten_operator1?: number | null
+    biayaasisten_operator2?: number | null
+    biayaasisten_operator3?: number | null
+    biayainstrumen?: number | null
+    biayadokter_anak?: number | null
+    biayaperawaat_resusitas?: number | null
+    biayadokter_anestesi?: number | null
+    biayaasisten_anestesi?: number | null
+    biayaasisten_anestesi2?: number | null
+    biayabidan?: number | null
+    biayabidan2?: number | null
+    biayabidan3?: number | null
+    biayaperawat_luar?: number | null
+    biayaalat?: number | null
+    biayasewaok?: number | null
+    akomodasi?: number | null
+    bagian_rs?: number | null
+    biaya_omloop?: number | null
+    biaya_omloop2?: number | null
+    biaya_omloop3?: number | null
+    biaya_omloop4?: number | null
+    biaya_omloop5?: number | null
+    biayasarpras?: number | null
+    biaya_dokter_pjanak?: number | null
+    biaya_dokter_umum?: number | null
+    status?: string | null
   }
 
-  export type booking_operasiUncheckedCreateInput = {
+  export type OperasiUncheckedCreateInput = {
     no_rawat: string
+    tgl_operasi: Date | string
+    jenis_anasthesi?: string | null
+    kategori?: string | null
+    operator1: string
+    operator2?: string | null
+    operator3?: string | null
+    asisten_operator1?: string | null
+    asisten_operator2?: string | null
+    asisten_operator3?: string | null
+    instrumen?: string | null
+    dokter_anak?: string | null
+    perawaat_resusitas?: string | null
+    dokter_anestesi?: string | null
+    asisten_anestesi?: string | null
+    asisten_anestesi2?: string | null
+    bidan?: string | null
+    bidan2?: string | null
+    bidan3?: string | null
+    perawat_luar?: string | null
+    omloop?: string | null
+    omloop2?: string | null
+    omloop3?: string | null
+    omloop4?: string | null
+    omloop5?: string | null
+    dokter_pjanak?: string | null
+    dokter_umum?: string | null
     kode_paket: string
-    tanggal: Date | string
-    jam_mulai: Date | string
-    jam_selesai: Date | string
-    status: $Enums.StatusBookingOperasi
-    kd_dokter: string
-    kd_ruang_ok: string
+    biayaoperator1?: number | null
+    biayaoperator2?: number | null
+    biayaoperator3?: number | null
+    biayaasisten_operator1?: number | null
+    biayaasisten_operator2?: number | null
+    biayaasisten_operator3?: number | null
+    biayainstrumen?: number | null
+    biayadokter_anak?: number | null
+    biayaperawaat_resusitas?: number | null
+    biayadokter_anestesi?: number | null
+    biayaasisten_anestesi?: number | null
+    biayaasisten_anestesi2?: number | null
+    biayabidan?: number | null
+    biayabidan2?: number | null
+    biayabidan3?: number | null
+    biayaperawat_luar?: number | null
+    biayaalat?: number | null
+    biayasewaok?: number | null
+    akomodasi?: number | null
+    bagian_rs?: number | null
+    biaya_omloop?: number | null
+    biaya_omloop2?: number | null
+    biaya_omloop3?: number | null
+    biaya_omloop4?: number | null
+    biaya_omloop5?: number | null
+    biayasarpras?: number | null
+    biaya_dokter_pjanak?: number | null
+    biaya_dokter_umum?: number | null
+    status?: string | null
   }
 
-  export type booking_operasiUpdateInput = {
+  export type OperasiUpdateInput = {
     no_rawat?: StringFieldUpdateOperationsInput | string
+    tgl_operasi?: DateTimeFieldUpdateOperationsInput | Date | string
+    jenis_anasthesi?: NullableStringFieldUpdateOperationsInput | string | null
+    kategori?: NullableStringFieldUpdateOperationsInput | string | null
+    operator1?: StringFieldUpdateOperationsInput | string
+    operator2?: NullableStringFieldUpdateOperationsInput | string | null
+    operator3?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator1?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator2?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator3?: NullableStringFieldUpdateOperationsInput | string | null
+    instrumen?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_anak?: NullableStringFieldUpdateOperationsInput | string | null
+    perawaat_resusitas?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_anestesi?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_anestesi?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_anestesi2?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan2?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan3?: NullableStringFieldUpdateOperationsInput | string | null
+    perawat_luar?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop2?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop3?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop4?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop5?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_pjanak?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_umum?: NullableStringFieldUpdateOperationsInput | string | null
     kode_paket?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
-    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
-    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
-    kd_dokter?: StringFieldUpdateOperationsInput | string
-    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+    biayaoperator1?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaoperator2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaoperator3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator1?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayainstrumen?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayadokter_anak?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaperawaat_resusitas?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayadokter_anestesi?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_anestesi?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_anestesi2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaperawat_luar?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaalat?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayasewaok?: NullableFloatFieldUpdateOperationsInput | number | null
+    akomodasi?: NullableFloatFieldUpdateOperationsInput | number | null
+    bagian_rs?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop4?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop5?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayasarpras?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_dokter_pjanak?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_dokter_umum?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type booking_operasiUncheckedUpdateInput = {
+  export type OperasiUncheckedUpdateInput = {
     no_rawat?: StringFieldUpdateOperationsInput | string
+    tgl_operasi?: DateTimeFieldUpdateOperationsInput | Date | string
+    jenis_anasthesi?: NullableStringFieldUpdateOperationsInput | string | null
+    kategori?: NullableStringFieldUpdateOperationsInput | string | null
+    operator1?: StringFieldUpdateOperationsInput | string
+    operator2?: NullableStringFieldUpdateOperationsInput | string | null
+    operator3?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator1?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator2?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator3?: NullableStringFieldUpdateOperationsInput | string | null
+    instrumen?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_anak?: NullableStringFieldUpdateOperationsInput | string | null
+    perawaat_resusitas?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_anestesi?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_anestesi?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_anestesi2?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan2?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan3?: NullableStringFieldUpdateOperationsInput | string | null
+    perawat_luar?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop2?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop3?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop4?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop5?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_pjanak?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_umum?: NullableStringFieldUpdateOperationsInput | string | null
     kode_paket?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
-    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
-    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
-    kd_dokter?: StringFieldUpdateOperationsInput | string
-    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+    biayaoperator1?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaoperator2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaoperator3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator1?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayainstrumen?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayadokter_anak?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaperawaat_resusitas?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayadokter_anestesi?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_anestesi?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_anestesi2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaperawat_luar?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaalat?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayasewaok?: NullableFloatFieldUpdateOperationsInput | number | null
+    akomodasi?: NullableFloatFieldUpdateOperationsInput | number | null
+    bagian_rs?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop4?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop5?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayasarpras?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_dokter_pjanak?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_dokter_umum?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type booking_operasiCreateManyInput = {
+  export type OperasiCreateManyInput = {
     no_rawat: string
+    tgl_operasi: Date | string
+    jenis_anasthesi?: string | null
+    kategori?: string | null
+    operator1: string
+    operator2?: string | null
+    operator3?: string | null
+    asisten_operator1?: string | null
+    asisten_operator2?: string | null
+    asisten_operator3?: string | null
+    instrumen?: string | null
+    dokter_anak?: string | null
+    perawaat_resusitas?: string | null
+    dokter_anestesi?: string | null
+    asisten_anestesi?: string | null
+    asisten_anestesi2?: string | null
+    bidan?: string | null
+    bidan2?: string | null
+    bidan3?: string | null
+    perawat_luar?: string | null
+    omloop?: string | null
+    omloop2?: string | null
+    omloop3?: string | null
+    omloop4?: string | null
+    omloop5?: string | null
+    dokter_pjanak?: string | null
+    dokter_umum?: string | null
     kode_paket: string
-    tanggal: Date | string
-    jam_mulai: Date | string
-    jam_selesai: Date | string
-    status: $Enums.StatusBookingOperasi
-    kd_dokter: string
-    kd_ruang_ok: string
+    biayaoperator1?: number | null
+    biayaoperator2?: number | null
+    biayaoperator3?: number | null
+    biayaasisten_operator1?: number | null
+    biayaasisten_operator2?: number | null
+    biayaasisten_operator3?: number | null
+    biayainstrumen?: number | null
+    biayadokter_anak?: number | null
+    biayaperawaat_resusitas?: number | null
+    biayadokter_anestesi?: number | null
+    biayaasisten_anestesi?: number | null
+    biayaasisten_anestesi2?: number | null
+    biayabidan?: number | null
+    biayabidan2?: number | null
+    biayabidan3?: number | null
+    biayaperawat_luar?: number | null
+    biayaalat?: number | null
+    biayasewaok?: number | null
+    akomodasi?: number | null
+    bagian_rs?: number | null
+    biaya_omloop?: number | null
+    biaya_omloop2?: number | null
+    biaya_omloop3?: number | null
+    biaya_omloop4?: number | null
+    biaya_omloop5?: number | null
+    biayasarpras?: number | null
+    biaya_dokter_pjanak?: number | null
+    biaya_dokter_umum?: number | null
+    status?: string | null
   }
 
-  export type booking_operasiUpdateManyMutationInput = {
+  export type OperasiUpdateManyMutationInput = {
     no_rawat?: StringFieldUpdateOperationsInput | string
+    tgl_operasi?: DateTimeFieldUpdateOperationsInput | Date | string
+    jenis_anasthesi?: NullableStringFieldUpdateOperationsInput | string | null
+    kategori?: NullableStringFieldUpdateOperationsInput | string | null
+    operator1?: StringFieldUpdateOperationsInput | string
+    operator2?: NullableStringFieldUpdateOperationsInput | string | null
+    operator3?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator1?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator2?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator3?: NullableStringFieldUpdateOperationsInput | string | null
+    instrumen?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_anak?: NullableStringFieldUpdateOperationsInput | string | null
+    perawaat_resusitas?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_anestesi?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_anestesi?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_anestesi2?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan2?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan3?: NullableStringFieldUpdateOperationsInput | string | null
+    perawat_luar?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop2?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop3?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop4?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop5?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_pjanak?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_umum?: NullableStringFieldUpdateOperationsInput | string | null
     kode_paket?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
-    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
-    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
-    kd_dokter?: StringFieldUpdateOperationsInput | string
-    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+    biayaoperator1?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaoperator2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaoperator3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator1?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayainstrumen?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayadokter_anak?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaperawaat_resusitas?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayadokter_anestesi?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_anestesi?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_anestesi2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaperawat_luar?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaalat?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayasewaok?: NullableFloatFieldUpdateOperationsInput | number | null
+    akomodasi?: NullableFloatFieldUpdateOperationsInput | number | null
+    bagian_rs?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop4?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop5?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayasarpras?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_dokter_pjanak?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_dokter_umum?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type booking_operasiUncheckedUpdateManyInput = {
+  export type OperasiUncheckedUpdateManyInput = {
     no_rawat?: StringFieldUpdateOperationsInput | string
+    tgl_operasi?: DateTimeFieldUpdateOperationsInput | Date | string
+    jenis_anasthesi?: NullableStringFieldUpdateOperationsInput | string | null
+    kategori?: NullableStringFieldUpdateOperationsInput | string | null
+    operator1?: StringFieldUpdateOperationsInput | string
+    operator2?: NullableStringFieldUpdateOperationsInput | string | null
+    operator3?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator1?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator2?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_operator3?: NullableStringFieldUpdateOperationsInput | string | null
+    instrumen?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_anak?: NullableStringFieldUpdateOperationsInput | string | null
+    perawaat_resusitas?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_anestesi?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_anestesi?: NullableStringFieldUpdateOperationsInput | string | null
+    asisten_anestesi2?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan2?: NullableStringFieldUpdateOperationsInput | string | null
+    bidan3?: NullableStringFieldUpdateOperationsInput | string | null
+    perawat_luar?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop2?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop3?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop4?: NullableStringFieldUpdateOperationsInput | string | null
+    omloop5?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_pjanak?: NullableStringFieldUpdateOperationsInput | string | null
+    dokter_umum?: NullableStringFieldUpdateOperationsInput | string | null
     kode_paket?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    jam_mulai?: DateTimeFieldUpdateOperationsInput | Date | string
-    jam_selesai?: DateTimeFieldUpdateOperationsInput | Date | string
-    status?: EnumStatusBookingOperasiFieldUpdateOperationsInput | $Enums.StatusBookingOperasi
-    kd_dokter?: StringFieldUpdateOperationsInput | string
-    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+    biayaoperator1?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaoperator2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaoperator3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator1?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_operator3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayainstrumen?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayadokter_anak?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaperawaat_resusitas?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayadokter_anestesi?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_anestesi?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaasisten_anestesi2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayabidan3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaperawat_luar?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayaalat?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayasewaok?: NullableFloatFieldUpdateOperationsInput | number | null
+    akomodasi?: NullableFloatFieldUpdateOperationsInput | number | null
+    bagian_rs?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop2?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop3?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop4?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_omloop5?: NullableFloatFieldUpdateOperationsInput | number | null
+    biayasarpras?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_dokter_pjanak?: NullableFloatFieldUpdateOperationsInput | number | null
+    biaya_dokter_umum?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PeriksaLabCreateInput = {
@@ -18459,6 +21996,41 @@ export namespace Prisma {
     jam_penyerahan?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type RuangOkCreateInput = {
+    kd_ruang_ok: string
+    nm_ruang_ok: string
+  }
+
+  export type RuangOkUncheckedCreateInput = {
+    kd_ruang_ok: string
+    nm_ruang_ok: string
+  }
+
+  export type RuangOkUpdateInput = {
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+    nm_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type RuangOkUncheckedUpdateInput = {
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+    nm_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type RuangOkCreateManyInput = {
+    kd_ruang_ok: string
+    nm_ruang_ok: string
+  }
+
+  export type RuangOkUpdateManyMutationInput = {
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+    nm_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type RuangOkUncheckedUpdateManyInput = {
+    kd_ruang_ok?: StringFieldUpdateOperationsInput | string
+    nm_ruang_ok?: StringFieldUpdateOperationsInput | string
+  }
+
   export type TelaahFarmasiCreateInput = {
     no_resep: string
     resep_identifikasi_pasien?: $Enums.TelaahStatus | null
@@ -18656,17 +22228,6 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type FloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -18676,6 +22237,112 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type EnumStatusBookingOperasiFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBookingOperasi[]
+    notIn?: $Enums.StatusBookingOperasi[]
+    not?: NestedEnumStatusBookingOperasiFilter<$PrismaModel> | $Enums.StatusBookingOperasi
+  }
+
+  export type booking_operasiOrderByRelevanceInput = {
+    fields: booking_operasiOrderByRelevanceFieldEnum | booking_operasiOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type booking_operasiNo_rawatKode_paketTanggalJam_mulaiCompoundUniqueInput = {
+    no_rawat: string
+    kode_paket: string
+    tanggal: Date | string
+    jam_mulai: Date | string
+  }
+
+  export type booking_operasiCountOrderByAggregateInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+  }
+
+  export type booking_operasiMaxOrderByAggregateInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+  }
+
+  export type booking_operasiMinOrderByAggregateInput = {
+    no_rawat?: SortOrder
+    kode_paket?: SortOrder
+    tanggal?: SortOrder
+    jam_mulai?: SortOrder
+    jam_selesai?: SortOrder
+    status?: SortOrder
+    kd_dokter?: SortOrder
+    kd_ruang_ok?: SortOrder
+  }
+
+  export type StringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type EnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBookingOperasi[]
+    notIn?: $Enums.StatusBookingOperasi[]
+    not?: NestedEnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel> | $Enums.StatusBookingOperasi
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
+    _max?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type EnumStatusBarangFilter<$PrismaModel = never> = {
@@ -18814,24 +22481,6 @@ export namespace Prisma {
     kapasitas?: SortOrder
   }
 
-  export type StringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    search?: string
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
   export type FloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[]
@@ -18846,20 +22495,6 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type EnumStatusBarangWithAggregatesFilter<$PrismaModel = never> = {
@@ -19286,69 +22921,6 @@ export namespace Prisma {
     _max?: NestedEnumStatusDataFilter<$PrismaModel>
   }
 
-  export type EnumStatusBookingOperasiFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusBookingOperasi[]
-    notIn?: $Enums.StatusBookingOperasi[]
-    not?: NestedEnumStatusBookingOperasiFilter<$PrismaModel> | $Enums.StatusBookingOperasi
-  }
-
-  export type booking_operasiOrderByRelevanceInput = {
-    fields: booking_operasiOrderByRelevanceFieldEnum | booking_operasiOrderByRelevanceFieldEnum[]
-    sort: SortOrder
-    search: string
-  }
-
-  export type booking_operasiNo_rawatKode_paketTanggalJam_mulaiCompoundUniqueInput = {
-    no_rawat: string
-    kode_paket: string
-    tanggal: Date | string
-    jam_mulai: Date | string
-  }
-
-  export type booking_operasiCountOrderByAggregateInput = {
-    no_rawat?: SortOrder
-    kode_paket?: SortOrder
-    tanggal?: SortOrder
-    jam_mulai?: SortOrder
-    jam_selesai?: SortOrder
-    status?: SortOrder
-    kd_dokter?: SortOrder
-    kd_ruang_ok?: SortOrder
-  }
-
-  export type booking_operasiMaxOrderByAggregateInput = {
-    no_rawat?: SortOrder
-    kode_paket?: SortOrder
-    tanggal?: SortOrder
-    jam_mulai?: SortOrder
-    jam_selesai?: SortOrder
-    status?: SortOrder
-    kd_dokter?: SortOrder
-    kd_ruang_ok?: SortOrder
-  }
-
-  export type booking_operasiMinOrderByAggregateInput = {
-    no_rawat?: SortOrder
-    kode_paket?: SortOrder
-    tanggal?: SortOrder
-    jam_mulai?: SortOrder
-    jam_selesai?: SortOrder
-    status?: SortOrder
-    kd_dokter?: SortOrder
-    kd_ruang_ok?: SortOrder
-  }
-
-  export type EnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusBookingOperasi[]
-    notIn?: $Enums.StatusBookingOperasi[]
-    not?: NestedEnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel> | $Enums.StatusBookingOperasi
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
-    _max?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
-  }
-
   export type StringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | null
@@ -19375,6 +22947,299 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
+  export type OperasiOrderByRelevanceInput = {
+    fields: OperasiOrderByRelevanceFieldEnum | OperasiOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OperasiNo_rawatTgl_operasiKode_paketCompoundUniqueInput = {
+    no_rawat: string
+    tgl_operasi: Date | string
+    kode_paket: string
+  }
+
+  export type OperasiCountOrderByAggregateInput = {
+    no_rawat?: SortOrder
+    tgl_operasi?: SortOrder
+    jenis_anasthesi?: SortOrder
+    kategori?: SortOrder
+    operator1?: SortOrder
+    operator2?: SortOrder
+    operator3?: SortOrder
+    asisten_operator1?: SortOrder
+    asisten_operator2?: SortOrder
+    asisten_operator3?: SortOrder
+    instrumen?: SortOrder
+    dokter_anak?: SortOrder
+    perawaat_resusitas?: SortOrder
+    dokter_anestesi?: SortOrder
+    asisten_anestesi?: SortOrder
+    asisten_anestesi2?: SortOrder
+    bidan?: SortOrder
+    bidan2?: SortOrder
+    bidan3?: SortOrder
+    perawat_luar?: SortOrder
+    omloop?: SortOrder
+    omloop2?: SortOrder
+    omloop3?: SortOrder
+    omloop4?: SortOrder
+    omloop5?: SortOrder
+    dokter_pjanak?: SortOrder
+    dokter_umum?: SortOrder
+    kode_paket?: SortOrder
+    biayaoperator1?: SortOrder
+    biayaoperator2?: SortOrder
+    biayaoperator3?: SortOrder
+    biayaasisten_operator1?: SortOrder
+    biayaasisten_operator2?: SortOrder
+    biayaasisten_operator3?: SortOrder
+    biayainstrumen?: SortOrder
+    biayadokter_anak?: SortOrder
+    biayaperawaat_resusitas?: SortOrder
+    biayadokter_anestesi?: SortOrder
+    biayaasisten_anestesi?: SortOrder
+    biayaasisten_anestesi2?: SortOrder
+    biayabidan?: SortOrder
+    biayabidan2?: SortOrder
+    biayabidan3?: SortOrder
+    biayaperawat_luar?: SortOrder
+    biayaalat?: SortOrder
+    biayasewaok?: SortOrder
+    akomodasi?: SortOrder
+    bagian_rs?: SortOrder
+    biaya_omloop?: SortOrder
+    biaya_omloop2?: SortOrder
+    biaya_omloop3?: SortOrder
+    biaya_omloop4?: SortOrder
+    biaya_omloop5?: SortOrder
+    biayasarpras?: SortOrder
+    biaya_dokter_pjanak?: SortOrder
+    biaya_dokter_umum?: SortOrder
+    status?: SortOrder
+  }
+
+  export type OperasiAvgOrderByAggregateInput = {
+    biayaoperator1?: SortOrder
+    biayaoperator2?: SortOrder
+    biayaoperator3?: SortOrder
+    biayaasisten_operator1?: SortOrder
+    biayaasisten_operator2?: SortOrder
+    biayaasisten_operator3?: SortOrder
+    biayainstrumen?: SortOrder
+    biayadokter_anak?: SortOrder
+    biayaperawaat_resusitas?: SortOrder
+    biayadokter_anestesi?: SortOrder
+    biayaasisten_anestesi?: SortOrder
+    biayaasisten_anestesi2?: SortOrder
+    biayabidan?: SortOrder
+    biayabidan2?: SortOrder
+    biayabidan3?: SortOrder
+    biayaperawat_luar?: SortOrder
+    biayaalat?: SortOrder
+    biayasewaok?: SortOrder
+    akomodasi?: SortOrder
+    bagian_rs?: SortOrder
+    biaya_omloop?: SortOrder
+    biaya_omloop2?: SortOrder
+    biaya_omloop3?: SortOrder
+    biaya_omloop4?: SortOrder
+    biaya_omloop5?: SortOrder
+    biayasarpras?: SortOrder
+    biaya_dokter_pjanak?: SortOrder
+    biaya_dokter_umum?: SortOrder
+  }
+
+  export type OperasiMaxOrderByAggregateInput = {
+    no_rawat?: SortOrder
+    tgl_operasi?: SortOrder
+    jenis_anasthesi?: SortOrder
+    kategori?: SortOrder
+    operator1?: SortOrder
+    operator2?: SortOrder
+    operator3?: SortOrder
+    asisten_operator1?: SortOrder
+    asisten_operator2?: SortOrder
+    asisten_operator3?: SortOrder
+    instrumen?: SortOrder
+    dokter_anak?: SortOrder
+    perawaat_resusitas?: SortOrder
+    dokter_anestesi?: SortOrder
+    asisten_anestesi?: SortOrder
+    asisten_anestesi2?: SortOrder
+    bidan?: SortOrder
+    bidan2?: SortOrder
+    bidan3?: SortOrder
+    perawat_luar?: SortOrder
+    omloop?: SortOrder
+    omloop2?: SortOrder
+    omloop3?: SortOrder
+    omloop4?: SortOrder
+    omloop5?: SortOrder
+    dokter_pjanak?: SortOrder
+    dokter_umum?: SortOrder
+    kode_paket?: SortOrder
+    biayaoperator1?: SortOrder
+    biayaoperator2?: SortOrder
+    biayaoperator3?: SortOrder
+    biayaasisten_operator1?: SortOrder
+    biayaasisten_operator2?: SortOrder
+    biayaasisten_operator3?: SortOrder
+    biayainstrumen?: SortOrder
+    biayadokter_anak?: SortOrder
+    biayaperawaat_resusitas?: SortOrder
+    biayadokter_anestesi?: SortOrder
+    biayaasisten_anestesi?: SortOrder
+    biayaasisten_anestesi2?: SortOrder
+    biayabidan?: SortOrder
+    biayabidan2?: SortOrder
+    biayabidan3?: SortOrder
+    biayaperawat_luar?: SortOrder
+    biayaalat?: SortOrder
+    biayasewaok?: SortOrder
+    akomodasi?: SortOrder
+    bagian_rs?: SortOrder
+    biaya_omloop?: SortOrder
+    biaya_omloop2?: SortOrder
+    biaya_omloop3?: SortOrder
+    biaya_omloop4?: SortOrder
+    biaya_omloop5?: SortOrder
+    biayasarpras?: SortOrder
+    biaya_dokter_pjanak?: SortOrder
+    biaya_dokter_umum?: SortOrder
+    status?: SortOrder
+  }
+
+  export type OperasiMinOrderByAggregateInput = {
+    no_rawat?: SortOrder
+    tgl_operasi?: SortOrder
+    jenis_anasthesi?: SortOrder
+    kategori?: SortOrder
+    operator1?: SortOrder
+    operator2?: SortOrder
+    operator3?: SortOrder
+    asisten_operator1?: SortOrder
+    asisten_operator2?: SortOrder
+    asisten_operator3?: SortOrder
+    instrumen?: SortOrder
+    dokter_anak?: SortOrder
+    perawaat_resusitas?: SortOrder
+    dokter_anestesi?: SortOrder
+    asisten_anestesi?: SortOrder
+    asisten_anestesi2?: SortOrder
+    bidan?: SortOrder
+    bidan2?: SortOrder
+    bidan3?: SortOrder
+    perawat_luar?: SortOrder
+    omloop?: SortOrder
+    omloop2?: SortOrder
+    omloop3?: SortOrder
+    omloop4?: SortOrder
+    omloop5?: SortOrder
+    dokter_pjanak?: SortOrder
+    dokter_umum?: SortOrder
+    kode_paket?: SortOrder
+    biayaoperator1?: SortOrder
+    biayaoperator2?: SortOrder
+    biayaoperator3?: SortOrder
+    biayaasisten_operator1?: SortOrder
+    biayaasisten_operator2?: SortOrder
+    biayaasisten_operator3?: SortOrder
+    biayainstrumen?: SortOrder
+    biayadokter_anak?: SortOrder
+    biayaperawaat_resusitas?: SortOrder
+    biayadokter_anestesi?: SortOrder
+    biayaasisten_anestesi?: SortOrder
+    biayaasisten_anestesi2?: SortOrder
+    biayabidan?: SortOrder
+    biayabidan2?: SortOrder
+    biayabidan3?: SortOrder
+    biayaperawat_luar?: SortOrder
+    biayaalat?: SortOrder
+    biayasewaok?: SortOrder
+    akomodasi?: SortOrder
+    bagian_rs?: SortOrder
+    biaya_omloop?: SortOrder
+    biaya_omloop2?: SortOrder
+    biaya_omloop3?: SortOrder
+    biaya_omloop4?: SortOrder
+    biaya_omloop5?: SortOrder
+    biayasarpras?: SortOrder
+    biaya_dokter_pjanak?: SortOrder
+    biaya_dokter_umum?: SortOrder
+    status?: SortOrder
+  }
+
+  export type OperasiSumOrderByAggregateInput = {
+    biayaoperator1?: SortOrder
+    biayaoperator2?: SortOrder
+    biayaoperator3?: SortOrder
+    biayaasisten_operator1?: SortOrder
+    biayaasisten_operator2?: SortOrder
+    biayaasisten_operator3?: SortOrder
+    biayainstrumen?: SortOrder
+    biayadokter_anak?: SortOrder
+    biayaperawaat_resusitas?: SortOrder
+    biayadokter_anestesi?: SortOrder
+    biayaasisten_anestesi?: SortOrder
+    biayaasisten_anestesi2?: SortOrder
+    biayabidan?: SortOrder
+    biayabidan2?: SortOrder
+    biayabidan3?: SortOrder
+    biayaperawat_luar?: SortOrder
+    biayaalat?: SortOrder
+    biayasewaok?: SortOrder
+    akomodasi?: SortOrder
+    bagian_rs?: SortOrder
+    biaya_omloop?: SortOrder
+    biaya_omloop2?: SortOrder
+    biaya_omloop3?: SortOrder
+    biaya_omloop4?: SortOrder
+    biaya_omloop5?: SortOrder
+    biayasarpras?: SortOrder
+    biaya_dokter_pjanak?: SortOrder
+    biaya_dokter_umum?: SortOrder
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type EnumStatusPeriksaLabNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.StatusPeriksaLab | EnumStatusPeriksaLabFieldRefInput<$PrismaModel> | null
     in?: $Enums.StatusPeriksaLab[] | null
@@ -19387,11 +23252,6 @@ export namespace Prisma {
     in?: $Enums.KategoriPeriksaLab[] | null
     notIn?: $Enums.KategoriPeriksaLab[] | null
     not?: NestedEnumKategoriPeriksaLabNullableFilter<$PrismaModel> | $Enums.KategoriPeriksaLab | null
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type PeriksaLabOrderByRelevanceInput = {
@@ -19487,40 +23347,6 @@ export namespace Prisma {
     kso?: SortOrder
     menejemen?: SortOrder
     biaya?: SortOrder
-  }
-
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    search?: string
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
-  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedFloatNullableFilter<$PrismaModel>
-    _min?: NestedFloatNullableFilter<$PrismaModel>
-    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type EnumStatusPeriksaLabNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -20023,6 +23849,27 @@ export namespace Prisma {
     _max?: NestedEnumStatusResepObatFilter<$PrismaModel>
   }
 
+  export type RuangOkOrderByRelevanceInput = {
+    fields: RuangOkOrderByRelevanceFieldEnum | RuangOkOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type RuangOkCountOrderByAggregateInput = {
+    kd_ruang_ok?: SortOrder
+    nm_ruang_ok?: SortOrder
+  }
+
+  export type RuangOkMaxOrderByAggregateInput = {
+    kd_ruang_ok?: SortOrder
+    nm_ruang_ok?: SortOrder
+  }
+
+  export type RuangOkMinOrderByAggregateInput = {
+    kd_ruang_ok?: SortOrder
+    nm_ruang_ok?: SortOrder
+  }
+
   export type EnumTelaahStatusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.TelaahStatus | EnumTelaahStatusFieldRefInput<$PrismaModel> | null
     in?: $Enums.TelaahStatus[] | null
@@ -20128,16 +23975,20 @@ export namespace Prisma {
     set?: string
   }
 
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type EnumStatusBookingOperasiFieldUpdateOperationsInput = {
+    set?: $Enums.StatusBookingOperasi
+  }
+
   export type FloatFieldUpdateOperationsInput = {
     set?: number
     increment?: number
     decrement?: number
     multiply?: number
     divide?: number
-  }
-
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
   }
 
   export type EnumStatusBarangFieldUpdateOperationsInput = {
@@ -20210,10 +24061,6 @@ export namespace Prisma {
 
   export type EnumStatusDataFieldUpdateOperationsInput = {
     set?: $Enums.StatusData
-  }
-
-  export type EnumStatusBookingOperasiFieldUpdateOperationsInput = {
-    set?: $Enums.StatusBookingOperasi
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -20395,17 +24242,6 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -20417,11 +24253,11 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type NestedEnumStatusBarangFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusBarang | EnumStatusBarangFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusBarang[]
-    notIn?: $Enums.StatusBarang[]
-    not?: NestedEnumStatusBarangFilter<$PrismaModel> | $Enums.StatusBarang
+  export type NestedEnumStatusBookingOperasiFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBookingOperasi[]
+    notIn?: $Enums.StatusBookingOperasi[]
+    not?: NestedEnumStatusBookingOperasiFilter<$PrismaModel> | $Enums.StatusBookingOperasi
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -20453,6 +24289,48 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBookingOperasi[]
+    notIn?: $Enums.StatusBookingOperasi[]
+    not?: NestedEnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel> | $Enums.StatusBookingOperasi
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
+    _max?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedEnumStatusBarangFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBarang | EnumStatusBarangFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBarang[]
+    notIn?: $Enums.StatusBarang[]
+    not?: NestedEnumStatusBarangFilter<$PrismaModel> | $Enums.StatusBarang
+  }
+
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[]
@@ -20467,20 +24345,6 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type NestedEnumStatusBarangWithAggregatesFilter<$PrismaModel = never> = {
@@ -20663,23 +24527,6 @@ export namespace Prisma {
     _max?: NestedEnumStatusDataFilter<$PrismaModel>
   }
 
-  export type NestedEnumStatusBookingOperasiFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusBookingOperasi[]
-    notIn?: $Enums.StatusBookingOperasi[]
-    not?: NestedEnumStatusBookingOperasiFilter<$PrismaModel> | $Enums.StatusBookingOperasi
-  }
-
-  export type NestedEnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusBookingOperasi[]
-    notIn?: $Enums.StatusBookingOperasi[]
-    not?: NestedEnumStatusBookingOperasiWithAggregatesFilter<$PrismaModel> | $Enums.StatusBookingOperasi
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
-    _max?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
-  }
-
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | null
@@ -20704,20 +24551,6 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedEnumStatusPeriksaLabNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusPeriksaLab | EnumStatusPeriksaLabFieldRefInput<$PrismaModel> | null
-    in?: $Enums.StatusPeriksaLab[] | null
-    notIn?: $Enums.StatusPeriksaLab[] | null
-    not?: NestedEnumStatusPeriksaLabNullableFilter<$PrismaModel> | $Enums.StatusPeriksaLab | null
-  }
-
-  export type NestedEnumKategoriPeriksaLabNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.KategoriPeriksaLab | EnumKategoriPeriksaLabFieldRefInput<$PrismaModel> | null
-    in?: $Enums.KategoriPeriksaLab[] | null
-    notIn?: $Enums.KategoriPeriksaLab[] | null
-    not?: NestedEnumKategoriPeriksaLabNullableFilter<$PrismaModel> | $Enums.KategoriPeriksaLab | null
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -20763,6 +24596,20 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStatusPeriksaLabNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusPeriksaLab | EnumStatusPeriksaLabFieldRefInput<$PrismaModel> | null
+    in?: $Enums.StatusPeriksaLab[] | null
+    notIn?: $Enums.StatusPeriksaLab[] | null
+    not?: NestedEnumStatusPeriksaLabNullableFilter<$PrismaModel> | $Enums.StatusPeriksaLab | null
+  }
+
+  export type NestedEnumKategoriPeriksaLabNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.KategoriPeriksaLab | EnumKategoriPeriksaLabFieldRefInput<$PrismaModel> | null
+    in?: $Enums.KategoriPeriksaLab[] | null
+    notIn?: $Enums.KategoriPeriksaLab[] | null
+    not?: NestedEnumKategoriPeriksaLabNullableFilter<$PrismaModel> | $Enums.KategoriPeriksaLab | null
   }
 
   export type NestedEnumStatusPeriksaLabNullableWithAggregatesFilter<$PrismaModel = never> = {

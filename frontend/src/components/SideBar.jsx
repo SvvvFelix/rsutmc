@@ -4,7 +4,9 @@ import {
   LayoutDashboard,
   Bed,
   Cross,
-  Briefcase
+  Stethoscope,
+  Pill,
+  Scissors,
 } from "lucide-react";
 
 import "../styles/Sidebar.css";
@@ -35,12 +37,16 @@ export default function Sidebar() {
           <span>Bed</span>
         </NavLink>
         <NavLink to="/poli">
-          <Briefcase />
+          <Stethoscope />
           <span>PoliKlinik</span>
         </NavLink>
         <NavLink to="/farmasi">
-          <Briefcase />
+          <Pill />
           <span>Farmasi</span>
+        </NavLink>
+        <NavLink to="/Bedah">
+          <Scissors />
+          <span>Bedah</span>
         </NavLink>
       </nav>
 

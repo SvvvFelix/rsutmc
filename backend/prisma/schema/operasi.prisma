@@ -1,24 +1,98 @@
+model Operasi {
+  no_rawat               String   @db.VarChar(17)
+  tgl_operasi            DateTime @db.DateTime(0)
+  jenis_anasthesi        String?  @db.VarChar(8)
+  kategori               String?  @default("-") @db.VarChar(10)
 
+  operator1              String   @db.VarChar(20)
+  operator2              String?  @db.VarChar(20)
+  operator3              String?  @db.VarChar(20)
 
-model booking_operasi {
-  no_rawat    String              @db.VarChar(17)
-  kode_paket  String              @db.VarChar(15)
-  tanggal     DateTime            @db.Date
-  jam_mulai   DateTime            @db.Time(0)
-  jam_selesai DateTime            @db.Time(0)
-  status      StatusBookingOperasi
-  kd_dokter   String              @db.VarChar(20)
-  kd_ruang_ok String              @db.VarChar(3)
+  asisten_operator1      String?  @db.VarChar(20)
+  asisten_operator2      String?  @db.VarChar(20)
+  asisten_operator3      String?  @db.VarChar(20)
 
-  @@id([no_rawat, kode_paket, tanggal, jam_mulai])
-  @@map("booking_operasi")
+  instrumen              String?  @db.VarChar(20)
+  dokter_anak            String?  @db.VarChar(20)
+  perawaat_resusitas     String?  @db.VarChar(20)
+  dokter_anestesi        String?  @db.VarChar(20)
+  asisten_anestesi       String?  @db.VarChar(20)
+  asisten_anestesi2      String?  @db.VarChar(20)
+
+  bidan                  String?  @db.VarChar(20)
+  bidan2                 String?  @db.VarChar(20)
+  bidan3                 String?  @db.VarChar(20)
+
+  perawat_luar           String?  @db.VarChar(20)
+
+  omloop                 String?  @db.VarChar(20)
+  omloop2                String?  @db.VarChar(20)
+  omloop3                String?  @db.VarChar(20)
+  omloop4                String?  @db.VarChar(20)
+  omloop5                String?  @db.VarChar(20)
+
+  dokter_pjanak          String?  @db.VarChar(20)
+  dokter_umum            String?  @db.VarChar(20)
+
+  kode_paket             String   @db.VarChar(15)
+
+  biayaoperator1         Float?   @db.Double
+  biayaoperator2         Float?   @db.Double
+  biayaoperator3         Float?   @db.Double
+
+  biayaasisten_operator1 Float?   @db.Double
+  biayaasisten_operator2 Float?   @db.Double
+  biayaasisten_operator3 Float?   @db.Double
+
+  biayainstrumen         Float?   @db.Double
+  biayadokter_anak       Float?   @db.Double
+  biayaperawaat_resusitas Float?  @db.Double
+  biayadokter_anestesi   Float?   @db.Double
+
+  biayaasisten_anestesi  Float?   @db.Double
+  biayaasisten_anestesi2 Float?   @db.Double
+
+  biayabidan             Float?   @db.Double
+  biayabidan2            Float?   @db.Double
+  biayabidan3            Float?   @db.Double
+
+  biayaperawat_luar      Float?   @db.Double
+  biayaalat              Float?   @db.Double
+  biayasewaok            Float?   @db.Double
+  akomodasi              Float?   @db.Double
+  bagian_rs              Float?   @db.Double
+
+  biaya_omloop           Float?   @db.Double
+  biaya_omloop2          Float?   @db.Double
+  biaya_omloop3          Float?   @db.Double
+  biaya_omloop4          Float?   @db.Double
+  biaya_omloop5          Float?   @db.Double
+
+  biayasarpras           Float?   @db.Double
+  biaya_dokter_pjanak    Float?   @db.Double
+  biaya_dokter_umum      Float?   @db.Double
+
+  status                 String?  @db.VarChar(5)
+
+  @@id([no_rawat, tgl_operasi, kode_paket])
+  @@map("operasi")
 }
 
+enum KategoriOperasi {
+  MINUS     @map("-")
+  KHUSUS    @map("Khusus")
+  BESAR     @map("Besar")
+  SEDANG    @map("Sedang")
+  KECIL     @map("Kecil")
+  ELEKTIVE  @map("Elektive")
+  EMERGENCY @map("Emergency")
 
-enum StatusBookingOperasi {
-  Menunggu
-  Proses_Operasi @map("Proses Operasi")
-  Selesai
+  @@map("kategori_operasi")
+}
 
-  @@map("status_booking_operasi")
+enum StatusOperasi {
+  RANAP @map("Ranap")
+  RALAN @map("Ralan")
+
+  @@map("status_operasi")
 }

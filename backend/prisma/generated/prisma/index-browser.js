@@ -120,6 +120,17 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.Booking_operasiScalarFieldEnum = {
+  no_rawat: 'no_rawat',
+  kode_paket: 'kode_paket',
+  tanggal: 'tanggal',
+  jam_mulai: 'jam_mulai',
+  jam_selesai: 'jam_selesai',
+  status: 'status',
+  kd_dokter: 'kd_dokter',
+  kd_ruang_ok: 'kd_ruang_ok'
+};
+
 exports.Prisma.DatabarangScalarFieldEnum = {
   kode_brng: 'kode_brng',
   nama_brng: 'nama_brng',
@@ -206,15 +217,64 @@ exports.Prisma.KamarScalarFieldEnum = {
   statusData: 'statusData'
 };
 
-exports.Prisma.Booking_operasiScalarFieldEnum = {
+exports.Prisma.OperasiScalarFieldEnum = {
   no_rawat: 'no_rawat',
+  tgl_operasi: 'tgl_operasi',
+  jenis_anasthesi: 'jenis_anasthesi',
+  kategori: 'kategori',
+  operator1: 'operator1',
+  operator2: 'operator2',
+  operator3: 'operator3',
+  asisten_operator1: 'asisten_operator1',
+  asisten_operator2: 'asisten_operator2',
+  asisten_operator3: 'asisten_operator3',
+  instrumen: 'instrumen',
+  dokter_anak: 'dokter_anak',
+  perawaat_resusitas: 'perawaat_resusitas',
+  dokter_anestesi: 'dokter_anestesi',
+  asisten_anestesi: 'asisten_anestesi',
+  asisten_anestesi2: 'asisten_anestesi2',
+  bidan: 'bidan',
+  bidan2: 'bidan2',
+  bidan3: 'bidan3',
+  perawat_luar: 'perawat_luar',
+  omloop: 'omloop',
+  omloop2: 'omloop2',
+  omloop3: 'omloop3',
+  omloop4: 'omloop4',
+  omloop5: 'omloop5',
+  dokter_pjanak: 'dokter_pjanak',
+  dokter_umum: 'dokter_umum',
   kode_paket: 'kode_paket',
-  tanggal: 'tanggal',
-  jam_mulai: 'jam_mulai',
-  jam_selesai: 'jam_selesai',
-  status: 'status',
-  kd_dokter: 'kd_dokter',
-  kd_ruang_ok: 'kd_ruang_ok'
+  biayaoperator1: 'biayaoperator1',
+  biayaoperator2: 'biayaoperator2',
+  biayaoperator3: 'biayaoperator3',
+  biayaasisten_operator1: 'biayaasisten_operator1',
+  biayaasisten_operator2: 'biayaasisten_operator2',
+  biayaasisten_operator3: 'biayaasisten_operator3',
+  biayainstrumen: 'biayainstrumen',
+  biayadokter_anak: 'biayadokter_anak',
+  biayaperawaat_resusitas: 'biayaperawaat_resusitas',
+  biayadokter_anestesi: 'biayadokter_anestesi',
+  biayaasisten_anestesi: 'biayaasisten_anestesi',
+  biayaasisten_anestesi2: 'biayaasisten_anestesi2',
+  biayabidan: 'biayabidan',
+  biayabidan2: 'biayabidan2',
+  biayabidan3: 'biayabidan3',
+  biayaperawat_luar: 'biayaperawat_luar',
+  biayaalat: 'biayaalat',
+  biayasewaok: 'biayasewaok',
+  akomodasi: 'akomodasi',
+  bagian_rs: 'bagian_rs',
+  biaya_omloop: 'biaya_omloop',
+  biaya_omloop2: 'biaya_omloop2',
+  biaya_omloop3: 'biaya_omloop3',
+  biaya_omloop4: 'biaya_omloop4',
+  biaya_omloop5: 'biaya_omloop5',
+  biayasarpras: 'biayasarpras',
+  biaya_dokter_pjanak: 'biaya_dokter_pjanak',
+  biaya_dokter_umum: 'biaya_dokter_umum',
+  status: 'status'
 };
 
 exports.Prisma.PeriksaLabScalarFieldEnum = {
@@ -296,6 +356,11 @@ exports.Prisma.ResepObatScalarFieldEnum = {
   jam_penyerahan: 'jam_penyerahan'
 };
 
+exports.Prisma.RuangOkScalarFieldEnum = {
+  kd_ruang_ok: 'kd_ruang_ok',
+  nm_ruang_ok: 'nm_ruang_ok'
+};
+
 exports.Prisma.TelaahFarmasiScalarFieldEnum = {
   no_resep: 'no_resep',
   resep_identifikasi_pasien: 'resep_identifikasi_pasien',
@@ -325,6 +390,13 @@ exports.Prisma.TelaahFarmasiScalarFieldEnum = {
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.booking_operasiOrderByRelevanceFieldEnum = {
+  no_rawat: 'no_rawat',
+  kode_paket: 'kode_paket',
+  kd_dokter: 'kd_dokter',
+  kd_ruang_ok: 'kd_ruang_ok'
 };
 
 exports.Prisma.databarangOrderByRelevanceFieldEnum = {
@@ -379,16 +451,40 @@ exports.Prisma.KamarOrderByRelevanceFieldEnum = {
   kdBangsal: 'kdBangsal'
 };
 
-exports.Prisma.booking_operasiOrderByRelevanceFieldEnum = {
-  no_rawat: 'no_rawat',
-  kode_paket: 'kode_paket',
-  kd_dokter: 'kd_dokter',
-  kd_ruang_ok: 'kd_ruang_ok'
-};
-
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
+};
+
+exports.Prisma.OperasiOrderByRelevanceFieldEnum = {
+  no_rawat: 'no_rawat',
+  jenis_anasthesi: 'jenis_anasthesi',
+  kategori: 'kategori',
+  operator1: 'operator1',
+  operator2: 'operator2',
+  operator3: 'operator3',
+  asisten_operator1: 'asisten_operator1',
+  asisten_operator2: 'asisten_operator2',
+  asisten_operator3: 'asisten_operator3',
+  instrumen: 'instrumen',
+  dokter_anak: 'dokter_anak',
+  perawaat_resusitas: 'perawaat_resusitas',
+  dokter_anestesi: 'dokter_anestesi',
+  asisten_anestesi: 'asisten_anestesi',
+  asisten_anestesi2: 'asisten_anestesi2',
+  bidan: 'bidan',
+  bidan2: 'bidan2',
+  bidan3: 'bidan3',
+  perawat_luar: 'perawat_luar',
+  omloop: 'omloop',
+  omloop2: 'omloop2',
+  omloop3: 'omloop3',
+  omloop4: 'omloop4',
+  omloop5: 'omloop5',
+  dokter_pjanak: 'dokter_pjanak',
+  dokter_umum: 'dokter_umum',
+  kode_paket: 'kode_paket',
+  status: 'status'
 };
 
 exports.Prisma.PeriksaLabOrderByRelevanceFieldEnum = {
@@ -433,6 +529,11 @@ exports.Prisma.ResepObatOrderByRelevanceFieldEnum = {
   kd_dokter: 'kd_dokter'
 };
 
+exports.Prisma.RuangOkOrderByRelevanceFieldEnum = {
+  kd_ruang_ok: 'kd_ruang_ok',
+  nm_ruang_ok: 'nm_ruang_ok'
+};
+
 exports.Prisma.TelaahFarmasiOrderByRelevanceFieldEnum = {
   no_resep: 'no_resep',
   resep_ket_identifikasi_pasien: 'resep_ket_identifikasi_pasien',
@@ -445,6 +546,12 @@ exports.Prisma.TelaahFarmasiOrderByRelevanceFieldEnum = {
   resep_ket_kontra_indikasi_obat: 'resep_ket_kontra_indikasi_obat',
   nip: 'nip'
 };
+exports.StatusBookingOperasi = exports.$Enums.StatusBookingOperasi = {
+  Menunggu: 'Menunggu',
+  Proses_Operasi: 'Proses_Operasi',
+  Selesai: 'Selesai'
+};
+
 exports.StatusBarang = exports.$Enums.StatusBarang = {
   AKTIF: 'AKTIF',
   NONAKTIF: 'NONAKTIF'
@@ -522,12 +629,6 @@ exports.KelasKamar = exports.$Enums.KelasKamar = {
 exports.StatusData = exports.$Enums.StatusData = {
   NON_AKTIF: 'NON_AKTIF',
   AKTIF: 'AKTIF'
-};
-
-exports.StatusBookingOperasi = exports.$Enums.StatusBookingOperasi = {
-  Menunggu: 'Menunggu',
-  Proses_Operasi: 'Proses_Operasi',
-  Selesai: 'Selesai'
 };
 
 exports.StatusPeriksaLab = exports.$Enums.StatusPeriksaLab = {
@@ -608,18 +709,20 @@ exports.TelaahStatus = exports.$Enums.TelaahStatus = {
 };
 
 exports.Prisma.ModelName = {
+  booking_operasi: 'booking_operasi',
   databarang: 'databarang',
   DataTriaseIgd: 'DataTriaseIgd',
   DetailNotaInap: 'DetailNotaInap',
   DetailNotaJalan: 'DetailNotaJalan',
   dokter: 'dokter',
   Kamar: 'Kamar',
-  booking_operasi: 'booking_operasi',
+  Operasi: 'Operasi',
   PeriksaLab: 'PeriksaLab',
   Petugas: 'Petugas',
   Poliklinik: 'Poliklinik',
   RegPeriksa: 'RegPeriksa',
   ResepObat: 'ResepObat',
+  RuangOk: 'RuangOk',
   TelaahFarmasi: 'TelaahFarmasi'
 };
 

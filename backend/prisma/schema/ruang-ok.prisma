@@ -1,0 +1,6 @@
+model RuangOk {
+  kd_ruang_ok String @id @db.VarChar(3)
+  nm_ruang_ok String @db.VarChar(50)
+
+  @@map("ruang_ok")
+}

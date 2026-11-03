@@ -1,15 +1,14 @@
 
 import prisma from "../config/prisma.js";
-import { getDataHarianPrismaOrm } from "../utils/dateForPrismaOrm.js";
+import { getDataHarian } from "../utils/dateForPrismaQueryRaw.js";
 
 export class BedahService {
     async statusBedah(tanggal) {
-        const { start, end } = getDataHarianPrismaOrm(tanggal);
+        const { start, end } = getDataHarian(tanggal);
 
         const bedah = await prisma.$queryRaw`
             SELECT
                 d.nm_dokter,
-                bo.kode_paket,
                 bo.kd_ruang_ok,
                 COUNT(*) AS total_operasi,
 
@@ -42,6 +41,9 @@ export class BedahService {
             INNER JOIN dokter d
                 ON bo.kd_dokter = d.kd_dokter
 
+            LEFT JOIN operasi o
+            ON bo.no_rawat = o.no_rawat
+
             WHERE
                 r.tgl_registrasi >= ${start}
                 AND r.tgl_registrasi < ${end}
@@ -51,7 +53,6 @@ export class BedahService {
 
             GROUP BY
                 d.nm_dokter,
-                bo.kode_paket,
                 bo.kd_ruang_ok
 
             ORDER BY bo.kd_ruang_ok
@@ -62,75 +63,93 @@ export class BedahService {
         }
 
         const dataBedah = bedah.map((item) => ({
-            nama_dokter: item.nm_dokter,
-            kode_paket: Number(item.kode_paket ?? 0),
-            kode_ruang_ok: Number(item.kd_ruang_ok ?? 0),
+            nama_dokter: item.nm_dokter ?? "-",
+            kode_ruang_ok: item.kd_ruang_ok ?? "-",
             total_operasi: Number(item.total_operasi ?? 0),
             proses_menunggu: Number(item.proses_menunggu ?? 0),
             proses_operasi: Number(item.proses_operasi ?? 0),
             proses_selesai: Number(item.proses_selesai ?? 0),
         }));
 
-        const dataBedahValidasi = [];
-
-        for (const item of dataBedah) {
-            const nama_dokter =
-                item.nama_dokter != null ? item.nama_dokter : "-";
-
-            const kode_paket =
-                item.kode_paket != null ? item.kode_paket : 0;
-
-            const kode_ruang_ok =
-                item.kode_ruang_ok != null ? item.kode_ruang_ok : 0;
-
-            const total_operasi =
-                item.total_operasi != null ? item.total_operasi : 0;
-
-            const proses_menunggu =
-                item.proses_menunggu != null ? item.proses_menunggu : 0;
-
-            const proses_operasi =
-                item.proses_operasi != null ? item.proses_operasi : 0;
-
-            const proses_selesai =
-                item.proses_selesai != null ? item.proses_selesai : 0;
-
-            dataBedahValidasi.push({
-                nama_dokter,
-                kode_paket,
-                kode_ruang_ok,
-                total_operasi,
-                proses_menunggu,
-                proses_operasi,
-                proses_selesai,
-            });
-        }
-
         const alertMessage = [];
 
-        for (const data of dataBedahValidasi) {
+        for (const data of dataBedah) {
             if (data.proses_menunggu > 0) {
                 alertMessage.push(
                     `${data.nama_dokter} memiliki ${data.proses_menunggu} operasi menunggu`
                 );
-            }
+            } else 
 
             if (data.proses_operasi > 0) {
                 alertMessage.push(
                     `${data.nama_dokter} memiliki ${data.proses_operasi} operasi sedang berlangsung`
                 );
-            }
+            } 
 
             if (data.proses_selesai > 0) {
                 alertMessage.push(
                     `${data.nama_dokter} sudah menyelesaikan ${data.proses_selesai} operasi `
                 )
-            }
+            } 
         }
 
+
         return {
-            ringkasan_bedah: dataBedahValidasi,
-            alert_message: alertMessage,
+            ringkasan_bedah_hari_ini: dataBedah,
+            alert_message_hari_ini: alertMessage,
         };
+    }
+
+    async alertMessage() {
+        const alert = await prisma.$queryRaw`
+        SELECT
+        d.nm_dokter,
+        bo.no_rawat,
+        bo.kd_ruang_ok,
+        bo.status
+
+    FROM booking_operasi bo
+
+    INNER JOIN dokter d
+        ON bo.kd_dokter = d.kd_dokter
+
+    INNER JOIN reg_periksa r
+        ON bo.no_rawat = r.no_rawat
+
+    WHERE
+        bo.status = 'Menunggu'
+        AND r.stts != 'Batal'
+        AND r.stts_daftar IN ('Lama', 'Baru')
+        AND bo.kd_ruang_ok IS NOT NULL
+
+    ORDER BY bo.kd_ruang_ok
+    `
+
+    
+
+    const dataBelumOperasi = alert.map((item) => ({
+        nomor_rawat: item.no_rawat,
+        nama_dokter: item.nm_dokter,
+        kode_ruang_ok: item.kd_ruang_ok,
+        pasien_menunggu: item.status,
+    }))
+
+
+    return {
+        message: dataBelumOperasi,
+    }
+
+    }
+
+    async mainFunction(tanggal) {
+        const [statusBedah, alertMessage] = await Promise.all([
+            this.statusBedah(tanggal),
+            this.alertMessage(),
+        ])
+
+        return {
+            bedah: statusBedah,
+            alert_message: alertMessage,
+        }
     }
 }
