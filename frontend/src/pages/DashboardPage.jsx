@@ -64,6 +64,14 @@ const FARMASI_CONFIG = [
   { field: "total_farmasi_rawat_inap", title: "Farmasi rawat inap" },
 ];
 
+// Bedah: field = nama properti di dashboard.Bedah (huruf besar "B").
+// Berbeda dengan poli_Bedah, yang menghitung kunjungan poli.
+const BEDAH_CONFIG = [
+  { field: "total_antrian_operasi", title: "Menunggu", tone: "amber" },
+  { field: "total_operasi_berlangsung", title: "Sedang berlangsung", tone: "teal" },
+  { field: "total_operasi_selesai", title: "Selesai", tone: "blue" },
+];
+
 /* =========================================================
  * HELPERS
  * ========================================================= */
@@ -150,7 +158,7 @@ function SectionHead({ title, description, aside }) {
 }
 
 /**
- * Tabel dengan bar proporsional, dipakai oleh status, laboratorium, farmasi, dan poli.
+ * Tabel dengan bar proporsional, dipakai oleh status, laboratorium, farmasi, bedah, dan poli.
  *
  * rows      : [{ id, title, total, tone? }]
  * barBase   : nilai yang dianggap 100% untuk bar
@@ -341,6 +349,19 @@ export default function DashboardPage() {
         id: field,
         title,
         total: num(dashboard?.farmasi?.[field]),
+      })),
+    [dashboard]
+  );
+
+  const bedahTotal = num(dashboard?.Bedah?.total_operasi);
+
+  const bedahRows = useMemo(
+    () =>
+      BEDAH_CONFIG.map(({ field, title, tone }) => ({
+        id: field,
+        title,
+        tone,
+        total: num(dashboard?.Bedah?.[field]),
       })),
     [dashboard]
   );
@@ -545,28 +566,45 @@ export default function DashboardPage() {
         </section>
       </div>
 
-      {/* ===== FARMASI ===== */}
-      <section className="dashboard-section">
-        <SectionHead
-          title="Farmasi"
-          description={`Total ${formatNumber(farmasiTotal)} resep ${periode}.`}
-        />
+      {/* ===== FARMASI + BEDAH (berdampingan) ===== */}
+      <div className="ds-grid-2">
+        <section className="dashboard-section">
+          <SectionHead
+            title="Farmasi"
+            description={`Total ${formatNumber(farmasiTotal)} resep ${periode}.`}
+          />
 
-        <BarTable
-          labelHead="Layanan"
-          valueHead="Resep"
-          rows={farmasiRows}
-          barBase={farmasiTotal}
-          shareBase={farmasiTotal}
-        />
-      </section>
+          <BarTable
+            labelHead="Layanan"
+            valueHead="Resep"
+            rows={farmasiRows}
+            barBase={farmasiTotal}
+            shareBase={farmasiTotal}
+          />
+        </section>
+
+        <section className="dashboard-section">
+          <SectionHead
+            title="Bedah"
+            description={`Total ${formatNumber(bedahTotal)} operasi ${periode}.`}
+          />
+
+          <BarTable
+            labelHead="Status operasi"
+            valueHead="Operasi"
+            rows={bedahRows}
+            barBase={bedahTotal}
+            shareBase={bedahTotal}
+          />
+        </section>
+      </div>
 
       {/* ===== PENDAPATAN ===== */}
       <section className="dashboard-section">
         <SectionHead title="Pendapatan hari ini" />
 
         <div className="pendapatan-dashboard-grid section-panel">
-          <PendapatanHarianCard tanggal={tanggal}/>
+          <PendapatanHarianCard tanggal={tanggal} />
         </div>
       </section>
 
@@ -575,7 +613,7 @@ export default function DashboardPage() {
         <SectionHead title="Tren kunjungan" />
 
         <div className="chart-panel">
-          <Chart tanggal={tanggal}/>
+          <Chart tanggal={tanggal} />
         </div>
       </section>
 

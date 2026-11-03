@@ -13,7 +13,7 @@
      6.  Alert antrian
      7.  Ringkasan pasien
      8.  Panel (pendapatan & chart)
-     9.  Tabel (status, laboratorium, farmasi & poliklinik)
+     9.  Tabel (status, laboratorium, farmasi, bedah & poliklinik)
      10. Skeleton
      11. Responsive
      12. Reduced motion
@@ -569,7 +569,7 @@
 }
 
 /* =========================================================
-   9. TABEL (status pemeriksaan, laboratorium, farmasi & poliklinik)
+   9. TABEL (status pemeriksaan, laboratorium, farmasi, bedah & poliklinik)
    ========================================================= */
 
 .ds-table-wrap {
@@ -677,7 +677,7 @@
   color: var(--tone);
 }
 
-/* Dua tabel berdampingan */
+/* Dua tabel berdampingan (status + lab, farmasi + bedah) */
 .ds-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

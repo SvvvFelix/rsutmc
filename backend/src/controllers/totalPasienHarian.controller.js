@@ -24,6 +24,7 @@ export const getTotalDataHarian = async (req, res) => {
       dataRanap,
       dataIgd,
       dataFarmasi,
+      dataOperasi,
       dataLabRalan,
       dataLabRanap,
       dataLabPa,
@@ -212,6 +213,58 @@ export const getTotalDataHarian = async (req, res) => {
         WHERE r.tgl_registrasi >= ${start}
         AND r.tgl_registrasi < ${end}
         AND r.stts_daftar IN ('Lama','Baru')
+        `,
+
+        prisma.$queryRaw`
+            SELECT
+                d.nm_dokter,
+                bo.kd_ruang_ok,
+                COUNT(*) AS total_operasi,
+
+                SUM(
+                    CASE
+                        WHEN bo.status = 'Menunggu' THEN 1
+                        ELSE 0
+                    END
+                ) AS proses_menunggu,
+
+                SUM(
+                    CASE
+                        WHEN bo.status = 'Proses Operasi' THEN 1
+                        ELSE 0
+                    END
+                ) AS proses_operasi,
+
+                SUM(
+                    CASE
+                        WHEN bo.status = 'Selesai' THEN 1
+                        ELSE 0
+                    END
+                ) AS proses_selesai
+
+            FROM booking_operasi bo
+
+            INNER JOIN reg_periksa r
+                ON bo.no_rawat = r.no_rawat
+
+            INNER JOIN dokter d
+                ON bo.kd_dokter = d.kd_dokter
+
+            LEFT JOIN operasi o
+            ON bo.no_rawat = o.no_rawat
+
+            WHERE
+                r.tgl_registrasi >= ${start}
+                AND r.tgl_registrasi < ${end}
+                AND r.stts != 'Batal'
+                AND r.stts_daftar IN ('Lama', 'Baru')
+                AND bo.kd_ruang_ok IS NOT NULL
+
+            GROUP BY
+                d.nm_dokter,
+                bo.kd_ruang_ok
+
+            ORDER BY bo.kd_ruang_ok
         `,
 
 
@@ -519,6 +572,11 @@ export const getTotalDataHarian = async (req, res) => {
     const totalFarmasiRawatjalan = Number(dataFarmasi[0]?.total_resep_rawat_jalan ?? 0)
     const totalFarmasiRawatInap = Number(dataFarmasi[0]?.total_resep_rawat_inap ?? 0)
 
+    const totalOperasi = Number(dataOperasi[0]?.total_operasi ?? 0)
+    const totalOperasiMenunggu = Number(dataOperasi[0]?.proses_menunggu ?? 0)
+    const totalOperasiBerlangsung = Number(dataOperasi[0]?.proses_operasi ?? 0)
+    const totalOperasiSelesai = Number(dataOperasi[0]?.proses_selesai ?? 0)
+
     const totalLabRalan = Number(
       dataLabRalan[0]?.total_laboratorium_ralan ?? 0,
     );
@@ -635,6 +693,13 @@ export const getTotalDataHarian = async (req, res) => {
           total_farmasi: totalFarmasi,
           total_farmasi_rawat_jalan: totalFarmasiRawatjalan,
           total_farmasi_rawat_inap: totalFarmasiRawatInap,
+        },
+
+        Bedah: {
+          total_operasi: totalOperasi,
+          total_antrian_operasi: totalOperasiMenunggu,
+          total_operasi_berlangsung: totalOperasiBerlangsung,
+          total_operasi_selesai: totalOperasiSelesai,
         },
 
         ringkasan: {
