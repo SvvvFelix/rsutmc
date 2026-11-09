@@ -1,0 +1,18 @@
+model Opname {
+  kode_brng  String   @db.VarChar(15)
+  h_beli     Float?   @db.Double
+  tanggal    DateTime @db.Date
+  stok       Float?   @db.Double
+  real       Float?   @db.Double
+  selisih    Float?   @db.Double
+  nomihilang Float?   @db.Double
+  lebih      Float?   @db.Double
+  nomilebih  Float?   @db.Double
+  keterangan String?  @db.VarChar(60)
+  kd_bangsal String   @db.Char(5)
+  no_batch   String   @db.VarChar(20)
+  no_faktur  String   @db.VarChar(20)
+
+  @@id([kode_brng, tanggal, kd_bangsal, no_batch, no_faktur])
+  @@map("opname")
+}

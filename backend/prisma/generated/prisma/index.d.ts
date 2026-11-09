@@ -54,6 +54,11 @@ export type Kamar = $Result.DefaultSelection<Prisma.$KamarPayload>
  */
 export type Operasi = $Result.DefaultSelection<Prisma.$OperasiPayload>
 /**
+ * Model Opname
+ * 
+ */
+export type Opname = $Result.DefaultSelection<Prisma.$OpnamePayload>
+/**
  * Model PeriksaLab
  * 
  */
@@ -662,6 +667,16 @@ export class PrismaClient<
   get operasi(): Prisma.OperasiDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.opname`: Exposes CRUD operations for the **Opname** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Opnames
+    * const opnames = await prisma.opname.findMany()
+    * ```
+    */
+  get opname(): Prisma.OpnameDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.periksaLab`: Exposes CRUD operations for the **PeriksaLab** model.
     * Example usage:
     * ```ts
@@ -1172,6 +1187,7 @@ export namespace Prisma {
     dokter: 'dokter',
     Kamar: 'Kamar',
     Operasi: 'Operasi',
+    Opname: 'Opname',
     PeriksaLab: 'PeriksaLab',
     Petugas: 'Petugas',
     Poliklinik: 'Poliklinik',
@@ -1194,7 +1210,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "booking_operasi" | "databarang" | "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "kamar" | "operasi" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "ruangOk" | "telaahFarmasi"
+      modelProps: "booking_operasi" | "databarang" | "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "kamar" | "operasi" | "opname" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "ruangOk" | "telaahFarmasi"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1723,6 +1739,72 @@ export namespace Prisma {
           count: {
             args: Prisma.OperasiCountArgs<ExtArgs>
             result: $Utils.Optional<OperasiCountAggregateOutputType> | number
+          }
+        }
+      }
+      Opname: {
+        payload: Prisma.$OpnamePayload<ExtArgs>
+        fields: Prisma.OpnameFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OpnameFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpnamePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OpnameFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpnamePayload>
+          }
+          findFirst: {
+            args: Prisma.OpnameFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpnamePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OpnameFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpnamePayload>
+          }
+          findMany: {
+            args: Prisma.OpnameFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpnamePayload>[]
+          }
+          create: {
+            args: Prisma.OpnameCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpnamePayload>
+          }
+          createMany: {
+            args: Prisma.OpnameCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OpnameDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpnamePayload>
+          }
+          update: {
+            args: Prisma.OpnameUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpnamePayload>
+          }
+          deleteMany: {
+            args: Prisma.OpnameDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OpnameUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OpnameUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpnamePayload>
+          }
+          aggregate: {
+            args: Prisma.OpnameAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOpname>
+          }
+          groupBy: {
+            args: Prisma.OpnameGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OpnameGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OpnameCountArgs<ExtArgs>
+            result: $Utils.Optional<OpnameCountAggregateOutputType> | number
           }
         }
       }
@@ -2304,6 +2386,7 @@ export namespace Prisma {
     dokter?: dokterOmit
     kamar?: KamarOmit
     operasi?: OperasiOmit
+    opname?: OpnameOmit
     periksaLab?: PeriksaLabOmit
     petugas?: PetugasOmit
     poliklinik?: PoliklinikOmit
@@ -10986,6 +11069,1039 @@ export namespace Prisma {
 
 
   /**
+   * Model Opname
+   */
+
+  export type AggregateOpname = {
+    _count: OpnameCountAggregateOutputType | null
+    _avg: OpnameAvgAggregateOutputType | null
+    _sum: OpnameSumAggregateOutputType | null
+    _min: OpnameMinAggregateOutputType | null
+    _max: OpnameMaxAggregateOutputType | null
+  }
+
+  export type OpnameAvgAggregateOutputType = {
+    h_beli: number | null
+    stok: number | null
+    real: number | null
+    selisih: number | null
+    nomihilang: number | null
+    lebih: number | null
+    nomilebih: number | null
+  }
+
+  export type OpnameSumAggregateOutputType = {
+    h_beli: number | null
+    stok: number | null
+    real: number | null
+    selisih: number | null
+    nomihilang: number | null
+    lebih: number | null
+    nomilebih: number | null
+  }
+
+  export type OpnameMinAggregateOutputType = {
+    kode_brng: string | null
+    h_beli: number | null
+    tanggal: Date | null
+    stok: number | null
+    real: number | null
+    selisih: number | null
+    nomihilang: number | null
+    lebih: number | null
+    nomilebih: number | null
+    keterangan: string | null
+    kd_bangsal: string | null
+    no_batch: string | null
+    no_faktur: string | null
+  }
+
+  export type OpnameMaxAggregateOutputType = {
+    kode_brng: string | null
+    h_beli: number | null
+    tanggal: Date | null
+    stok: number | null
+    real: number | null
+    selisih: number | null
+    nomihilang: number | null
+    lebih: number | null
+    nomilebih: number | null
+    keterangan: string | null
+    kd_bangsal: string | null
+    no_batch: string | null
+    no_faktur: string | null
+  }
+
+  export type OpnameCountAggregateOutputType = {
+    kode_brng: number
+    h_beli: number
+    tanggal: number
+    stok: number
+    real: number
+    selisih: number
+    nomihilang: number
+    lebih: number
+    nomilebih: number
+    keterangan: number
+    kd_bangsal: number
+    no_batch: number
+    no_faktur: number
+    _all: number
+  }
+
+
+  export type OpnameAvgAggregateInputType = {
+    h_beli?: true
+    stok?: true
+    real?: true
+    selisih?: true
+    nomihilang?: true
+    lebih?: true
+    nomilebih?: true
+  }
+
+  export type OpnameSumAggregateInputType = {
+    h_beli?: true
+    stok?: true
+    real?: true
+    selisih?: true
+    nomihilang?: true
+    lebih?: true
+    nomilebih?: true
+  }
+
+  export type OpnameMinAggregateInputType = {
+    kode_brng?: true
+    h_beli?: true
+    tanggal?: true
+    stok?: true
+    real?: true
+    selisih?: true
+    nomihilang?: true
+    lebih?: true
+    nomilebih?: true
+    keterangan?: true
+    kd_bangsal?: true
+    no_batch?: true
+    no_faktur?: true
+  }
+
+  export type OpnameMaxAggregateInputType = {
+    kode_brng?: true
+    h_beli?: true
+    tanggal?: true
+    stok?: true
+    real?: true
+    selisih?: true
+    nomihilang?: true
+    lebih?: true
+    nomilebih?: true
+    keterangan?: true
+    kd_bangsal?: true
+    no_batch?: true
+    no_faktur?: true
+  }
+
+  export type OpnameCountAggregateInputType = {
+    kode_brng?: true
+    h_beli?: true
+    tanggal?: true
+    stok?: true
+    real?: true
+    selisih?: true
+    nomihilang?: true
+    lebih?: true
+    nomilebih?: true
+    keterangan?: true
+    kd_bangsal?: true
+    no_batch?: true
+    no_faktur?: true
+    _all?: true
+  }
+
+  export type OpnameAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Opname to aggregate.
+     */
+    where?: OpnameWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Opnames to fetch.
+     */
+    orderBy?: OpnameOrderByWithRelationInput | OpnameOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OpnameWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Opnames from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Opnames.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Opnames
+    **/
+    _count?: true | OpnameCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OpnameAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OpnameSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OpnameMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OpnameMaxAggregateInputType
+  }
+
+  export type GetOpnameAggregateType<T extends OpnameAggregateArgs> = {
+        [P in keyof T & keyof AggregateOpname]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOpname[P]>
+      : GetScalarType<T[P], AggregateOpname[P]>
+  }
+
+
+
+
+  export type OpnameGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpnameWhereInput
+    orderBy?: OpnameOrderByWithAggregationInput | OpnameOrderByWithAggregationInput[]
+    by: OpnameScalarFieldEnum[] | OpnameScalarFieldEnum
+    having?: OpnameScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OpnameCountAggregateInputType | true
+    _avg?: OpnameAvgAggregateInputType
+    _sum?: OpnameSumAggregateInputType
+    _min?: OpnameMinAggregateInputType
+    _max?: OpnameMaxAggregateInputType
+  }
+
+  export type OpnameGroupByOutputType = {
+    kode_brng: string
+    h_beli: number | null
+    tanggal: Date
+    stok: number | null
+    real: number | null
+    selisih: number | null
+    nomihilang: number | null
+    lebih: number | null
+    nomilebih: number | null
+    keterangan: string | null
+    kd_bangsal: string
+    no_batch: string
+    no_faktur: string
+    _count: OpnameCountAggregateOutputType | null
+    _avg: OpnameAvgAggregateOutputType | null
+    _sum: OpnameSumAggregateOutputType | null
+    _min: OpnameMinAggregateOutputType | null
+    _max: OpnameMaxAggregateOutputType | null
+  }
+
+  type GetOpnameGroupByPayload<T extends OpnameGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OpnameGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OpnameGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OpnameGroupByOutputType[P]>
+            : GetScalarType<T[P], OpnameGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OpnameSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    kode_brng?: boolean
+    h_beli?: boolean
+    tanggal?: boolean
+    stok?: boolean
+    real?: boolean
+    selisih?: boolean
+    nomihilang?: boolean
+    lebih?: boolean
+    nomilebih?: boolean
+    keterangan?: boolean
+    kd_bangsal?: boolean
+    no_batch?: boolean
+    no_faktur?: boolean
+  }, ExtArgs["result"]["opname"]>
+
+
+
+  export type OpnameSelectScalar = {
+    kode_brng?: boolean
+    h_beli?: boolean
+    tanggal?: boolean
+    stok?: boolean
+    real?: boolean
+    selisih?: boolean
+    nomihilang?: boolean
+    lebih?: boolean
+    nomilebih?: boolean
+    keterangan?: boolean
+    kd_bangsal?: boolean
+    no_batch?: boolean
+    no_faktur?: boolean
+  }
+
+  export type OpnameOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"kode_brng" | "h_beli" | "tanggal" | "stok" | "real" | "selisih" | "nomihilang" | "lebih" | "nomilebih" | "keterangan" | "kd_bangsal" | "no_batch" | "no_faktur", ExtArgs["result"]["opname"]>
+
+  export type $OpnamePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Opname"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      kode_brng: string
+      h_beli: number | null
+      tanggal: Date
+      stok: number | null
+      real: number | null
+      selisih: number | null
+      nomihilang: number | null
+      lebih: number | null
+      nomilebih: number | null
+      keterangan: string | null
+      kd_bangsal: string
+      no_batch: string
+      no_faktur: string
+    }, ExtArgs["result"]["opname"]>
+    composites: {}
+  }
+
+  type OpnameGetPayload<S extends boolean | null | undefined | OpnameDefaultArgs> = $Result.GetResult<Prisma.$OpnamePayload, S>
+
+  type OpnameCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OpnameFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OpnameCountAggregateInputType | true
+    }
+
+  export interface OpnameDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Opname'], meta: { name: 'Opname' } }
+    /**
+     * Find zero or one Opname that matches the filter.
+     * @param {OpnameFindUniqueArgs} args - Arguments to find a Opname
+     * @example
+     * // Get one Opname
+     * const opname = await prisma.opname.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OpnameFindUniqueArgs>(args: SelectSubset<T, OpnameFindUniqueArgs<ExtArgs>>): Prisma__OpnameClient<$Result.GetResult<Prisma.$OpnamePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Opname that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OpnameFindUniqueOrThrowArgs} args - Arguments to find a Opname
+     * @example
+     * // Get one Opname
+     * const opname = await prisma.opname.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OpnameFindUniqueOrThrowArgs>(args: SelectSubset<T, OpnameFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OpnameClient<$Result.GetResult<Prisma.$OpnamePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Opname that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpnameFindFirstArgs} args - Arguments to find a Opname
+     * @example
+     * // Get one Opname
+     * const opname = await prisma.opname.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OpnameFindFirstArgs>(args?: SelectSubset<T, OpnameFindFirstArgs<ExtArgs>>): Prisma__OpnameClient<$Result.GetResult<Prisma.$OpnamePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Opname that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpnameFindFirstOrThrowArgs} args - Arguments to find a Opname
+     * @example
+     * // Get one Opname
+     * const opname = await prisma.opname.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OpnameFindFirstOrThrowArgs>(args?: SelectSubset<T, OpnameFindFirstOrThrowArgs<ExtArgs>>): Prisma__OpnameClient<$Result.GetResult<Prisma.$OpnamePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Opnames that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpnameFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Opnames
+     * const opnames = await prisma.opname.findMany()
+     * 
+     * // Get first 10 Opnames
+     * const opnames = await prisma.opname.findMany({ take: 10 })
+     * 
+     * // Only select the `kode_brng`
+     * const opnameWithKode_brngOnly = await prisma.opname.findMany({ select: { kode_brng: true } })
+     * 
+     */
+    findMany<T extends OpnameFindManyArgs>(args?: SelectSubset<T, OpnameFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpnamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Opname.
+     * @param {OpnameCreateArgs} args - Arguments to create a Opname.
+     * @example
+     * // Create one Opname
+     * const Opname = await prisma.opname.create({
+     *   data: {
+     *     // ... data to create a Opname
+     *   }
+     * })
+     * 
+     */
+    create<T extends OpnameCreateArgs>(args: SelectSubset<T, OpnameCreateArgs<ExtArgs>>): Prisma__OpnameClient<$Result.GetResult<Prisma.$OpnamePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Opnames.
+     * @param {OpnameCreateManyArgs} args - Arguments to create many Opnames.
+     * @example
+     * // Create many Opnames
+     * const opname = await prisma.opname.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OpnameCreateManyArgs>(args?: SelectSubset<T, OpnameCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Opname.
+     * @param {OpnameDeleteArgs} args - Arguments to delete one Opname.
+     * @example
+     * // Delete one Opname
+     * const Opname = await prisma.opname.delete({
+     *   where: {
+     *     // ... filter to delete one Opname
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OpnameDeleteArgs>(args: SelectSubset<T, OpnameDeleteArgs<ExtArgs>>): Prisma__OpnameClient<$Result.GetResult<Prisma.$OpnamePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Opname.
+     * @param {OpnameUpdateArgs} args - Arguments to update one Opname.
+     * @example
+     * // Update one Opname
+     * const opname = await prisma.opname.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OpnameUpdateArgs>(args: SelectSubset<T, OpnameUpdateArgs<ExtArgs>>): Prisma__OpnameClient<$Result.GetResult<Prisma.$OpnamePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Opnames.
+     * @param {OpnameDeleteManyArgs} args - Arguments to filter Opnames to delete.
+     * @example
+     * // Delete a few Opnames
+     * const { count } = await prisma.opname.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OpnameDeleteManyArgs>(args?: SelectSubset<T, OpnameDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Opnames.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpnameUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Opnames
+     * const opname = await prisma.opname.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OpnameUpdateManyArgs>(args: SelectSubset<T, OpnameUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Opname.
+     * @param {OpnameUpsertArgs} args - Arguments to update or create a Opname.
+     * @example
+     * // Update or create a Opname
+     * const opname = await prisma.opname.upsert({
+     *   create: {
+     *     // ... data to create a Opname
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Opname we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OpnameUpsertArgs>(args: SelectSubset<T, OpnameUpsertArgs<ExtArgs>>): Prisma__OpnameClient<$Result.GetResult<Prisma.$OpnamePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Opnames.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpnameCountArgs} args - Arguments to filter Opnames to count.
+     * @example
+     * // Count the number of Opnames
+     * const count = await prisma.opname.count({
+     *   where: {
+     *     // ... the filter for the Opnames we want to count
+     *   }
+     * })
+    **/
+    count<T extends OpnameCountArgs>(
+      args?: Subset<T, OpnameCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OpnameCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Opname.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpnameAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OpnameAggregateArgs>(args: Subset<T, OpnameAggregateArgs>): Prisma.PrismaPromise<GetOpnameAggregateType<T>>
+
+    /**
+     * Group by Opname.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpnameGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OpnameGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OpnameGroupByArgs['orderBy'] }
+        : { orderBy?: OpnameGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OpnameGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOpnameGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Opname model
+   */
+  readonly fields: OpnameFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Opname.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OpnameClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Opname model
+   */
+  interface OpnameFieldRefs {
+    readonly kode_brng: FieldRef<"Opname", 'String'>
+    readonly h_beli: FieldRef<"Opname", 'Float'>
+    readonly tanggal: FieldRef<"Opname", 'DateTime'>
+    readonly stok: FieldRef<"Opname", 'Float'>
+    readonly real: FieldRef<"Opname", 'Float'>
+    readonly selisih: FieldRef<"Opname", 'Float'>
+    readonly nomihilang: FieldRef<"Opname", 'Float'>
+    readonly lebih: FieldRef<"Opname", 'Float'>
+    readonly nomilebih: FieldRef<"Opname", 'Float'>
+    readonly keterangan: FieldRef<"Opname", 'String'>
+    readonly kd_bangsal: FieldRef<"Opname", 'String'>
+    readonly no_batch: FieldRef<"Opname", 'String'>
+    readonly no_faktur: FieldRef<"Opname", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Opname findUnique
+   */
+  export type OpnameFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+    /**
+     * Filter, which Opname to fetch.
+     */
+    where: OpnameWhereUniqueInput
+  }
+
+  /**
+   * Opname findUniqueOrThrow
+   */
+  export type OpnameFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+    /**
+     * Filter, which Opname to fetch.
+     */
+    where: OpnameWhereUniqueInput
+  }
+
+  /**
+   * Opname findFirst
+   */
+  export type OpnameFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+    /**
+     * Filter, which Opname to fetch.
+     */
+    where?: OpnameWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Opnames to fetch.
+     */
+    orderBy?: OpnameOrderByWithRelationInput | OpnameOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Opnames.
+     */
+    cursor?: OpnameWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Opnames from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Opnames.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Opnames.
+     */
+    distinct?: OpnameScalarFieldEnum | OpnameScalarFieldEnum[]
+  }
+
+  /**
+   * Opname findFirstOrThrow
+   */
+  export type OpnameFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+    /**
+     * Filter, which Opname to fetch.
+     */
+    where?: OpnameWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Opnames to fetch.
+     */
+    orderBy?: OpnameOrderByWithRelationInput | OpnameOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Opnames.
+     */
+    cursor?: OpnameWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Opnames from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Opnames.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Opnames.
+     */
+    distinct?: OpnameScalarFieldEnum | OpnameScalarFieldEnum[]
+  }
+
+  /**
+   * Opname findMany
+   */
+  export type OpnameFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+    /**
+     * Filter, which Opnames to fetch.
+     */
+    where?: OpnameWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Opnames to fetch.
+     */
+    orderBy?: OpnameOrderByWithRelationInput | OpnameOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Opnames.
+     */
+    cursor?: OpnameWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Opnames from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Opnames.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Opnames.
+     */
+    distinct?: OpnameScalarFieldEnum | OpnameScalarFieldEnum[]
+  }
+
+  /**
+   * Opname create
+   */
+  export type OpnameCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Opname.
+     */
+    data: XOR<OpnameCreateInput, OpnameUncheckedCreateInput>
+  }
+
+  /**
+   * Opname createMany
+   */
+  export type OpnameCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Opnames.
+     */
+    data: OpnameCreateManyInput | OpnameCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Opname update
+   */
+  export type OpnameUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Opname.
+     */
+    data: XOR<OpnameUpdateInput, OpnameUncheckedUpdateInput>
+    /**
+     * Choose, which Opname to update.
+     */
+    where: OpnameWhereUniqueInput
+  }
+
+  /**
+   * Opname updateMany
+   */
+  export type OpnameUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Opnames.
+     */
+    data: XOR<OpnameUpdateManyMutationInput, OpnameUncheckedUpdateManyInput>
+    /**
+     * Filter which Opnames to update
+     */
+    where?: OpnameWhereInput
+    /**
+     * Limit how many Opnames to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Opname upsert
+   */
+  export type OpnameUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Opname to update in case it exists.
+     */
+    where: OpnameWhereUniqueInput
+    /**
+     * In case the Opname found by the `where` argument doesn't exist, create a new Opname with this data.
+     */
+    create: XOR<OpnameCreateInput, OpnameUncheckedCreateInput>
+    /**
+     * In case the Opname was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OpnameUpdateInput, OpnameUncheckedUpdateInput>
+  }
+
+  /**
+   * Opname delete
+   */
+  export type OpnameDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+    /**
+     * Filter which Opname to delete.
+     */
+    where: OpnameWhereUniqueInput
+  }
+
+  /**
+   * Opname deleteMany
+   */
+  export type OpnameDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Opnames to delete
+     */
+    where?: OpnameWhereInput
+    /**
+     * Limit how many Opnames to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Opname without action
+   */
+  export type OpnameDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Opname
+     */
+    select?: OpnameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Opname
+     */
+    omit?: OpnameOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model PeriksaLab
    */
 
@@ -18222,6 +19338,25 @@ export namespace Prisma {
   export type OperasiScalarFieldEnum = (typeof OperasiScalarFieldEnum)[keyof typeof OperasiScalarFieldEnum]
 
 
+  export const OpnameScalarFieldEnum: {
+    kode_brng: 'kode_brng',
+    h_beli: 'h_beli',
+    tanggal: 'tanggal',
+    stok: 'stok',
+    real: 'real',
+    selisih: 'selisih',
+    nomihilang: 'nomihilang',
+    lebih: 'lebih',
+    nomilebih: 'nomilebih',
+    keterangan: 'keterangan',
+    kd_bangsal: 'kd_bangsal',
+    no_batch: 'no_batch',
+    no_faktur: 'no_faktur'
+  };
+
+  export type OpnameScalarFieldEnum = (typeof OpnameScalarFieldEnum)[keyof typeof OpnameScalarFieldEnum]
+
+
   export const PeriksaLabScalarFieldEnum: {
     no_rawat: 'no_rawat',
     nip: 'nip',
@@ -18481,6 +19616,17 @@ export namespace Prisma {
   };
 
   export type OperasiOrderByRelevanceFieldEnum = (typeof OperasiOrderByRelevanceFieldEnum)[keyof typeof OperasiOrderByRelevanceFieldEnum]
+
+
+  export const OpnameOrderByRelevanceFieldEnum: {
+    kode_brng: 'kode_brng',
+    keterangan: 'keterangan',
+    kd_bangsal: 'kd_bangsal',
+    no_batch: 'no_batch',
+    no_faktur: 'no_faktur'
+  };
+
+  export type OpnameOrderByRelevanceFieldEnum = (typeof OpnameOrderByRelevanceFieldEnum)[keyof typeof OpnameOrderByRelevanceFieldEnum]
 
 
   export const PeriksaLabOrderByRelevanceFieldEnum: {
@@ -19682,6 +20828,102 @@ export namespace Prisma {
     biaya_dokter_pjanak?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
     biaya_dokter_umum?: FloatNullableWithAggregatesFilter<"Operasi"> | number | null
     status?: StringNullableWithAggregatesFilter<"Operasi"> | string | null
+  }
+
+  export type OpnameWhereInput = {
+    AND?: OpnameWhereInput | OpnameWhereInput[]
+    OR?: OpnameWhereInput[]
+    NOT?: OpnameWhereInput | OpnameWhereInput[]
+    kode_brng?: StringFilter<"Opname"> | string
+    h_beli?: FloatNullableFilter<"Opname"> | number | null
+    tanggal?: DateTimeFilter<"Opname"> | Date | string
+    stok?: FloatNullableFilter<"Opname"> | number | null
+    real?: FloatNullableFilter<"Opname"> | number | null
+    selisih?: FloatNullableFilter<"Opname"> | number | null
+    nomihilang?: FloatNullableFilter<"Opname"> | number | null
+    lebih?: FloatNullableFilter<"Opname"> | number | null
+    nomilebih?: FloatNullableFilter<"Opname"> | number | null
+    keterangan?: StringNullableFilter<"Opname"> | string | null
+    kd_bangsal?: StringFilter<"Opname"> | string
+    no_batch?: StringFilter<"Opname"> | string
+    no_faktur?: StringFilter<"Opname"> | string
+  }
+
+  export type OpnameOrderByWithRelationInput = {
+    kode_brng?: SortOrder
+    h_beli?: SortOrderInput | SortOrder
+    tanggal?: SortOrder
+    stok?: SortOrderInput | SortOrder
+    real?: SortOrderInput | SortOrder
+    selisih?: SortOrderInput | SortOrder
+    nomihilang?: SortOrderInput | SortOrder
+    lebih?: SortOrderInput | SortOrder
+    nomilebih?: SortOrderInput | SortOrder
+    keterangan?: SortOrderInput | SortOrder
+    kd_bangsal?: SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+    _relevance?: OpnameOrderByRelevanceInput
+  }
+
+  export type OpnameWhereUniqueInput = Prisma.AtLeast<{
+    kode_brng_tanggal_kd_bangsal_no_batch_no_faktur?: OpnameKode_brngTanggalKd_bangsalNo_batchNo_fakturCompoundUniqueInput
+    AND?: OpnameWhereInput | OpnameWhereInput[]
+    OR?: OpnameWhereInput[]
+    NOT?: OpnameWhereInput | OpnameWhereInput[]
+    kode_brng?: StringFilter<"Opname"> | string
+    h_beli?: FloatNullableFilter<"Opname"> | number | null
+    tanggal?: DateTimeFilter<"Opname"> | Date | string
+    stok?: FloatNullableFilter<"Opname"> | number | null
+    real?: FloatNullableFilter<"Opname"> | number | null
+    selisih?: FloatNullableFilter<"Opname"> | number | null
+    nomihilang?: FloatNullableFilter<"Opname"> | number | null
+    lebih?: FloatNullableFilter<"Opname"> | number | null
+    nomilebih?: FloatNullableFilter<"Opname"> | number | null
+    keterangan?: StringNullableFilter<"Opname"> | string | null
+    kd_bangsal?: StringFilter<"Opname"> | string
+    no_batch?: StringFilter<"Opname"> | string
+    no_faktur?: StringFilter<"Opname"> | string
+  }, "kode_brng_tanggal_kd_bangsal_no_batch_no_faktur">
+
+  export type OpnameOrderByWithAggregationInput = {
+    kode_brng?: SortOrder
+    h_beli?: SortOrderInput | SortOrder
+    tanggal?: SortOrder
+    stok?: SortOrderInput | SortOrder
+    real?: SortOrderInput | SortOrder
+    selisih?: SortOrderInput | SortOrder
+    nomihilang?: SortOrderInput | SortOrder
+    lebih?: SortOrderInput | SortOrder
+    nomilebih?: SortOrderInput | SortOrder
+    keterangan?: SortOrderInput | SortOrder
+    kd_bangsal?: SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+    _count?: OpnameCountOrderByAggregateInput
+    _avg?: OpnameAvgOrderByAggregateInput
+    _max?: OpnameMaxOrderByAggregateInput
+    _min?: OpnameMinOrderByAggregateInput
+    _sum?: OpnameSumOrderByAggregateInput
+  }
+
+  export type OpnameScalarWhereWithAggregatesInput = {
+    AND?: OpnameScalarWhereWithAggregatesInput | OpnameScalarWhereWithAggregatesInput[]
+    OR?: OpnameScalarWhereWithAggregatesInput[]
+    NOT?: OpnameScalarWhereWithAggregatesInput | OpnameScalarWhereWithAggregatesInput[]
+    kode_brng?: StringWithAggregatesFilter<"Opname"> | string
+    h_beli?: FloatNullableWithAggregatesFilter<"Opname"> | number | null
+    tanggal?: DateTimeWithAggregatesFilter<"Opname"> | Date | string
+    stok?: FloatNullableWithAggregatesFilter<"Opname"> | number | null
+    real?: FloatNullableWithAggregatesFilter<"Opname"> | number | null
+    selisih?: FloatNullableWithAggregatesFilter<"Opname"> | number | null
+    nomihilang?: FloatNullableWithAggregatesFilter<"Opname"> | number | null
+    lebih?: FloatNullableWithAggregatesFilter<"Opname"> | number | null
+    nomilebih?: FloatNullableWithAggregatesFilter<"Opname"> | number | null
+    keterangan?: StringNullableWithAggregatesFilter<"Opname"> | string | null
+    kd_bangsal?: StringWithAggregatesFilter<"Opname"> | string
+    no_batch?: StringWithAggregatesFilter<"Opname"> | string
+    no_faktur?: StringWithAggregatesFilter<"Opname"> | string
   }
 
   export type PeriksaLabWhereInput = {
@@ -21433,6 +22675,118 @@ export namespace Prisma {
     biaya_dokter_pjanak?: NullableFloatFieldUpdateOperationsInput | number | null
     biaya_dokter_umum?: NullableFloatFieldUpdateOperationsInput | number | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type OpnameCreateInput = {
+    kode_brng: string
+    h_beli?: number | null
+    tanggal: Date | string
+    stok?: number | null
+    real?: number | null
+    selisih?: number | null
+    nomihilang?: number | null
+    lebih?: number | null
+    nomilebih?: number | null
+    keterangan?: string | null
+    kd_bangsal: string
+    no_batch: string
+    no_faktur: string
+  }
+
+  export type OpnameUncheckedCreateInput = {
+    kode_brng: string
+    h_beli?: number | null
+    tanggal: Date | string
+    stok?: number | null
+    real?: number | null
+    selisih?: number | null
+    nomihilang?: number | null
+    lebih?: number | null
+    nomilebih?: number | null
+    keterangan?: string | null
+    kd_bangsal: string
+    no_batch: string
+    no_faktur: string
+  }
+
+  export type OpnameUpdateInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    h_beli?: NullableFloatFieldUpdateOperationsInput | number | null
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    stok?: NullableFloatFieldUpdateOperationsInput | number | null
+    real?: NullableFloatFieldUpdateOperationsInput | number | null
+    selisih?: NullableFloatFieldUpdateOperationsInput | number | null
+    nomihilang?: NullableFloatFieldUpdateOperationsInput | number | null
+    lebih?: NullableFloatFieldUpdateOperationsInput | number | null
+    nomilebih?: NullableFloatFieldUpdateOperationsInput | number | null
+    keterangan?: NullableStringFieldUpdateOperationsInput | string | null
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    no_batch?: StringFieldUpdateOperationsInput | string
+    no_faktur?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type OpnameUncheckedUpdateInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    h_beli?: NullableFloatFieldUpdateOperationsInput | number | null
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    stok?: NullableFloatFieldUpdateOperationsInput | number | null
+    real?: NullableFloatFieldUpdateOperationsInput | number | null
+    selisih?: NullableFloatFieldUpdateOperationsInput | number | null
+    nomihilang?: NullableFloatFieldUpdateOperationsInput | number | null
+    lebih?: NullableFloatFieldUpdateOperationsInput | number | null
+    nomilebih?: NullableFloatFieldUpdateOperationsInput | number | null
+    keterangan?: NullableStringFieldUpdateOperationsInput | string | null
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    no_batch?: StringFieldUpdateOperationsInput | string
+    no_faktur?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type OpnameCreateManyInput = {
+    kode_brng: string
+    h_beli?: number | null
+    tanggal: Date | string
+    stok?: number | null
+    real?: number | null
+    selisih?: number | null
+    nomihilang?: number | null
+    lebih?: number | null
+    nomilebih?: number | null
+    keterangan?: string | null
+    kd_bangsal: string
+    no_batch: string
+    no_faktur: string
+  }
+
+  export type OpnameUpdateManyMutationInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    h_beli?: NullableFloatFieldUpdateOperationsInput | number | null
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    stok?: NullableFloatFieldUpdateOperationsInput | number | null
+    real?: NullableFloatFieldUpdateOperationsInput | number | null
+    selisih?: NullableFloatFieldUpdateOperationsInput | number | null
+    nomihilang?: NullableFloatFieldUpdateOperationsInput | number | null
+    lebih?: NullableFloatFieldUpdateOperationsInput | number | null
+    nomilebih?: NullableFloatFieldUpdateOperationsInput | number | null
+    keterangan?: NullableStringFieldUpdateOperationsInput | string | null
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    no_batch?: StringFieldUpdateOperationsInput | string
+    no_faktur?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type OpnameUncheckedUpdateManyInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    h_beli?: NullableFloatFieldUpdateOperationsInput | number | null
+    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
+    stok?: NullableFloatFieldUpdateOperationsInput | number | null
+    real?: NullableFloatFieldUpdateOperationsInput | number | null
+    selisih?: NullableFloatFieldUpdateOperationsInput | number | null
+    nomihilang?: NullableFloatFieldUpdateOperationsInput | number | null
+    lebih?: NullableFloatFieldUpdateOperationsInput | number | null
+    nomilebih?: NullableFloatFieldUpdateOperationsInput | number | null
+    keterangan?: NullableStringFieldUpdateOperationsInput | string | null
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    no_batch?: StringFieldUpdateOperationsInput | string
+    no_faktur?: StringFieldUpdateOperationsInput | string
   }
 
   export type PeriksaLabCreateInput = {
@@ -23238,6 +24592,88 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type OpnameOrderByRelevanceInput = {
+    fields: OpnameOrderByRelevanceFieldEnum | OpnameOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OpnameKode_brngTanggalKd_bangsalNo_batchNo_fakturCompoundUniqueInput = {
+    kode_brng: string
+    tanggal: Date | string
+    kd_bangsal: string
+    no_batch: string
+    no_faktur: string
+  }
+
+  export type OpnameCountOrderByAggregateInput = {
+    kode_brng?: SortOrder
+    h_beli?: SortOrder
+    tanggal?: SortOrder
+    stok?: SortOrder
+    real?: SortOrder
+    selisih?: SortOrder
+    nomihilang?: SortOrder
+    lebih?: SortOrder
+    nomilebih?: SortOrder
+    keterangan?: SortOrder
+    kd_bangsal?: SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+  }
+
+  export type OpnameAvgOrderByAggregateInput = {
+    h_beli?: SortOrder
+    stok?: SortOrder
+    real?: SortOrder
+    selisih?: SortOrder
+    nomihilang?: SortOrder
+    lebih?: SortOrder
+    nomilebih?: SortOrder
+  }
+
+  export type OpnameMaxOrderByAggregateInput = {
+    kode_brng?: SortOrder
+    h_beli?: SortOrder
+    tanggal?: SortOrder
+    stok?: SortOrder
+    real?: SortOrder
+    selisih?: SortOrder
+    nomihilang?: SortOrder
+    lebih?: SortOrder
+    nomilebih?: SortOrder
+    keterangan?: SortOrder
+    kd_bangsal?: SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+  }
+
+  export type OpnameMinOrderByAggregateInput = {
+    kode_brng?: SortOrder
+    h_beli?: SortOrder
+    tanggal?: SortOrder
+    stok?: SortOrder
+    real?: SortOrder
+    selisih?: SortOrder
+    nomihilang?: SortOrder
+    lebih?: SortOrder
+    nomilebih?: SortOrder
+    keterangan?: SortOrder
+    kd_bangsal?: SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+  }
+
+  export type OpnameSumOrderByAggregateInput = {
+    h_beli?: SortOrder
+    stok?: SortOrder
+    real?: SortOrder
+    selisih?: SortOrder
+    nomihilang?: SortOrder
+    lebih?: SortOrder
+    nomilebih?: SortOrder
   }
 
   export type EnumStatusPeriksaLabNullableFilter<$PrismaModel = never> = {

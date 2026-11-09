@@ -15,7 +15,7 @@ import {pendapatanController} from "../controllers/pendapatan.controller.js"
 import { kamarController } from "../controllers/kamar.controller.js";
 import { poliController } from "../controllers/poli.controller.js";
 import { farmasiController } from "../controllers/farmasi.controller.js";
-// import { obatController } from "../controllers/obat.controller.js";
+import { obatController } from "../controllers/obat.controller.js";
 import { bedahController } from "../controllers/bedah.controller.js";
 
 const router = express.Router();
@@ -34,7 +34,7 @@ router.get("/pendapatan", pendapatanController);
 router.get("/kamar", kamarController)
 router.get("/poli", poliController)
 router.get("/farmasi", farmasiController)
-// router.get("/obat", obatController) 
+router.get("/obat", obatController) 
 router.get("/bedah", bedahController)
 router.post("/search-petugas", filterPetugasController);
 
