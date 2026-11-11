@@ -19,7 +19,7 @@ export default function LoginPage() {
     setError("");
 
     if (!nip || !password) {
-      setError("NIP dan password wajib diisi.");
+      setError("NIP dan Password wajib diisi.");
       return;
     }
 
@@ -78,7 +78,7 @@ export default function LoginPage() {
         {/* Heading */}
         <div className="login-heading">
           <h2>Masuk ke Dashboard</h2>
-          <p>Gunakan NIP dan password yang terdaftar di sistem.</p>
+          <p>Gunakan NIP dan Password yang terdaftar di sistem.</p>
         </div>
 
         {/* Error banner */}

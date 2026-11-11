@@ -11,6 +11,7 @@ export class ObatService {
             FROM databarang db
             LEFT JOIN opname o
                 ON db.kode_brng = o.kode_brng
+
             GROUP BY
                 db.kode_brng,
                 db.nama_brng
@@ -23,14 +24,13 @@ export class ObatService {
             stok_obat: Number(item.stok ?? 0),
         }));
 
-        const obatStokRendah = mappingObat.filter((item) => item.stok_obat < 50)
+        const obatStokRendah = mappingObat.filter((item) => item.stok_obat > 0 && item.stok_obat < 50)
         .map((item) => `Stok obat ${item.nama_obat} tersisa ${item.stok_obat}. Segera lakukan pengecekan!`);
 
         return {
             total_obat: mappingObat.length,
             total_stok_rendah: obatStokRendah.length,
             peringatan_stok: obatStokRendah,
-            data: mappingObat,
         };
     }
 
