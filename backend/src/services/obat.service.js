@@ -9,7 +9,7 @@ export class ObatService {
                 db.nama_brng,
                 COALESCE(SUM(o.stok), 0) AS stok
             FROM databarang db
-            LEFT JOIN opname o
+            INNER JOIN opname o
                 ON db.kode_brng = o.kode_brng
 
             GROUP BY
@@ -21,10 +21,10 @@ export class ObatService {
         const mappingObat = obatFarmasi.map((item) => ({
             kode_obat: item.kode_brng,
             nama_obat: item.nama_brng,
-            stok_obat: Number(item.stok ?? 0),
+            stok_obat: Number(Number(item.stok ?? 0).toFixed(2)),
         }));
 
-        const obatStokRendah = mappingObat.filter((item) => item.stok_obat > 0 && item.stok_obat < 50)
+        const obatStokRendah = mappingObat.filter((item) => item.stok_obat > 0 && item.stok_obat < 30)
         .map((item) => `Stok obat ${item.nama_obat} tersisa ${item.stok_obat}. Segera lakukan pengecekan!`);
 
         return {
@@ -49,13 +49,14 @@ export class ObatService {
             WHERE db.expire >= ${start}
                 AND db.expire <= ${end}
                 AND o.stok > 0
+            GROUP BY db.kode_brng, db.nama_brng, db.expire, o.stok
             ORDER BY db.expire ASC
         `;
 
         const alertMessage = obat.map((data) => ({
             kode_obat: data.kode_brng,
             nama_obat: data.nama_brng,
-            stok: Number(data.stok ?? 0),
+            stok: Number(Number(data.stok ?? 0).toFixed(2)),
             tanggal_expired: data.expire,
             pesan: `Obat ${data.nama_brng} mendekati expired. Harap segera diperiksa dan diretur sesuai ketentuan distributor!`,
         }));

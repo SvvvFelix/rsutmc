@@ -34,7 +34,7 @@ router.get("/pendapatan", pendapatanController);
 router.get("/kamar", kamarController)
 router.get("/poli", poliController)
 router.get("/farmasi", farmasiController)
-router.get("/obat", obatController) 
+router.get("/farmasi/obat", obatController) 
 router.get("/bedah", bedahController)
 router.post("/search-petugas", filterPetugasController);
 

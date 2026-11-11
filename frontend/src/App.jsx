@@ -5,6 +5,7 @@ import DashboardPage from "./pages/DashboardPage";
 import LoginPage from "./pages/LoginPage";
 import NotFound from "./pages/NotFound";
 import BedPage from "./pages/BedPage";
+import ObatPage from "./pages/ObatPage";
 
 import "../src/styles/Sidebar.css";
 import { PoliPage } from "./pages/PoliPage";
@@ -32,6 +33,7 @@ export default function App() {
                     <Route path="/poli" element={<PoliPage />} />
                     <Route path="/farmasi" element={<FarmasiPage />} />
                     <Route path="/bedah" element={<BedahPage />} />
+                    <Route path="/farmasi/obat" element={<ObatPage />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </main>

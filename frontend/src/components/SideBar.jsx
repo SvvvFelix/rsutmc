@@ -7,6 +7,7 @@ import {
   Stethoscope,
   Pill,
   Scissors,
+  Tablets,
 } from "lucide-react";
 
 import "../styles/Sidebar.css";
@@ -44,10 +45,15 @@ export default function Sidebar() {
           <Pill />
           <span>Farmasi</span>
         </NavLink>
+        <NavLink to="/farmasi/obat">
+          <Tablets />
+          <span>Farmasi Obat</span>
+        </NavLink>
         <NavLink to="/Bedah">
           <Scissors />
           <span>Bedah</span>
         </NavLink>
+        
       </nav>
 
       <div className="sidebar-footer">

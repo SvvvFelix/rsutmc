@@ -1,0 +1,668 @@
+/* =========================================================
+   FARMASI SUMMARY
+   Mandiri: semua class berawalan .fm, token warna dan font
+   didefinisikan di sini. Gaya mengikuti Bedah.css / Poli.css,
+   sehingga ketiganya tampil serasi dan tidak saling bentrok.
+   ========================================================= */
+
+/* ---------- Top bar ---------- */
+
+.fm-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  border-bottom: 1px solid #253340;
+}
+
+.fm-topbar *,
+.fm-topbar *::before,
+.fm-topbar *::after {
+  box-sizing: border-box;
+}
+
+.fm-topbar h1 {
+  margin: 0;
+  color: #edf3f5;
+  font-family: "Manrope", "IBM Plex Sans", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.fm-topbar-sub {
+  margin: 4px 0 0;
+  color: #8b9aa4;
+  font-size: 13px;
+}
+
+.fm-topbar-sync {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fm-topbar-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c5d0d6;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fm-topbar-live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.fm-topbar-live.is-on { color: #35d2bd; }
+.fm-topbar-live.is-off { color: #f45d63; }
+
+.fm-topbar-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 1px solid #253340;
+}
+
+.fm-topbar-time span {
+  color: #8b9aa4;
+  font-size: 11px;
+}
+
+.fm-topbar-time strong {
+  color: #edf3f5;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.fm-topbar-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #c5d0d6;
+  border: 1px solid #253340;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.fm-topbar-refresh:hover:not(:disabled) {
+  color: #35d2bd;
+  border-color: rgba(53, 210, 189, 0.28);
+  background: rgba(53, 210, 189, 0.1);
+}
+
+.fm-topbar-refresh:focus-visible {
+  outline: 2px solid #35d2bd;
+  outline-offset: 2px;
+}
+
+.fm-topbar-refresh:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.fm-topbar-refresh svg {
+  flex-shrink: 0;
+}
+
+.fm-topbar-refresh[data-busy="true"] svg {
+  animation: fm-spin 0.8s linear infinite;
+}
+
+@keyframes fm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Kontainer & token ---------- */
+
+.fm {
+  --fm-surface: #111a22;
+  --fm-line: #253340;
+  --fm-line-soft: rgba(148, 163, 184, 0.1);
+
+  --fm-text: #edf3f5;
+  --fm-text-2: #c5d0d6;
+  --fm-muted: #8b9aa4;
+
+  --fm-teal: #35d2bd;
+  --fm-teal-soft: rgba(53, 210, 189, 0.1);
+  --fm-teal-line: rgba(53, 210, 189, 0.28);
+
+  --fm-amber: #e9a63b;
+  --fm-amber-soft: rgba(233, 166, 59, 0.1);
+  --fm-amber-line: rgba(233, 166, 59, 0.32);
+
+  --fm-red: #f45d63;
+  --fm-red-soft: rgba(244, 93, 99, 0.1);
+  --fm-red-line: rgba(244, 93, 99, 0.32);
+
+  --fm-font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fm-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  width: 100%;
+  padding: 18px;
+  color: var(--fm-text);
+  font-family: var(--fm-font);
+  border: 1px solid var(--fm-line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #121e27, #0d141b);
+}
+
+.fm *,
+.fm *::before,
+.fm *::after {
+  box-sizing: border-box;
+}
+
+.fm ul,
+.fm dl,
+.fm dd,
+.fm h2,
+.fm h3,
+.fm p {
+  margin: 0;
+  padding: 0;
+}
+
+.fm ul {
+  list-style: none;
+}
+
+.fm__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+
+.fm__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.fm__title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.fm__tools {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.fm__search {
+  position: relative;
+  flex: 1 1 200px;
+  max-width: 280px;
+  color: var(--fm-muted);
+}
+
+.fm__search svg {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.fm__search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px 0 32px;
+  color: var(--fm-text);
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--fm-line);
+  border-radius: 8px;
+  background: var(--fm-surface);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.fm__search input::placeholder {
+  color: var(--fm-muted);
+}
+
+.fm__search input:focus-visible {
+  outline: none;
+  border-color: var(--fm-teal-line);
+  box-shadow: 0 0 0 3px var(--fm-teal-soft);
+}
+
+.fm button:focus-visible {
+  outline: 2px solid var(--fm-teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Error ---------- */
+
+.fm__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  color: var(--fm-red);
+  font-size: 13px;
+  border: 1px solid var(--fm-red-line);
+  border-radius: 8px;
+  background: var(--fm-red-soft);
+}
+
+.fm__error svg {
+  flex: none;
+}
+
+.fm__error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0 12px;
+  color: var(--fm-red);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--fm-red-line);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.fm__error button:hover {
+  background: var(--fm-red-soft);
+}
+
+/* ---------- Alert stok kritis ---------- */
+
+.fm__alert {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.fm__alert li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  color: var(--fm-amber);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--fm-amber-line);
+  border-radius: 8px;
+  background: var(--fm-amber-soft);
+}
+
+.fm__alert svg {
+  flex: none;
+}
+
+/* ---------- Ringkasan ---------- */
+
+.fm__overview {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--fm-line);
+  border-radius: 12px;
+  background: var(--fm-surface);
+}
+
+.fm__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.fm__stat {
+  padding: 0 16px;
+  border-left: 1px solid var(--fm-line-soft);
+}
+
+.fm__stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.fm__stat dt {
+  color: var(--fm-muted);
+  font-size: 12px;
+}
+
+.fm__stat dd {
+  margin-top: 2px;
+  font-family: var(--fm-mono);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fm__stat--total dd   { color: var(--fm-text); }
+.fm__stat--rendah dd  { color: var(--fm-amber); }
+.fm__stat--expired dd { color: var(--fm-red); }
+.fm__stat--aman dd    { color: var(--fm-teal); }
+
+.fm__meter {
+  display: flex;
+  height: 8px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.fm__meter-rendah,
+.fm__meter-aman {
+  transition: width 0.4s ease;
+}
+
+.fm__meter-rendah { background: var(--fm-amber); }
+.fm__meter-aman   { background: var(--fm-teal); }
+
+.fm__meter-note {
+  margin-top: 6px;
+  color: var(--fm-muted);
+  font-size: 12px;
+}
+
+/* ---------- Grup ---------- */
+
+.fm__group + .fm__group {
+  margin-top: 18px;
+}
+
+.fm__group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--fm-text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fm__badge {
+  padding: 1px 7px;
+  color: var(--fm-muted);
+  font-family: var(--fm-mono);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--fm-line);
+  border-radius: 999px;
+}
+
+/* ---------- Kartu obat mendekati expired ---------- */
+
+.fm-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fm-card {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 560px;
+  padding: 12px 14px;
+  border: 1px solid var(--fm-line);
+  border-radius: 12px;
+  background: var(--fm-surface);
+}
+
+.fm-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fm-card__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.fm-card__name strong {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-card__name span {
+  display: block;
+  color: var(--fm-muted);
+  font-family: var(--fm-mono);
+  font-size: 11px;
+}
+
+.fm-card__total {
+  flex: none;
+  color: var(--fm-red);
+  font-family: var(--fm-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fm-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  color: var(--fm-muted);
+  font-size: 12px;
+}
+
+.fm-tag {
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--fm-line);
+  border-radius: 999px;
+}
+
+.fm-tag--red {
+  color: var(--fm-red);
+  border-color: var(--fm-red-line);
+  background: var(--fm-red-soft);
+}
+
+/* ---------- Daftar stok rendah ---------- */
+
+.fm-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px;
+}
+
+.fm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 8px 7px 12px;
+  color: var(--fm-text-2);
+  font-size: 12.5px;
+  border: 1px solid var(--fm-line);
+  border-radius: 10px;
+  background: var(--fm-surface);
+}
+
+.fm-item__nama {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-item__sisa {
+  flex: none;
+  min-width: 36px;
+  padding: 1px 8px;
+  color: var(--fm-amber);
+  font-family: var(--fm-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid var(--fm-amber-line);
+  border-radius: 999px;
+  background: var(--fm-amber-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.fm-item.is-kritis {
+  border-color: var(--fm-red-line);
+}
+
+.fm-item.is-kritis .fm-item__sisa {
+  color: var(--fm-red);
+  border-color: var(--fm-red-line);
+  background: var(--fm-red-soft);
+}
+
+/* ---------- Empty & skeleton ---------- */
+
+.fm__empty {
+  padding: 24px 16px;
+  color: var(--fm-muted);
+  font-size: 13px;
+  text-align: center;
+  border: 1px dashed var(--fm-line);
+  border-radius: 12px;
+}
+
+.fm-card--skeleton {
+  height: 84px;
+  background: linear-gradient(90deg, var(--fm-surface) 0%, #182430 50%, var(--fm-surface) 100%);
+  background-size: 200% 100%;
+  animation: fm-shimmer 1.4s linear infinite;
+}
+
+@keyframes fm-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .fm-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .fm-topbar-sync {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .fm-topbar-time {
+    align-items: flex-start;
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fm-topbar h1 {
+    font-size: 22px;
+  }
+
+  .fm {
+    padding: 14px;
+  }
+
+  .fm__tools {
+    flex-basis: 100%;
+    justify-content: stretch;
+  }
+
+  .fm__search {
+    max-width: none;
+  }
+
+  .fm__overview {
+    padding: 12px;
+  }
+
+  /* 4 stat jadi 2x2 di layar kecil */
+  .fm__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+
+  .fm__stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .fm__stat dd {
+    font-size: 24px;
+  }
+
+  .fm-card {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .fm-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-topbar-refresh[data-busy="true"] svg,
+  .fm-card--skeleton {
+    animation: none;
+  }
+
+  .fm__meter-rendah,
+  .fm__meter-aman {
+    transition: none;
+  }
+}

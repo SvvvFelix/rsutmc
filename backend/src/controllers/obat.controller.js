@@ -4,9 +4,8 @@ const obatService = new ObatService()
 
 export async function obatController(req, res, next) {
     try {
-        const {obatBody} = req.body
 
-        const obatFarmasi = await obatService.mainFunction(obatBody)
+        const obatFarmasi = await obatService.mainFunction()
 
         return res.status(200).json({
             success: true,
