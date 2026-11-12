@@ -1,201 +1,203 @@
-/* =========================================================
-   FARMASI SUMMARY
-   Mandiri: semua class berawalan .fm, token warna dan font
-   didefinisikan di sini. Gaya mengikuti Bedah.css / Poli.css,
-   sehingga ketiganya tampil serasi dan tidak saling bentrok.
-   ========================================================= */
+/* ==========================================
+   Halaman Farmasi / Obat
 
-/* ---------- Top bar ---------- */
+   Token dipasang pada .fm-page (bukan :root) dan memakai
+   variabel global dari Sidebar.css bila tersedia.
+========================================== */
+
+.fm-page {
+  --fm-mint: #5eead4;
+  --fm-amber: #fbbf24;
+  --fm-red: #fb7185;
+  --fm-green: #34d399;
+
+  --fm-surface: var(--color-surface, #111a22);
+  --fm-line: var(--color-line, #253340);
+  --fm-ink: var(--color-ink, #edf3f5);
+  --fm-soft: var(--color-ink-soft, #8b9aa4);
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  max-inline-size: 1400px;
+  font-family: var(--font-body, "Inter", system-ui, sans-serif);
+  color: var(--fm-ink);
+}
+
+.fm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==========================================
+   TOPBAR
+========================================== */
 
 .fm-topbar {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 32px;
-  padding-bottom: 20px;
-  font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  border-bottom: 1px solid #253340;
-}
+  gap: 16px 24px;
 
-.fm-topbar *,
-.fm-topbar *::before,
-.fm-topbar *::after {
-  box-sizing: border-box;
-}
-
-.fm-topbar h1 {
-  margin: 0;
-  color: #edf3f5;
-  font-family: "Manrope", "IBM Plex Sans", sans-serif;
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  & h1 {
+    font-family: var(--font-display, "Space Grotesk", system-ui, sans-serif);
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
 }
 
 .fm-topbar-sub {
-  margin: 4px 0 0;
-  color: #8b9aa4;
-  font-size: 13px;
+  margin-block-start: 4px;
+  font-size: 14px;
+  color: var(--fm-soft);
 }
 
 .fm-topbar-sync {
   display: flex;
   align-items: center;
   gap: 16px;
+
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--fm-line);
+  border-radius: 16px;
+  background: var(--fm-surface);
+
+  @media (width <= 600px) {
+    inline-size: 100%;
+    justify-content: space-between;
+  }
 }
 
 .fm-topbar-live {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: #c5d0d6;
+  gap: 8px;
+
+  padding: 5px 12px;
+  border-radius: 999px;
+
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &.is-on {
+    color: var(--fm-mint);
+    background: rgb(94 234 212 / 0.1);
+
+    &::before {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: fm-pulse 2s infinite;
+      }
+    }
+  }
+
+  &.is-off {
+    color: var(--fm-red);
+    background: rgb(251 113 133 / 0.12);
+  }
 }
 
-.fm-topbar-live::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
+@keyframes fm-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(94 234 212 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgb(94 234 212 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(94 234 212 / 0);
+  }
 }
-
-.fm-topbar-live.is-on { color: #35d2bd; }
-.fm-topbar-live.is-off { color: #f45d63; }
 
 .fm-topbar-time {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-  padding-left: 16px;
-  border-left: 1px solid #253340;
-}
+  line-height: 1.3;
 
-.fm-topbar-time span {
-  color: #8b9aa4;
-  font-size: 11px;
-}
+  & span {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fm-soft);
+  }
 
-.fm-topbar-time strong {
-  color: #edf3f5;
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 12.5px;
-  font-weight: 500;
+  & strong {
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 .fm-topbar-refresh {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  color: #c5d0d6;
-  border: 1px solid #253340;
-  border-radius: 8px;
-  background: transparent;
+  display: grid;
+  place-items: center;
+
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+
+  border: 1px solid rgb(94 234 212 / 0.28);
+  border-radius: 12px;
+  background: rgb(94 234 212 / 0.08);
+  color: var(--fm-mint);
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
-}
 
-.fm-topbar-refresh:hover:not(:disabled) {
-  color: #35d2bd;
-  border-color: rgba(53, 210, 189, 0.28);
-  background: rgba(53, 210, 189, 0.1);
-}
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 
-.fm-topbar-refresh:focus-visible {
-  outline: 2px solid #35d2bd;
-  outline-offset: 2px;
-}
+  & svg {
+    inline-size: 18px;
+    block-size: 18px;
+  }
 
-.fm-topbar-refresh:disabled {
-  cursor: progress;
-  opacity: 0.6;
-}
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: rgb(94 234 212 / 0.16);
+      border-color: rgb(94 234 212 / 0.5);
+    }
+  }
 
-.fm-topbar-refresh svg {
-  flex-shrink: 0;
-}
+  &:focus-visible {
+    outline: 2px solid var(--fm-mint);
+    outline-offset: 2px;
+  }
 
-.fm-topbar-refresh[data-busy="true"] svg {
-  animation: fm-spin 0.8s linear infinite;
+  &:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+
+  &[data-busy="true"] svg {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fm-spin 0.9s linear infinite;
+    }
+  }
 }
 
 @keyframes fm-spin {
   to {
-    transform: rotate(360deg);
+    rotate: 360deg;
   }
 }
 
-/* ---------- Kontainer & token ---------- */
-
-.fm {
-  --fm-surface: #111a22;
-  --fm-line: #253340;
-  --fm-line-soft: rgba(148, 163, 184, 0.1);
-
-  --fm-text: #edf3f5;
-  --fm-text-2: #c5d0d6;
-  --fm-muted: #8b9aa4;
-
-  --fm-teal: #35d2bd;
-  --fm-teal-soft: rgba(53, 210, 189, 0.1);
-  --fm-teal-line: rgba(53, 210, 189, 0.28);
-
-  --fm-amber: #e9a63b;
-  --fm-amber-soft: rgba(233, 166, 59, 0.1);
-  --fm-amber-line: rgba(233, 166, 59, 0.32);
-
-  --fm-red: #f45d63;
-  --fm-red-soft: rgba(244, 93, 99, 0.1);
-  --fm-red-line: rgba(244, 93, 99, 0.32);
-
-  --fm-font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --fm-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-
-  width: 100%;
-  padding: 18px;
-  color: var(--fm-text);
-  font-family: var(--fm-font);
-  border: 1px solid var(--fm-line);
-  border-radius: 14px;
-  background: linear-gradient(145deg, #121e27, #0d141b);
-}
-
-.fm *,
-.fm *::before,
-.fm *::after {
-  box-sizing: border-box;
-}
-
-.fm ul,
-.fm dl,
-.fm dd,
-.fm h2,
-.fm h3,
-.fm p {
-  margin: 0;
-  padding: 0;
-}
-
-.fm ul {
-  list-style: none;
-}
-
-.fm__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* ---------- Header ---------- */
+/* ==========================================
+   HEAD + PENCARIAN
+========================================== */
 
 .fm__head {
   display: flex;
@@ -203,285 +205,369 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 16px;
-  margin-bottom: 14px;
 }
 
 .fm__title {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.25;
+  font-family: var(--font-display, "Space Grotesk", system-ui, sans-serif);
+  font-size: 18px;
+  font-weight: 600;
   letter-spacing: -0.01em;
-}
-
-.fm__tools {
-  display: flex;
-  flex: 1 1 280px;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
 }
 
 .fm__search {
   position: relative;
-  flex: 1 1 200px;
-  max-width: 280px;
-  color: var(--fm-muted);
+  display: block;
+  inline-size: min(100%, 320px);
+
+  & svg {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 14px;
+    translate: 0 -50%;
+    inline-size: 16px;
+    block-size: 16px;
+    color: var(--fm-soft);
+    pointer-events: none;
+  }
+
+  & input {
+    inline-size: 100%;
+    padding: 11px 14px 11px 40px;
+
+    border: 1px solid var(--fm-line);
+    border-radius: 12px;
+    background: var(--fm-surface);
+    color: var(--fm-ink);
+    font: inherit;
+    font-size: 14px;
+
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: var(--fm-soft);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: rgb(94 234 212 / 0.6);
+      box-shadow: 0 0 0 3px rgb(94 234 212 / 0.15);
+    }
+  }
 }
 
-.fm__search svg {
+.fm__sr {
   position: absolute;
-  top: 50%;
-  left: 10px;
-  transform: translateY(-50%);
-  pointer-events: none;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.fm__search input {
-  width: 100%;
-  height: 34px;
-  padding: 0 12px 0 32px;
-  color: var(--fm-text);
-  font: inherit;
-  font-size: 13px;
-  border: 1px solid var(--fm-line);
-  border-radius: 8px;
-  background: var(--fm-surface);
-  transition: border-color 140ms ease, box-shadow 140ms ease;
-}
+/* ==========================================
+   BANNER (error & peringatan)
+========================================== */
 
-.fm__search input::placeholder {
-  color: var(--fm-muted);
-}
+.fm__error,
+.fm__alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 
-.fm__search input:focus-visible {
-  outline: none;
-  border-color: var(--fm-teal-line);
-  box-shadow: 0 0 0 3px var(--fm-teal-soft);
-}
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 14px;
 
-.fm button:focus-visible {
-  outline: 2px solid var(--fm-teal);
-  outline-offset: 2px;
-}
+  font-size: 14px;
+  line-height: 1.45;
 
-/* ---------- Error ---------- */
+  & svg {
+    flex-shrink: 0;
+    inline-size: 18px;
+    block-size: 18px;
+  }
+}
 
 .fm__error {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  padding: 10px 12px;
-  color: var(--fm-red);
-  font-size: 13px;
-  border: 1px solid var(--fm-red-line);
-  border-radius: 8px;
-  background: var(--fm-red-soft);
-}
+  border-color: rgb(251 113 133 / 0.35);
+  background: rgb(251 113 133 / 0.1);
+  color: #fecdd3;
 
-.fm__error svg {
-  flex: none;
-}
+  & svg {
+    color: var(--fm-red);
+  }
 
-.fm__error button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  margin-left: auto;
-  padding: 0 12px;
-  color: var(--fm-red);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 1px solid var(--fm-red-line);
-  border-radius: 8px;
-  background: transparent;
-  cursor: pointer;
-  transition: background 140ms ease;
-}
+  & button {
+    margin-inline-start: auto;
+    padding: 6px 14px;
 
-.fm__error button:hover {
-  background: var(--fm-red-soft);
-}
+    border: 1px solid rgb(251 113 133 / 0.45);
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
 
-/* ---------- Alert stok kritis ---------- */
+    @media (hover: hover) {
+      &:hover {
+        background: rgb(251 113 133 / 0.15);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fm-red);
+      outline-offset: 2px;
+    }
+  }
+}
 
 .fm__alert {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 14px;
+  border-color: rgb(251 191 36 / 0.35);
+  background: rgb(251 191 36 / 0.09);
+  color: #fde68a;
+
+  & svg {
+    color: var(--fm-amber);
+  }
 }
 
-.fm__alert li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  color: var(--fm-amber);
-  font-size: 13px;
-  font-weight: 500;
-  border: 1px solid var(--fm-amber-line);
-  border-radius: 8px;
-  background: var(--fm-amber-soft);
-}
-
-.fm__alert svg {
-  flex: none;
-}
-
-/* ---------- Ringkasan ---------- */
+/* ==========================================
+   RINGKASAN — kartu statistik + meter
+========================================== */
 
 .fm__overview {
-  margin-bottom: 18px;
-  padding: 14px 16px;
-  border: 1px solid var(--fm-line);
-  border-radius: 12px;
-  background: var(--fm-surface);
+  display: flex;
+  flex-direction: column;
 }
 
 .fm__stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-block-end: 18px;
 }
 
 .fm__stat {
-  padding: 0 16px;
-  border-left: 1px solid var(--fm-line-soft);
+  --tone: var(--fm-mint);
+
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--tone) 24%, var(--fm-line));
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--tone) 14%, transparent),
+      transparent 65%
+    ),
+    var(--fm-surface);
+
+  & dt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fm-soft);
+
+    &::before {
+      content: "";
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: var(--tone);
+      box-shadow: 0 0 10px var(--tone);
+    }
+  }
+
+  & dd {
+    margin-block-start: 10px;
+    font-family: var(--font-display, "Space Grotesk", system-ui, sans-serif);
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-.fm__stat:first-child {
-  padding-left: 0;
-  border-left: 0;
+.fm__stat--total {
+  --tone: var(--fm-mint);
 }
-
-.fm__stat dt {
-  color: var(--fm-muted);
-  font-size: 12px;
+.fm__stat--rendah {
+  --tone: var(--fm-amber);
 }
-
-.fm__stat dd {
-  margin-top: 2px;
-  font-family: var(--fm-mono);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+.fm__stat--expired {
+  --tone: var(--fm-red);
 }
-
-.fm__stat--total dd   { color: var(--fm-text); }
-.fm__stat--rendah dd  { color: var(--fm-amber); }
-.fm__stat--expired dd { color: var(--fm-red); }
-.fm__stat--aman dd    { color: var(--fm-teal); }
+.fm__stat--aman {
+  --tone: var(--fm-green);
+}
 
 .fm__meter {
   display: flex;
-  height: 8px;
-  margin-top: 14px;
-  overflow: hidden;
+  gap: 2px;
+  block-size: 10px;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.12);
+  background: rgb(255 255 255 / 0.06);
+  overflow: hidden;
+
+  & span {
+    block-size: 100%;
+    min-inline-size: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: width 0.6s ease;
+    }
+  }
 }
 
-.fm__meter-rendah,
+.fm__meter-rendah {
+  background: linear-gradient(90deg, #f59e0b, var(--fm-amber));
+}
+
 .fm__meter-aman {
-  transition: width 0.4s ease;
+  background: linear-gradient(90deg, #14b8a6, var(--fm-mint));
 }
-
-.fm__meter-rendah { background: var(--fm-amber); }
-.fm__meter-aman   { background: var(--fm-teal); }
 
 .fm__meter-note {
-  margin-top: 6px;
-  color: var(--fm-muted);
-  font-size: 12px;
+  margin-block-start: 8px;
+  font-size: 12.5px;
+  color: var(--fm-soft);
 }
 
-/* ---------- Grup ---------- */
+/* ==========================================
+   GRUP
+========================================== */
 
-.fm__group + .fm__group {
-  margin-top: 18px;
+.fm__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .fm__group-title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  color: var(--fm-text-2);
-  font-size: 13px;
+  gap: 10px;
+
+  font-family: var(--font-display, "Space Grotesk", system-ui, sans-serif);
+  font-size: 16px;
   font-weight: 600;
 }
 
 .fm__badge {
-  padding: 1px 7px;
-  color: var(--fm-muted);
-  font-family: var(--fm-mono);
-  font-size: 11px;
-  font-weight: 600;
-  border: 1px solid var(--fm-line);
+  min-inline-size: 26px;
+  padding: 2px 9px;
   border-radius: 999px;
+  background: rgb(94 234 212 / 0.12);
+  color: var(--fm-mint);
+  font-family: var(--font-body, "Inter", system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Kartu obat mendekati expired ---------- */
+.fm__empty {
+  padding: 24px 16px;
+  border: 1px dashed var(--fm-line);
+  border-radius: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--fm-soft);
+}
+
+/* ==========================================
+   KARTU OBAT MENDEKATI EXPIRED
+========================================== */
 
 .fm-cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
 }
 
 .fm-card {
   display: flex;
-  flex: 1 1 260px;
   flex-direction: column;
-  gap: 10px;
-  max-width: 560px;
-  padding: 12px 14px;
+  gap: 14px;
+
+  padding: 16px 18px;
   border: 1px solid var(--fm-line);
-  border-radius: 12px;
-  background: var(--fm-surface);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 60%),
+    var(--fm-surface);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      translate 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -2px;
+      border-color: rgb(94 234 212 / 0.35);
+    }
+  }
 }
 
 .fm-card__top {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .fm-card__name {
-  flex: 1;
-  min-width: 0;
-}
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
 
-.fm-card__name strong {
-  display: block;
-  overflow: hidden;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  & strong {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
 
-.fm-card__name span {
-  display: block;
-  color: var(--fm-muted);
-  font-family: var(--fm-mono);
-  font-size: 11px;
+  & span {
+    font-size: 12px;
+    color: var(--fm-soft);
+  }
 }
 
 .fm-card__total {
-  flex: none;
-  color: var(--fm-red);
-  font-family: var(--fm-mono);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  line-height: 1.1;
+
+  & b {
+    font-family: var(--font-display, "Space Grotesk", system-ui, sans-serif);
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & small {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fm-soft);
+  }
 }
 
 .fm-card__foot {
@@ -489,96 +575,29 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  color: var(--fm-muted);
-  font-size: 12px;
-}
+  gap: 8px;
 
-.fm-tag {
-  padding: 1px 8px;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 1px solid var(--fm-line);
-  border-radius: 999px;
-}
+  padding-block-start: 12px;
+  border-block-start: 1px dashed var(--fm-line);
 
-.fm-tag--red {
-  color: var(--fm-red);
-  border-color: var(--fm-red-line);
-  background: var(--fm-red-soft);
-}
-
-/* ---------- Daftar stok rendah ---------- */
-
-.fm-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 6px;
-}
-
-.fm-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 8px 7px 12px;
-  color: var(--fm-text-2);
   font-size: 12.5px;
-  border: 1px solid var(--fm-line);
-  border-radius: 10px;
-  background: var(--fm-surface);
+  color: var(--fm-soft);
 }
 
-.fm-item__nama {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.fm-item__sisa {
-  flex: none;
-  min-width: 36px;
-  padding: 1px 8px;
-  color: var(--fm-amber);
-  font-family: var(--fm-mono);
-  font-size: 12px;
-  font-weight: 700;
-  text-align: center;
-  border: 1px solid var(--fm-amber-line);
-  border-radius: 999px;
-  background: var(--fm-amber-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-.fm-item.is-kritis {
-  border-color: var(--fm-red-line);
-}
-
-.fm-item.is-kritis .fm-item__sisa {
-  color: var(--fm-red);
-  border-color: var(--fm-red-line);
-  background: var(--fm-red-soft);
-}
-
-/* ---------- Empty & skeleton ---------- */
-
-.fm__empty {
-  padding: 24px 16px;
-  color: var(--fm-muted);
-  font-size: 13px;
-  text-align: center;
-  border: 1px dashed var(--fm-line);
-  border-radius: 12px;
-}
-
+/* Skeleton saat memuat */
 .fm-card--skeleton {
-  height: 84px;
-  background: linear-gradient(90deg, var(--fm-surface) 0%, #182430 50%, var(--fm-surface) 100%);
+  min-block-size: 116px;
+  background: linear-gradient(
+    100deg,
+    rgb(255 255 255 / 0.03) 30%,
+    rgb(94 234 212 / 0.08) 50%,
+    rgb(255 255 255 / 0.03) 70%
+  );
   background-size: 200% 100%;
-  animation: fm-shimmer 1.4s linear infinite;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fm-shimmer 1.4s linear infinite;
+  }
 }
 
 @keyframes fm-shimmer {
@@ -587,82 +606,114 @@
   }
 }
 
-/* ---------- Responsive ---------- */
+/* ==========================================
+   TAG
+========================================== */
 
-@media (max-width: 720px) {
-  .fm-topbar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
+.fm-tag {
+  display: inline-flex;
+  align-items: center;
 
-  .fm-topbar-sync {
-    flex-wrap: wrap;
-    width: 100%;
-    gap: 12px;
-  }
+  padding: 4px 10px;
+  border: 1px solid;
+  border-radius: 999px;
 
-  .fm-topbar-time {
-    align-items: flex-start;
-    padding-left: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.fm-tag--red {
+  border-color: rgb(251 113 133 / 0.35);
+  background: rgb(251 113 133 / 0.14);
+  color: #fda4af;
+}
+
+.fm-tag--amber {
+  border-color: rgb(251 191 36 / 0.35);
+  background: rgb(251 191 36 / 0.12);
+  color: #fcd34d;
+}
+
+/* ==========================================
+   DAFTAR STOK RENDAH
+========================================== */
+
+.fm-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.fm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 12px 14px;
+  border: 1px solid var(--fm-line);
+  border-radius: 12px;
+  background: var(--fm-surface);
+
+  font-size: 14px;
+
+  &.is-kritis {
+    border-color: rgb(251 113 133 / 0.3);
+    background:
+      linear-gradient(90deg, rgb(251 113 133 / 0.1), transparent 70%),
+      var(--fm-surface);
+    box-shadow: inset 3px 0 0 var(--fm-red);
   }
 }
 
-@media (max-width: 640px) {
-  .fm-topbar h1 {
-    font-size: 22px;
-  }
+.fm-item__nama {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 
-  .fm {
-    padding: 14px;
-  }
+.fm-item__end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
 
-  .fm__tools {
-    flex-basis: 100%;
-    justify-content: stretch;
-  }
+.fm-item__sisa {
+  min-inline-size: 36px;
+  font-family: var(--font-display, "Space Grotesk", system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
 
-  .fm__search {
-    max-width: none;
-  }
-
-  .fm__overview {
-    padding: 12px;
-  }
-
-  /* 4 stat jadi 2x2 di layar kecil */
-  .fm__stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 12px;
-  }
-
-  .fm__stat:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .fm__stat dd {
-    font-size: 24px;
-  }
-
-  .fm-card {
-    flex-basis: 100%;
-    max-width: none;
-  }
-
-  .fm-list {
-    grid-template-columns: 1fr;
+  .is-kritis & {
+    color: var(--fm-red);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fm-topbar-refresh[data-busy="true"] svg,
-  .fm-card--skeleton {
-    animation: none;
+/* Windows High Contrast: warna latar dihapus, pastikan batas tetap terlihat */
+@media (forced-colors: active) {
+  .fm__stat,
+  .fm-card,
+  .fm-item {
+    border-color: CanvasText;
   }
+}
 
-  .fm__meter-rendah,
-  .fm__meter-aman {
-    transition: none;
-  }
+.fm-page .fm__stats > .fm__stat {
+  padding: 18px 20px;
+}
+
+.fm-page .fm__stats > .fm__stat > dt,
+.fm-page .fm__stats > .fm__stat > dd {
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
 }
