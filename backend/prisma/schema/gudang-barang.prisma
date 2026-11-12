@@ -1,0 +1,10 @@
+model Gudangbarang {
+  kode_brng String  @db.VarChar(15)
+  kd_bangsal String @db.Char(5)
+  stok      Float?  @db.Double
+  no_batch  String  @db.VarChar(20)
+  no_faktur String  @db.VarChar(20)
+
+  @@id([kode_brng, kd_bangsal, no_batch, no_faktur])
+  @@map("gudangbarang")
+}

@@ -7,15 +7,17 @@ export class ObatService {
             SELECT
                 db.kode_brng,
                 db.nama_brng,
-                COALESCE(SUM(o.stok), 0) AS stok
+                COALESCE(SUM(gb.stok), 0) AS stok
+
             FROM databarang db
-            INNER JOIN opname o
-                ON db.kode_brng = o.kode_brng
+
+            INNER JOIN gudangbarang gb
+                ON db.kode_brng = gb.kode_brng
 
             GROUP BY
                 db.kode_brng,
                 db.nama_brng
-            ORDER BY db.nama_brng ASC
+            ORDER BY db.nama_brng
         `;
 
         const mappingObat = obatFarmasi.map((item) => ({
@@ -24,7 +26,7 @@ export class ObatService {
             stok_obat: Number(Number(item.stok ?? 0).toFixed(2)),
         }));
 
-        const obatStokRendah = mappingObat.filter((item) => item.stok_obat > 0 && item.stok_obat < 30)
+        const obatStokRendah = mappingObat.filter((item) => item.stok_obat > 0 && item.stok_obat < 50)
         .map((item) => `Stok obat ${item.nama_obat} tersisa ${item.stok_obat}. Segera lakukan pengecekan!`);
 
         return {
@@ -34,7 +36,7 @@ export class ObatService {
         };
     }
 
-    async alertObat() {
+    async alertObatExpired() {
         const { start, end } = getExpiredRange3Month();
 
         const obat = await prisma.$queryRaw`
@@ -42,14 +44,17 @@ export class ObatService {
                 db.kode_brng,
                 db.nama_brng,
                 db.expire,
-                o.stok
+                gb.stok
+
             FROM databarang db
-            INNER JOIN opname o
-                ON db.kode_brng = o.kode_brng
+
+            INNER JOIN gudangbarang gb
+            ON db.kode_brng = gb.kode_brng
+
             WHERE db.expire >= ${start}
                 AND db.expire <= ${end}
-                AND o.stok > 0
-            GROUP BY db.kode_brng, db.nama_brng, db.expire, o.stok
+                AND gb.stok > 0
+            GROUP BY db.kode_brng, db.nama_brng, db.expire, gb.stok
             ORDER BY db.expire ASC
         `;
 
@@ -68,14 +73,14 @@ export class ObatService {
     }
 
     async mainFunction() {
-        const [obatSummary, alertObat] = await Promise.all([
+        const [obatSummary, alertObatExpired] = await Promise.all([
             this.obatSummary(),
-            this.alertObat(),
+            this.alertObatExpired(),
         ]);
 
         return {
             obat: obatSummary,
-            peringatan_expired: alertObat,
+            peringatan_expired: alertObatExpired,
         };
     }
 }

@@ -208,6 +208,14 @@ exports.Prisma.DokterScalarFieldEnum = {
   status: 'status'
 };
 
+exports.Prisma.GudangbarangScalarFieldEnum = {
+  kode_brng: 'kode_brng',
+  kd_bangsal: 'kd_bangsal',
+  stok: 'stok',
+  no_batch: 'no_batch',
+  no_faktur: 'no_faktur'
+};
+
 exports.Prisma.KamarScalarFieldEnum = {
   kdKamar: 'kdKamar',
   kdBangsal: 'kdBangsal',
@@ -462,14 +470,21 @@ exports.Prisma.dokterOrderByRelevanceFieldEnum = {
   no_ijn_praktek: 'no_ijn_praktek'
 };
 
-exports.Prisma.KamarOrderByRelevanceFieldEnum = {
-  kdKamar: 'kdKamar',
-  kdBangsal: 'kdBangsal'
-};
-
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
+};
+
+exports.Prisma.GudangbarangOrderByRelevanceFieldEnum = {
+  kode_brng: 'kode_brng',
+  kd_bangsal: 'kd_bangsal',
+  no_batch: 'no_batch',
+  no_faktur: 'no_faktur'
+};
+
+exports.Prisma.KamarOrderByRelevanceFieldEnum = {
+  kdKamar: 'kdKamar',
+  kdBangsal: 'kdBangsal'
 };
 
 exports.Prisma.OperasiOrderByRelevanceFieldEnum = {
@@ -739,6 +754,7 @@ exports.Prisma.ModelName = {
   DetailNotaInap: 'DetailNotaInap',
   DetailNotaJalan: 'DetailNotaJalan',
   dokter: 'dokter',
+  Gudangbarang: 'Gudangbarang',
   Kamar: 'Kamar',
   Operasi: 'Operasi',
   Opname: 'Opname',

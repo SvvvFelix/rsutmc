@@ -3,7 +3,7 @@ import axiosInstance from "../utils/axiosInstance";
 import "../styles/Obat.css";
 
 const REFRESH_MS = 60000;
-const BATAS_KRITIS = 5;
+const BATAS_KRITIS = 30;
 const POLA_STOK = /^Stok obat (.+) tersisa (\d+(?:\.\d+)?)\./;
 
 /* "Stok obat X tersisa 15. Segera lakukan pengecekan!" -> { nama, sisa } */

@@ -44,6 +44,11 @@ export type DetailNotaJalan = $Result.DefaultSelection<Prisma.$DetailNotaJalanPa
  */
 export type dokter = $Result.DefaultSelection<Prisma.$dokterPayload>
 /**
+ * Model Gudangbarang
+ * 
+ */
+export type Gudangbarang = $Result.DefaultSelection<Prisma.$GudangbarangPayload>
+/**
  * Model Kamar
  * 
  */
@@ -647,6 +652,16 @@ export class PrismaClient<
   get dokter(): Prisma.dokterDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.gudangbarang`: Exposes CRUD operations for the **Gudangbarang** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Gudangbarangs
+    * const gudangbarangs = await prisma.gudangbarang.findMany()
+    * ```
+    */
+  get gudangbarang(): Prisma.GudangbarangDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.kamar`: Exposes CRUD operations for the **Kamar** model.
     * Example usage:
     * ```ts
@@ -1185,6 +1200,7 @@ export namespace Prisma {
     DetailNotaInap: 'DetailNotaInap',
     DetailNotaJalan: 'DetailNotaJalan',
     dokter: 'dokter',
+    Gudangbarang: 'Gudangbarang',
     Kamar: 'Kamar',
     Operasi: 'Operasi',
     Opname: 'Opname',
@@ -1210,7 +1226,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "booking_operasi" | "databarang" | "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "kamar" | "operasi" | "opname" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "ruangOk" | "telaahFarmasi"
+      modelProps: "booking_operasi" | "databarang" | "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "gudangbarang" | "kamar" | "operasi" | "opname" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "ruangOk" | "telaahFarmasi"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1607,6 +1623,72 @@ export namespace Prisma {
           count: {
             args: Prisma.dokterCountArgs<ExtArgs>
             result: $Utils.Optional<DokterCountAggregateOutputType> | number
+          }
+        }
+      }
+      Gudangbarang: {
+        payload: Prisma.$GudangbarangPayload<ExtArgs>
+        fields: Prisma.GudangbarangFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GudangbarangFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GudangbarangPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GudangbarangFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GudangbarangPayload>
+          }
+          findFirst: {
+            args: Prisma.GudangbarangFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GudangbarangPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GudangbarangFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GudangbarangPayload>
+          }
+          findMany: {
+            args: Prisma.GudangbarangFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GudangbarangPayload>[]
+          }
+          create: {
+            args: Prisma.GudangbarangCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GudangbarangPayload>
+          }
+          createMany: {
+            args: Prisma.GudangbarangCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.GudangbarangDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GudangbarangPayload>
+          }
+          update: {
+            args: Prisma.GudangbarangUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GudangbarangPayload>
+          }
+          deleteMany: {
+            args: Prisma.GudangbarangDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GudangbarangUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.GudangbarangUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GudangbarangPayload>
+          }
+          aggregate: {
+            args: Prisma.GudangbarangAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGudangbarang>
+          }
+          groupBy: {
+            args: Prisma.GudangbarangGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GudangbarangGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GudangbarangCountArgs<ExtArgs>
+            result: $Utils.Optional<GudangbarangCountAggregateOutputType> | number
           }
         }
       }
@@ -2384,6 +2466,7 @@ export namespace Prisma {
     detailNotaInap?: DetailNotaInapOmit
     detailNotaJalan?: DetailNotaJalanOmit
     dokter?: dokterOmit
+    gudangbarang?: GudangbarangOmit
     kamar?: KamarOmit
     operasi?: OperasiOmit
     opname?: OpnameOmit
@@ -8532,6 +8615,927 @@ export namespace Prisma {
      * Omit specific fields from the dokter
      */
     omit?: dokterOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Gudangbarang
+   */
+
+  export type AggregateGudangbarang = {
+    _count: GudangbarangCountAggregateOutputType | null
+    _avg: GudangbarangAvgAggregateOutputType | null
+    _sum: GudangbarangSumAggregateOutputType | null
+    _min: GudangbarangMinAggregateOutputType | null
+    _max: GudangbarangMaxAggregateOutputType | null
+  }
+
+  export type GudangbarangAvgAggregateOutputType = {
+    stok: number | null
+  }
+
+  export type GudangbarangSumAggregateOutputType = {
+    stok: number | null
+  }
+
+  export type GudangbarangMinAggregateOutputType = {
+    kode_brng: string | null
+    kd_bangsal: string | null
+    stok: number | null
+    no_batch: string | null
+    no_faktur: string | null
+  }
+
+  export type GudangbarangMaxAggregateOutputType = {
+    kode_brng: string | null
+    kd_bangsal: string | null
+    stok: number | null
+    no_batch: string | null
+    no_faktur: string | null
+  }
+
+  export type GudangbarangCountAggregateOutputType = {
+    kode_brng: number
+    kd_bangsal: number
+    stok: number
+    no_batch: number
+    no_faktur: number
+    _all: number
+  }
+
+
+  export type GudangbarangAvgAggregateInputType = {
+    stok?: true
+  }
+
+  export type GudangbarangSumAggregateInputType = {
+    stok?: true
+  }
+
+  export type GudangbarangMinAggregateInputType = {
+    kode_brng?: true
+    kd_bangsal?: true
+    stok?: true
+    no_batch?: true
+    no_faktur?: true
+  }
+
+  export type GudangbarangMaxAggregateInputType = {
+    kode_brng?: true
+    kd_bangsal?: true
+    stok?: true
+    no_batch?: true
+    no_faktur?: true
+  }
+
+  export type GudangbarangCountAggregateInputType = {
+    kode_brng?: true
+    kd_bangsal?: true
+    stok?: true
+    no_batch?: true
+    no_faktur?: true
+    _all?: true
+  }
+
+  export type GudangbarangAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Gudangbarang to aggregate.
+     */
+    where?: GudangbarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Gudangbarangs to fetch.
+     */
+    orderBy?: GudangbarangOrderByWithRelationInput | GudangbarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GudangbarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Gudangbarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Gudangbarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Gudangbarangs
+    **/
+    _count?: true | GudangbarangCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: GudangbarangAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: GudangbarangSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GudangbarangMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GudangbarangMaxAggregateInputType
+  }
+
+  export type GetGudangbarangAggregateType<T extends GudangbarangAggregateArgs> = {
+        [P in keyof T & keyof AggregateGudangbarang]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGudangbarang[P]>
+      : GetScalarType<T[P], AggregateGudangbarang[P]>
+  }
+
+
+
+
+  export type GudangbarangGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GudangbarangWhereInput
+    orderBy?: GudangbarangOrderByWithAggregationInput | GudangbarangOrderByWithAggregationInput[]
+    by: GudangbarangScalarFieldEnum[] | GudangbarangScalarFieldEnum
+    having?: GudangbarangScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GudangbarangCountAggregateInputType | true
+    _avg?: GudangbarangAvgAggregateInputType
+    _sum?: GudangbarangSumAggregateInputType
+    _min?: GudangbarangMinAggregateInputType
+    _max?: GudangbarangMaxAggregateInputType
+  }
+
+  export type GudangbarangGroupByOutputType = {
+    kode_brng: string
+    kd_bangsal: string
+    stok: number | null
+    no_batch: string
+    no_faktur: string
+    _count: GudangbarangCountAggregateOutputType | null
+    _avg: GudangbarangAvgAggregateOutputType | null
+    _sum: GudangbarangSumAggregateOutputType | null
+    _min: GudangbarangMinAggregateOutputType | null
+    _max: GudangbarangMaxAggregateOutputType | null
+  }
+
+  type GetGudangbarangGroupByPayload<T extends GudangbarangGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GudangbarangGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GudangbarangGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GudangbarangGroupByOutputType[P]>
+            : GetScalarType<T[P], GudangbarangGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GudangbarangSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    kode_brng?: boolean
+    kd_bangsal?: boolean
+    stok?: boolean
+    no_batch?: boolean
+    no_faktur?: boolean
+  }, ExtArgs["result"]["gudangbarang"]>
+
+
+
+  export type GudangbarangSelectScalar = {
+    kode_brng?: boolean
+    kd_bangsal?: boolean
+    stok?: boolean
+    no_batch?: boolean
+    no_faktur?: boolean
+  }
+
+  export type GudangbarangOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"kode_brng" | "kd_bangsal" | "stok" | "no_batch" | "no_faktur", ExtArgs["result"]["gudangbarang"]>
+
+  export type $GudangbarangPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Gudangbarang"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      kode_brng: string
+      kd_bangsal: string
+      stok: number | null
+      no_batch: string
+      no_faktur: string
+    }, ExtArgs["result"]["gudangbarang"]>
+    composites: {}
+  }
+
+  type GudangbarangGetPayload<S extends boolean | null | undefined | GudangbarangDefaultArgs> = $Result.GetResult<Prisma.$GudangbarangPayload, S>
+
+  type GudangbarangCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<GudangbarangFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: GudangbarangCountAggregateInputType | true
+    }
+
+  export interface GudangbarangDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Gudangbarang'], meta: { name: 'Gudangbarang' } }
+    /**
+     * Find zero or one Gudangbarang that matches the filter.
+     * @param {GudangbarangFindUniqueArgs} args - Arguments to find a Gudangbarang
+     * @example
+     * // Get one Gudangbarang
+     * const gudangbarang = await prisma.gudangbarang.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GudangbarangFindUniqueArgs>(args: SelectSubset<T, GudangbarangFindUniqueArgs<ExtArgs>>): Prisma__GudangbarangClient<$Result.GetResult<Prisma.$GudangbarangPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Gudangbarang that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {GudangbarangFindUniqueOrThrowArgs} args - Arguments to find a Gudangbarang
+     * @example
+     * // Get one Gudangbarang
+     * const gudangbarang = await prisma.gudangbarang.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GudangbarangFindUniqueOrThrowArgs>(args: SelectSubset<T, GudangbarangFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GudangbarangClient<$Result.GetResult<Prisma.$GudangbarangPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Gudangbarang that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GudangbarangFindFirstArgs} args - Arguments to find a Gudangbarang
+     * @example
+     * // Get one Gudangbarang
+     * const gudangbarang = await prisma.gudangbarang.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GudangbarangFindFirstArgs>(args?: SelectSubset<T, GudangbarangFindFirstArgs<ExtArgs>>): Prisma__GudangbarangClient<$Result.GetResult<Prisma.$GudangbarangPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Gudangbarang that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GudangbarangFindFirstOrThrowArgs} args - Arguments to find a Gudangbarang
+     * @example
+     * // Get one Gudangbarang
+     * const gudangbarang = await prisma.gudangbarang.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GudangbarangFindFirstOrThrowArgs>(args?: SelectSubset<T, GudangbarangFindFirstOrThrowArgs<ExtArgs>>): Prisma__GudangbarangClient<$Result.GetResult<Prisma.$GudangbarangPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Gudangbarangs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GudangbarangFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Gudangbarangs
+     * const gudangbarangs = await prisma.gudangbarang.findMany()
+     * 
+     * // Get first 10 Gudangbarangs
+     * const gudangbarangs = await prisma.gudangbarang.findMany({ take: 10 })
+     * 
+     * // Only select the `kode_brng`
+     * const gudangbarangWithKode_brngOnly = await prisma.gudangbarang.findMany({ select: { kode_brng: true } })
+     * 
+     */
+    findMany<T extends GudangbarangFindManyArgs>(args?: SelectSubset<T, GudangbarangFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GudangbarangPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Gudangbarang.
+     * @param {GudangbarangCreateArgs} args - Arguments to create a Gudangbarang.
+     * @example
+     * // Create one Gudangbarang
+     * const Gudangbarang = await prisma.gudangbarang.create({
+     *   data: {
+     *     // ... data to create a Gudangbarang
+     *   }
+     * })
+     * 
+     */
+    create<T extends GudangbarangCreateArgs>(args: SelectSubset<T, GudangbarangCreateArgs<ExtArgs>>): Prisma__GudangbarangClient<$Result.GetResult<Prisma.$GudangbarangPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Gudangbarangs.
+     * @param {GudangbarangCreateManyArgs} args - Arguments to create many Gudangbarangs.
+     * @example
+     * // Create many Gudangbarangs
+     * const gudangbarang = await prisma.gudangbarang.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GudangbarangCreateManyArgs>(args?: SelectSubset<T, GudangbarangCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Gudangbarang.
+     * @param {GudangbarangDeleteArgs} args - Arguments to delete one Gudangbarang.
+     * @example
+     * // Delete one Gudangbarang
+     * const Gudangbarang = await prisma.gudangbarang.delete({
+     *   where: {
+     *     // ... filter to delete one Gudangbarang
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GudangbarangDeleteArgs>(args: SelectSubset<T, GudangbarangDeleteArgs<ExtArgs>>): Prisma__GudangbarangClient<$Result.GetResult<Prisma.$GudangbarangPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Gudangbarang.
+     * @param {GudangbarangUpdateArgs} args - Arguments to update one Gudangbarang.
+     * @example
+     * // Update one Gudangbarang
+     * const gudangbarang = await prisma.gudangbarang.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GudangbarangUpdateArgs>(args: SelectSubset<T, GudangbarangUpdateArgs<ExtArgs>>): Prisma__GudangbarangClient<$Result.GetResult<Prisma.$GudangbarangPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Gudangbarangs.
+     * @param {GudangbarangDeleteManyArgs} args - Arguments to filter Gudangbarangs to delete.
+     * @example
+     * // Delete a few Gudangbarangs
+     * const { count } = await prisma.gudangbarang.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GudangbarangDeleteManyArgs>(args?: SelectSubset<T, GudangbarangDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Gudangbarangs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GudangbarangUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Gudangbarangs
+     * const gudangbarang = await prisma.gudangbarang.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GudangbarangUpdateManyArgs>(args: SelectSubset<T, GudangbarangUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Gudangbarang.
+     * @param {GudangbarangUpsertArgs} args - Arguments to update or create a Gudangbarang.
+     * @example
+     * // Update or create a Gudangbarang
+     * const gudangbarang = await prisma.gudangbarang.upsert({
+     *   create: {
+     *     // ... data to create a Gudangbarang
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Gudangbarang we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GudangbarangUpsertArgs>(args: SelectSubset<T, GudangbarangUpsertArgs<ExtArgs>>): Prisma__GudangbarangClient<$Result.GetResult<Prisma.$GudangbarangPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Gudangbarangs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GudangbarangCountArgs} args - Arguments to filter Gudangbarangs to count.
+     * @example
+     * // Count the number of Gudangbarangs
+     * const count = await prisma.gudangbarang.count({
+     *   where: {
+     *     // ... the filter for the Gudangbarangs we want to count
+     *   }
+     * })
+    **/
+    count<T extends GudangbarangCountArgs>(
+      args?: Subset<T, GudangbarangCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GudangbarangCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Gudangbarang.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GudangbarangAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GudangbarangAggregateArgs>(args: Subset<T, GudangbarangAggregateArgs>): Prisma.PrismaPromise<GetGudangbarangAggregateType<T>>
+
+    /**
+     * Group by Gudangbarang.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GudangbarangGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GudangbarangGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GudangbarangGroupByArgs['orderBy'] }
+        : { orderBy?: GudangbarangGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GudangbarangGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGudangbarangGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Gudangbarang model
+   */
+  readonly fields: GudangbarangFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Gudangbarang.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GudangbarangClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Gudangbarang model
+   */
+  interface GudangbarangFieldRefs {
+    readonly kode_brng: FieldRef<"Gudangbarang", 'String'>
+    readonly kd_bangsal: FieldRef<"Gudangbarang", 'String'>
+    readonly stok: FieldRef<"Gudangbarang", 'Float'>
+    readonly no_batch: FieldRef<"Gudangbarang", 'String'>
+    readonly no_faktur: FieldRef<"Gudangbarang", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Gudangbarang findUnique
+   */
+  export type GudangbarangFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
+    /**
+     * Filter, which Gudangbarang to fetch.
+     */
+    where: GudangbarangWhereUniqueInput
+  }
+
+  /**
+   * Gudangbarang findUniqueOrThrow
+   */
+  export type GudangbarangFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
+    /**
+     * Filter, which Gudangbarang to fetch.
+     */
+    where: GudangbarangWhereUniqueInput
+  }
+
+  /**
+   * Gudangbarang findFirst
+   */
+  export type GudangbarangFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
+    /**
+     * Filter, which Gudangbarang to fetch.
+     */
+    where?: GudangbarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Gudangbarangs to fetch.
+     */
+    orderBy?: GudangbarangOrderByWithRelationInput | GudangbarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Gudangbarangs.
+     */
+    cursor?: GudangbarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Gudangbarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Gudangbarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Gudangbarangs.
+     */
+    distinct?: GudangbarangScalarFieldEnum | GudangbarangScalarFieldEnum[]
+  }
+
+  /**
+   * Gudangbarang findFirstOrThrow
+   */
+  export type GudangbarangFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
+    /**
+     * Filter, which Gudangbarang to fetch.
+     */
+    where?: GudangbarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Gudangbarangs to fetch.
+     */
+    orderBy?: GudangbarangOrderByWithRelationInput | GudangbarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Gudangbarangs.
+     */
+    cursor?: GudangbarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Gudangbarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Gudangbarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Gudangbarangs.
+     */
+    distinct?: GudangbarangScalarFieldEnum | GudangbarangScalarFieldEnum[]
+  }
+
+  /**
+   * Gudangbarang findMany
+   */
+  export type GudangbarangFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
+    /**
+     * Filter, which Gudangbarangs to fetch.
+     */
+    where?: GudangbarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Gudangbarangs to fetch.
+     */
+    orderBy?: GudangbarangOrderByWithRelationInput | GudangbarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Gudangbarangs.
+     */
+    cursor?: GudangbarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Gudangbarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Gudangbarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Gudangbarangs.
+     */
+    distinct?: GudangbarangScalarFieldEnum | GudangbarangScalarFieldEnum[]
+  }
+
+  /**
+   * Gudangbarang create
+   */
+  export type GudangbarangCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Gudangbarang.
+     */
+    data: XOR<GudangbarangCreateInput, GudangbarangUncheckedCreateInput>
+  }
+
+  /**
+   * Gudangbarang createMany
+   */
+  export type GudangbarangCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Gudangbarangs.
+     */
+    data: GudangbarangCreateManyInput | GudangbarangCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Gudangbarang update
+   */
+  export type GudangbarangUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Gudangbarang.
+     */
+    data: XOR<GudangbarangUpdateInput, GudangbarangUncheckedUpdateInput>
+    /**
+     * Choose, which Gudangbarang to update.
+     */
+    where: GudangbarangWhereUniqueInput
+  }
+
+  /**
+   * Gudangbarang updateMany
+   */
+  export type GudangbarangUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Gudangbarangs.
+     */
+    data: XOR<GudangbarangUpdateManyMutationInput, GudangbarangUncheckedUpdateManyInput>
+    /**
+     * Filter which Gudangbarangs to update
+     */
+    where?: GudangbarangWhereInput
+    /**
+     * Limit how many Gudangbarangs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Gudangbarang upsert
+   */
+  export type GudangbarangUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Gudangbarang to update in case it exists.
+     */
+    where: GudangbarangWhereUniqueInput
+    /**
+     * In case the Gudangbarang found by the `where` argument doesn't exist, create a new Gudangbarang with this data.
+     */
+    create: XOR<GudangbarangCreateInput, GudangbarangUncheckedCreateInput>
+    /**
+     * In case the Gudangbarang was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GudangbarangUpdateInput, GudangbarangUncheckedUpdateInput>
+  }
+
+  /**
+   * Gudangbarang delete
+   */
+  export type GudangbarangDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
+    /**
+     * Filter which Gudangbarang to delete.
+     */
+    where: GudangbarangWhereUniqueInput
+  }
+
+  /**
+   * Gudangbarang deleteMany
+   */
+  export type GudangbarangDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Gudangbarangs to delete
+     */
+    where?: GudangbarangWhereInput
+    /**
+     * Limit how many Gudangbarangs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Gudangbarang without action
+   */
+  export type GudangbarangDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Gudangbarang
+     */
+    select?: GudangbarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Gudangbarang
+     */
+    omit?: GudangbarangOmit<ExtArgs> | null
   }
 
 
@@ -19263,6 +20267,17 @@ export namespace Prisma {
   export type DokterScalarFieldEnum = (typeof DokterScalarFieldEnum)[keyof typeof DokterScalarFieldEnum]
 
 
+  export const GudangbarangScalarFieldEnum: {
+    kode_brng: 'kode_brng',
+    kd_bangsal: 'kd_bangsal',
+    stok: 'stok',
+    no_batch: 'no_batch',
+    no_faktur: 'no_faktur'
+  };
+
+  export type GudangbarangScalarFieldEnum = (typeof GudangbarangScalarFieldEnum)[keyof typeof GudangbarangScalarFieldEnum]
+
+
   export const KamarScalarFieldEnum: {
     kdKamar: 'kdKamar',
     kdBangsal: 'kdBangsal',
@@ -19568,20 +20583,30 @@ export namespace Prisma {
   export type dokterOrderByRelevanceFieldEnum = (typeof dokterOrderByRelevanceFieldEnum)[keyof typeof dokterOrderByRelevanceFieldEnum]
 
 
-  export const KamarOrderByRelevanceFieldEnum: {
-    kdKamar: 'kdKamar',
-    kdBangsal: 'kdBangsal'
-  };
-
-  export type KamarOrderByRelevanceFieldEnum = (typeof KamarOrderByRelevanceFieldEnum)[keyof typeof KamarOrderByRelevanceFieldEnum]
-
-
   export const NullsOrder: {
     first: 'first',
     last: 'last'
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const GudangbarangOrderByRelevanceFieldEnum: {
+    kode_brng: 'kode_brng',
+    kd_bangsal: 'kd_bangsal',
+    no_batch: 'no_batch',
+    no_faktur: 'no_faktur'
+  };
+
+  export type GudangbarangOrderByRelevanceFieldEnum = (typeof GudangbarangOrderByRelevanceFieldEnum)[keyof typeof GudangbarangOrderByRelevanceFieldEnum]
+
+
+  export const KamarOrderByRelevanceFieldEnum: {
+    kdKamar: 'kdKamar',
+    kdBangsal: 'kdBangsal'
+  };
+
+  export type KamarOrderByRelevanceFieldEnum = (typeof KamarOrderByRelevanceFieldEnum)[keyof typeof KamarOrderByRelevanceFieldEnum]
 
 
   export const OperasiOrderByRelevanceFieldEnum: {
@@ -20452,6 +21477,62 @@ export namespace Prisma {
     alumni?: StringWithAggregatesFilter<"dokter"> | string
     no_ijn_praktek?: StringWithAggregatesFilter<"dokter"> | string
     status?: EnumStatusDokterWithAggregatesFilter<"dokter"> | $Enums.StatusDokter
+  }
+
+  export type GudangbarangWhereInput = {
+    AND?: GudangbarangWhereInput | GudangbarangWhereInput[]
+    OR?: GudangbarangWhereInput[]
+    NOT?: GudangbarangWhereInput | GudangbarangWhereInput[]
+    kode_brng?: StringFilter<"Gudangbarang"> | string
+    kd_bangsal?: StringFilter<"Gudangbarang"> | string
+    stok?: FloatNullableFilter<"Gudangbarang"> | number | null
+    no_batch?: StringFilter<"Gudangbarang"> | string
+    no_faktur?: StringFilter<"Gudangbarang"> | string
+  }
+
+  export type GudangbarangOrderByWithRelationInput = {
+    kode_brng?: SortOrder
+    kd_bangsal?: SortOrder
+    stok?: SortOrderInput | SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+    _relevance?: GudangbarangOrderByRelevanceInput
+  }
+
+  export type GudangbarangWhereUniqueInput = Prisma.AtLeast<{
+    kode_brng_kd_bangsal_no_batch_no_faktur?: GudangbarangKode_brngKd_bangsalNo_batchNo_fakturCompoundUniqueInput
+    AND?: GudangbarangWhereInput | GudangbarangWhereInput[]
+    OR?: GudangbarangWhereInput[]
+    NOT?: GudangbarangWhereInput | GudangbarangWhereInput[]
+    kode_brng?: StringFilter<"Gudangbarang"> | string
+    kd_bangsal?: StringFilter<"Gudangbarang"> | string
+    stok?: FloatNullableFilter<"Gudangbarang"> | number | null
+    no_batch?: StringFilter<"Gudangbarang"> | string
+    no_faktur?: StringFilter<"Gudangbarang"> | string
+  }, "kode_brng_kd_bangsal_no_batch_no_faktur">
+
+  export type GudangbarangOrderByWithAggregationInput = {
+    kode_brng?: SortOrder
+    kd_bangsal?: SortOrder
+    stok?: SortOrderInput | SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+    _count?: GudangbarangCountOrderByAggregateInput
+    _avg?: GudangbarangAvgOrderByAggregateInput
+    _max?: GudangbarangMaxOrderByAggregateInput
+    _min?: GudangbarangMinOrderByAggregateInput
+    _sum?: GudangbarangSumOrderByAggregateInput
+  }
+
+  export type GudangbarangScalarWhereWithAggregatesInput = {
+    AND?: GudangbarangScalarWhereWithAggregatesInput | GudangbarangScalarWhereWithAggregatesInput[]
+    OR?: GudangbarangScalarWhereWithAggregatesInput[]
+    NOT?: GudangbarangScalarWhereWithAggregatesInput | GudangbarangScalarWhereWithAggregatesInput[]
+    kode_brng?: StringWithAggregatesFilter<"Gudangbarang"> | string
+    kd_bangsal?: StringWithAggregatesFilter<"Gudangbarang"> | string
+    stok?: FloatNullableWithAggregatesFilter<"Gudangbarang"> | number | null
+    no_batch?: StringWithAggregatesFilter<"Gudangbarang"> | string
+    no_faktur?: StringWithAggregatesFilter<"Gudangbarang"> | string
   }
 
   export type KamarWhereInput = {
@@ -22192,6 +23273,62 @@ export namespace Prisma {
     alumni?: StringFieldUpdateOperationsInput | string
     no_ijn_praktek?: StringFieldUpdateOperationsInput | string
     status?: EnumStatusDokterFieldUpdateOperationsInput | $Enums.StatusDokter
+  }
+
+  export type GudangbarangCreateInput = {
+    kode_brng: string
+    kd_bangsal: string
+    stok?: number | null
+    no_batch: string
+    no_faktur: string
+  }
+
+  export type GudangbarangUncheckedCreateInput = {
+    kode_brng: string
+    kd_bangsal: string
+    stok?: number | null
+    no_batch: string
+    no_faktur: string
+  }
+
+  export type GudangbarangUpdateInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    stok?: NullableFloatFieldUpdateOperationsInput | number | null
+    no_batch?: StringFieldUpdateOperationsInput | string
+    no_faktur?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type GudangbarangUncheckedUpdateInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    stok?: NullableFloatFieldUpdateOperationsInput | number | null
+    no_batch?: StringFieldUpdateOperationsInput | string
+    no_faktur?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type GudangbarangCreateManyInput = {
+    kode_brng: string
+    kd_bangsal: string
+    stok?: number | null
+    no_batch: string
+    no_faktur: string
+  }
+
+  export type GudangbarangUpdateManyMutationInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    stok?: NullableFloatFieldUpdateOperationsInput | number | null
+    no_batch?: StringFieldUpdateOperationsInput | string
+    no_faktur?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type GudangbarangUncheckedUpdateManyInput = {
+    kode_brng?: StringFieldUpdateOperationsInput | string
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    stok?: NullableFloatFieldUpdateOperationsInput | number | null
+    no_batch?: StringFieldUpdateOperationsInput | string
+    no_faktur?: StringFieldUpdateOperationsInput | string
   }
 
   export type KamarCreateInput = {
@@ -24183,6 +25320,83 @@ export namespace Prisma {
     _max?: NestedEnumStatusDokterFilter<$PrismaModel>
   }
 
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
+  export type GudangbarangOrderByRelevanceInput = {
+    fields: GudangbarangOrderByRelevanceFieldEnum | GudangbarangOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type GudangbarangKode_brngKd_bangsalNo_batchNo_fakturCompoundUniqueInput = {
+    kode_brng: string
+    kd_bangsal: string
+    no_batch: string
+    no_faktur: string
+  }
+
+  export type GudangbarangCountOrderByAggregateInput = {
+    kode_brng?: SortOrder
+    kd_bangsal?: SortOrder
+    stok?: SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+  }
+
+  export type GudangbarangAvgOrderByAggregateInput = {
+    stok?: SortOrder
+  }
+
+  export type GudangbarangMaxOrderByAggregateInput = {
+    kode_brng?: SortOrder
+    kd_bangsal?: SortOrder
+    stok?: SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+  }
+
+  export type GudangbarangMinOrderByAggregateInput = {
+    kode_brng?: SortOrder
+    kd_bangsal?: SortOrder
+    stok?: SortOrder
+    no_batch?: SortOrder
+    no_faktur?: SortOrder
+  }
+
+  export type GudangbarangSumOrderByAggregateInput = {
+    stok?: SortOrder
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type EnumStatusKamarFilter<$PrismaModel = never> = {
     equals?: $Enums.StatusKamar | EnumStatusKamarFieldRefInput<$PrismaModel>
     in?: $Enums.StatusKamar[]
@@ -24288,22 +25502,6 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     search?: string
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
-  export type FloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type OperasiOrderByRelevanceInput = {
@@ -24576,22 +25774,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
-  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedFloatNullableFilter<$PrismaModel>
-    _min?: NestedFloatNullableFilter<$PrismaModel>
-    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type OpnameOrderByRelevanceInput = {
@@ -25487,6 +26669,14 @@ export namespace Prisma {
     set?: $Enums.StatusDokter
   }
 
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type EnumStatusKamarFieldUpdateOperationsInput = {
     set?: $Enums.StatusKamar
   }
@@ -25501,14 +26691,6 @@ export namespace Prisma {
 
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
-  }
-
-  export type NullableFloatFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type NullableEnumStatusPeriksaLabFieldUpdateOperationsInput = {
@@ -25912,6 +27094,44 @@ export namespace Prisma {
     _max?: NestedEnumStatusDokterFilter<$PrismaModel>
   }
 
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedEnumStatusKamarFilter<$PrismaModel = never> = {
     equals?: $Enums.StatusKamar | EnumStatusKamarFieldRefInput<$PrismaModel>
     in?: $Enums.StatusKamar[]
@@ -25978,17 +27198,6 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | null
@@ -26005,33 +27214,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedFloatNullableFilter<$PrismaModel>
-    _min?: NestedFloatNullableFilter<$PrismaModel>
-    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumStatusPeriksaLabNullableFilter<$PrismaModel = never> = {
