@@ -159,6 +159,5 @@ export class ExportStockOpnameService {
         ];
 
         return workbook.xlsx.writeBuffer();
-        return formatExcel
     }
 }
