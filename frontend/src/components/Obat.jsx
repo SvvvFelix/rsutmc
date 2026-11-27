@@ -273,18 +273,20 @@ export default function Obat() {
         <div className="fm__head">
           <h2 className="fm__title">Stok &amp; kedaluwarsa obat</h2>
 
-          <ExportStockOpname/>
+          <div className="fm__actions">
+            <label className="fm__search">
+              <Search aria-hidden="true" />
+              <span className="fm__sr">Cari nama obat</span>
+              <input
+                type="search"
+                placeholder="Cari nama obat"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
 
-          <label className="fm__search">
-            <Search aria-hidden="true" />
-            <span className="fm__sr">Cari nama obat</span>
-            <input
-              type="search"
-              placeholder="Cari nama obat"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
+            <ExportStockOpname />
+          </div>
         </div>
 
         {error && (

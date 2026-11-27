@@ -89,14 +89,16 @@ export class ObatService {
 }
 
 export class ExportStockOpnameService {
-    async formatOpname(bulan) {
-        const { monthStart, monthEnd } = dateRangeExcel(bulan);
+    async formatOpname() {
+        // const { monthStart, monthEnd } = dateRangeExcel(bulan);
 
         const formatExcel = await prisma.$queryRaw`
             SELECT
+                db.kode_brng,
                 db.nama_brng,
                 db.expire,
-                gb.stok
+                gb.stok,
+                gb.no_batch
 
             FROM databarang db
 
@@ -108,7 +110,6 @@ export class ExportStockOpnameService {
             ORDER BY db.nama_brng ASC
         `;
 
-        console.log(formatExcel)
 
 
         const workbook = new ExcelJS.Workbook();
@@ -119,9 +120,11 @@ export class ExportStockOpnameService {
         const worksheet = workbook.addWorksheet("Stock Opname Farmasi");
 
         worksheet.columns = [
+            { header: "Kode Barang", key: "kode_brng", width: 40,},
             { header: "Nama Barang", key: "nama_brng", width: 40,},
             { header: "Tanggal Expired", key: "expire", width: 20,
                 style: { numFmt: "dd/mm/yyyy",},},
+            { header: "No Batch", key: "no_batch", width: 15,},
             { header: "Stok", key: "stok", width: 15,},
         ];
 

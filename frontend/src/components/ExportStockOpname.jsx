@@ -1,91 +1,83 @@
-
 import { useState } from "react";
-import { Download } from "lucide-react";
+import { Download, LoaderCircle } from "lucide-react";
 import axiosInstance from "../utils/axiosInstance";
 import "../styles/ExportStockOpname.css";
 
+const XLSX_MIME =
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+const PESAN_DEFAULT = "Gagal mengexport data stock opname";
+
+// contoh: stock-opname-farmasi-2026-11-27.xlsx
+const namaFile = () => {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `stock-opname-farmasi-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.xlsx`;
+};
+
 export default function ExportStockOpname() {
-    const [bulan, setBulan] = useState("");
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-    const handleExport = async () => {
-        if (!bulan) {
-            setError("Silahkan pilih bulan terlebih dahulu");
-            return;
-        }
+  const handleExport = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
+      const response = await axiosInstance.get("/api/farmasi/opname", {
+        responseType: "blob",
+      });
+
+      const url = window.URL.createObjectURL(
+        new Blob([response.data], { type: XLSX_MIME })
+      );
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = namaFile();
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Export Stock Opname:", err);
+
+      let pesan = PESAN_DEFAULT;
+      // responseType "blob" membuat pesan error server berupa Blob
+      if (err.response?.data instanceof Blob) {
         try {
-            setLoading(true);
-            setError("");
-
-            const response = await axiosInstance.get(
-                "/api/farmasi/opname",
-                {
-                    params: { bulan },
-                    responseType: "blob",
-                }
-            );
-
-            const blob = new Blob([response.data], {
-                type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            });
-
-            const url = window.URL.createObjectURL(blob);
-
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "stock-opname-farmasi.xlsx";
-
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-
-            window.URL.revokeObjectURL(url);
-
-        } catch (error) {
-            console.error("Export Stock Opname:", error);
-            setError("Gagal mengexport data stock opname");
-        } finally {
-            setLoading(false);
+          pesan = JSON.parse(await err.response.data.text()).message || pesan;
+        } catch {
+          /* pakai pesan default */
         }
-    };
+      }
+      setError(pesan);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    return (
-        <div className="export-stock-opname">
-            <div className="export-stock-opname__header">
-                <h3>Export Stock Opname</h3>
-                <p>
-                    Download laporan stok barang berdasarkan tanggal expired.
-                </p>
-            </div>
+  return (
+    <div className="xso">
+      <button
+        type="button"
+        className="xso__btn"
+        onClick={handleExport}
+        disabled={loading}
+      >
+        {loading ? (
+          <LoaderCircle className="xso__spin" size={16} aria-hidden="true" />
+        ) : (
+          <Download size={16} aria-hidden="true" />
+        )}
+        {loading ? "Mengexport..." : "Export Stock Opname"}
+      </button>
 
-            <div className="export-stock-opname__content">
-                <input
-                    type="month"
-                    value={bulan}
-                    onChange={(e) => {
-                        setBulan(e.target.value);
-                        setError("");
-                    }}
-                />
-
-                <button
-                    type="button"
-                    onClick={handleExport}
-                    disabled={loading || !bulan}
-                >
-                    <Download size={18} />
-
-                    {loading ? "Mengexport..." : "Export Excel"}
-                </button>
-            </div>
-
-            {error && (
-                <p className="export-stock-opname__error">
-                    {error}
-                </p>
-            )}
-        </div>
-    );
+      {error && (
+        <p className="xso__error" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
 }

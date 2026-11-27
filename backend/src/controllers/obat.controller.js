@@ -25,18 +25,13 @@ export async function obatController(req, res, next) {
 
 export async function exportStockOpnameController(req, res, next) {
     try {
-        const { bulan } = req.query;
-
-        if (!bulan) {
-            return res.status(400).json({ success: false, message: "Silahkan pilih bulan" });
-        }
-
-        const excel = await exportStockOpnameService.formatOpname(bulan);
+      
+        const excel = await exportStockOpnameService.formatOpname();
 
         if (!excel) {
             return res.status(404).json({
                 success: false,
-                message: `Tidak ada stok yang expire pada bulan ${bulan}`,
+                message: `Tidak ada stok yang expire pada bulan`,
             });
         }
 
@@ -44,7 +39,7 @@ export async function exportStockOpnameController(req, res, next) {
             "Content-Type",
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         );
-        res.setHeader("Content-Disposition", `attachment; filename="stock-opname-${bulan}.xlsx"`);
+        res.setHeader("Content-Disposition", `attachment; filename="stock-opname-.xlsx"`);
 
         res.send(Buffer.from(excel));
     } catch (error) {
