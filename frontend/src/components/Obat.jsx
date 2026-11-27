@@ -3,6 +3,7 @@ import { RefreshCw, Search, TriangleAlert } from "lucide-react";
 
 import axiosInstance from "../utils/axiosInstance";
 import "../styles/Obat.css";
+import ExportStockOpname from "./ExportStockOpname";
 
 /* ==========================================
    KONSTANTA
@@ -271,6 +272,8 @@ export default function Obat() {
       <section className="fm" aria-label="Ringkasan stok farmasi">
         <div className="fm__head">
           <h2 className="fm__title">Stok &amp; kedaluwarsa obat</h2>
+
+          <ExportStockOpname/>
 
           <label className="fm__search">
             <Search aria-hidden="true" />

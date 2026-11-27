@@ -1,5 +1,8 @@
 import prisma from "../config/prisma.js";
+import { dateRangeExcel } from "../utils/dateBulananExportExcel.js";
 import { getExpiredRange3Month } from "../utils/dateExpiredRange3Month.js";
+import ExcelJS from "exceljs";
+
 
 export class ObatService {
     async obatSummary() {
@@ -82,5 +85,80 @@ export class ObatService {
             obat: obatSummary,
             peringatan_expired: alertObatExpired,
         };
+    }
+}
+
+export class ExportStockOpnameService {
+    async formatOpname(bulan) {
+        const { monthStart, monthEnd } = dateRangeExcel(bulan);
+
+        const formatExcel = await prisma.$queryRaw`
+            SELECT
+                db.nama_brng,
+                db.expire,
+                gb.stok
+
+            FROM databarang db
+
+            INNER JOIN gudangbarang gb
+                ON db.kode_brng = gb.kode_brng
+
+            WHERE gb.stok > 0
+
+            ORDER BY db.nama_brng ASC
+        `;
+
+        console.log(formatExcel)
+
+
+        const workbook = new ExcelJS.Workbook();
+
+        workbook.creator = "RSU Tumpaan Medical Center";
+        workbook.created = new Date();
+
+        const worksheet = workbook.addWorksheet("Stock Opname Farmasi");
+
+        worksheet.columns = [
+            { header: "Nama Barang", key: "nama_brng", width: 40,},
+            { header: "Tanggal Expired", key: "expire", width: 20,
+                style: { numFmt: "dd/mm/yyyy",},},
+            { header: "Stok", key: "stok", width: 15,},
+        ];
+
+        worksheet.addRows(
+            formatExcel.map((item) => ({
+                ...item,
+                expire: item.expire,
+            }))
+        );
+
+        const header = worksheet.getRow(1);
+
+        header.font = { bold: true, color: { argb: "FFFFFFFF" },};
+
+        header.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2563EB" },};
+
+        header.alignment = { horizontal: "center", vertical: "middle",};
+
+        header.height = 25;
+
+        // Border
+        worksheet.eachRow((row) => {
+            row.eachCell((cell) => {
+                cell.border = {
+                    top: { style: "thin" },
+                    left: { style: "thin" },
+                    bottom: { style: "thin" },
+                    right: { style: "thin" },
+                };
+            });
+        });
+
+        worksheet.views = [
+            { state: "frozen", ySplit: 1 },
+        ];
+
+        return workbook.xlsx.writeBuffer();
+        return formatExcel
     }
 }

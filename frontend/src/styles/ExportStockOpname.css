@@ -1,0 +1,62 @@
+
+.export-stock-opname {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.export-stock-opname__header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #111827;
+}
+
+.export-stock-opname__header p {
+    margin: 6px 0 18px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.export-stock-opname__content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.export-stock-opname__content input {
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.export-stock-opname__content button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.export-stock-opname__content button:hover {
+    background: #1d4ed8;
+}
+
+.export-stock-opname__content button:disabled {
+    background: #93c5fd;
+    cursor: not-allowed;
+}
+
+.export-stock-opname__error {
+    margin-top: 12px;
+    color: #dc2626;
+    font-size: 13px;
+}
