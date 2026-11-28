@@ -1,0 +1,7 @@
+model Bangsal {
+  kd_bangsal String @id @db.Char(5)
+  nm_bangsal String @db.VarChar(30)
+  status     String @db.Enum("0", "1")
+
+  @@map("bangsal")
+}

@@ -8,7 +8,6 @@ const XLSX_MIME =
 
 const PESAN_DEFAULT = "Gagal mengexport data stock opname";
 
-// contoh: stock-opname-farmasi-2026-11-27.xlsx
 const namaFile = () => {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, "0");

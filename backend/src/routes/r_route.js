@@ -15,7 +15,7 @@ import {pendapatanController} from "../controllers/pendapatan.controller.js"
 import { kamarController } from "../controllers/kamar.controller.js";
 import { poliController } from "../controllers/poli.controller.js";
 import { farmasiController } from "../controllers/farmasi.controller.js";
-import { obatController,exportStockOpnameController } from "../controllers/obat.controller.js";
+import { obatController,exportStockOpnameController, exportStockOpnameApotekController, exportStockOpnameApotekGudangController } from "../controllers/obat.controller.js";
 import { bedahController } from "../controllers/bedah.controller.js";
 
 const router = express.Router();
@@ -33,9 +33,14 @@ router.get("/petugas", getAllPetugasController);
 router.get("/pendapatan", pendapatanController);
 router.get("/kamar", kamarController)
 router.get("/poli", poliController)
+
 router.get("/farmasi", farmasiController)
 router.get("/farmasi/obat", obatController) 
-router.get("/farmasi/opname", exportStockOpnameController) 
+router.get("/farmasi/opname", exportStockOpnameController)
+router.get("/farmasi/opname/apotek", exportStockOpnameApotekController) 
+router.get("/farmasi/opname/gudang", exportStockOpnameApotekGudangController) 
+
+
 router.get("/bedah", bedahController)
 router.post("/search-petugas", filterPetugasController);
 

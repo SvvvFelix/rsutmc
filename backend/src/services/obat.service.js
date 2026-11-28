@@ -96,14 +96,19 @@ export class ExportStockOpnameService {
             SELECT
                 db.kode_brng,
                 db.nama_brng,
+                b.nm_bangsal,
                 db.expire,
                 gb.stok,
                 gb.no_batch
+
 
             FROM databarang db
 
             INNER JOIN gudangbarang gb
                 ON db.kode_brng = gb.kode_brng
+
+            INNER JOIN bangsal b
+            ON gb.kd_bangsal = b.kd_bangsal
 
             WHERE gb.stok > 0
 
@@ -117,11 +122,12 @@ export class ExportStockOpnameService {
         workbook.creator = "RSU Tumpaan Medical Center";
         workbook.created = new Date();
 
-        const worksheet = workbook.addWorksheet("Stock Opname Farmasi");
+        const worksheet = workbook.addWorksheet("Stock Opname Farmasi Apotek & Gudang");
 
         worksheet.columns = [
             { header: "Kode Barang", key: "kode_brng", width: 40,},
             { header: "Nama Barang", key: "nama_brng", width: 40,},
+            { header: "Nama Bangsal", key: "nm_bangsal", width: 40,},
             { header: "Tanggal Expired", key: "expire", width: 20,
                 style: { numFmt: "dd/mm/yyyy",},},
             { header: "No Batch", key: "no_batch", width: 15,},
@@ -145,7 +151,6 @@ export class ExportStockOpnameService {
 
         header.height = 25;
 
-        // Border
         worksheet.eachRow((row) => {
             row.eachCell((cell) => {
                 cell.border = {
@@ -162,5 +167,161 @@ export class ExportStockOpnameService {
         ];
 
         return workbook.xlsx.writeBuffer();
+    }
+
+    async exportOpnameApotek() {
+        const opnameApotek =  await prisma.$queryRaw`
+        SELECT 
+            db.kode_brng,
+            db.nama_brng,
+            b.nm_bangsal,
+            db.expire,
+            gb.no_batch,
+            gb.stok
+            
+
+            FROM gudangbarang gb
+
+            INNER JOIN databarang db
+            ON gb.kode_brng = db.kode_brng
+
+            INNER JOIN bangsal b
+            ON gb.kd_bangsal = b.kd_bangsal
+
+            WHERE gb.kd_bangsal = 'B0001' 
+                AND gb.stok > 0
+
+            ORDER BY db.nama_brng ASC
+        `
+
+        const workbook = new ExcelJS.Workbook();
+
+        workbook.creator = "RSU Tumpaan Medical Center";
+        workbook.created = new Date();
+
+        const worksheet = workbook.addWorksheet("Stock Opname Farmasi Apotek");
+
+        worksheet.columns = [
+            { header: "Kode Barang", key: "kode_brng", width: 40,},
+            { header: "Nama Barang", key: "nama_brng", width: 40,},
+            { header: "Nama Bangsal", key: "nm_bangsal", width: 40,},
+            { header: "Tanggal Expired", key: "expire", width: 20,
+                style: { numFmt: "dd/mm/yyyy",},},
+            { header: "No Batch", key: "no_batch", width: 15,},
+            { header: "Stok", key: "stok", width: 15,},
+        ];
+
+        worksheet.addRows(
+            opnameApotek.map((item) => ({
+                ...item,
+                expire: item.expire,
+            }))
+        );
+
+        const header = worksheet.getRow(1);
+
+        header.font = { bold: true, color: { argb: "FFFFFFFF" },};
+
+        header.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2563EB" },};
+
+        header.alignment = { horizontal: "center", vertical: "middle",};
+
+        header.height = 25;
+
+        worksheet.eachRow((row) => {
+            row.eachCell((cell) => {
+                cell.border = {
+                    top: { style: "thin" },
+                    left: { style: "thin" },
+                    bottom: { style: "thin" },
+                    right: { style: "thin" },
+                };
+            });
+        });
+
+        worksheet.views = [
+            { state: "frozen", ySplit: 1 },
+        ];
+
+        return workbook.xlsx.writeBuffer();
+
+    }
+
+    async exportOpnameApotekGudang() {
+        const opnameApotek =  await prisma.$queryRaw`
+        SELECT 
+            db.kode_brng,
+            db.nama_brng,
+            b.nm_bangsal,
+            db.expire,
+            gb.no_batch,
+            gb.stok
+            
+
+            FROM gudangbarang gb
+
+            INNER JOIN databarang db
+            ON gb.kode_brng = db.kode_brng
+
+            INNER JOIN bangsal b
+            ON gb.kd_bangsal = b.kd_bangsal
+
+            WHERE gb.kd_bangsal = 'B0002' 
+                AND gb.stok > 0
+
+            ORDER BY db.nama_brng ASC
+        `
+
+        const workbook = new ExcelJS.Workbook();
+
+        workbook.creator = "RSU Tumpaan Medical Center";
+        workbook.created = new Date();
+
+        const worksheet = workbook.addWorksheet("Stock Opname Farmasi Apotek Gudang");
+
+        worksheet.columns = [
+            { header: "Kode Barang", key: "kode_brng", width: 40,},
+            { header: "Nama Barang", key: "nama_brng", width: 40,},
+            { header: "Nama Bangsal", key: "nm_bangsal", width: 40,},
+            { header: "Tanggal Expired", key: "expire", width: 20,
+                style: { numFmt: "dd/mm/yyyy",},},
+            { header: "No Batch", key: "no_batch", width: 15,},
+            { header: "Stok", key: "stok", width: 15,},
+        ];
+
+        worksheet.addRows(
+            opnameApotek.map((item) => ({
+                ...item,
+                expire: item.expire,
+            }))
+        );
+
+        const header = worksheet.getRow(1);
+
+        header.font = { bold: true, color: { argb: "FFFFFFFF" },};
+
+        header.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2563EB" },};
+
+        header.alignment = { horizontal: "center", vertical: "middle",};
+
+        header.height = 25;
+
+        worksheet.eachRow((row) => {
+            row.eachCell((cell) => {
+                cell.border = {
+                    top: { style: "thin" },
+                    left: { style: "thin" },
+                    bottom: { style: "thin" },
+                    right: { style: "thin" },
+                };
+            });
+        });
+
+        worksheet.views = [
+            { state: "frozen", ySplit: 1 },
+        ];
+
+        return workbook.xlsx.writeBuffer();
+
     }
 }
