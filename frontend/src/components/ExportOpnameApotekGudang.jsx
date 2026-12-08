@@ -48,7 +48,7 @@ const bacaPesanError = async (err) => {
 export default function ExportStockOpnameApotekGudang({
   endpoint = "/api/farmasi/opname/gudang",
   prefixFile = "stock-opname-apotek-gudang",
-  label = "Export Stock Opname Apotek Gudang",
+  label = "Export Stock Opname Gudang",
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");

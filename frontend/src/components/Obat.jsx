@@ -3,7 +3,7 @@ import { RefreshCw, Search, TriangleAlert } from "lucide-react";
 
 import axiosInstance from "../utils/axiosInstance";
 import "../styles/Obat.css";
-import ExportStockOpname from "./ExportStockOpname";
+// import ExportStockOpname from "./ExportStockOpname";
 import ExportStockOpnameApotek from "./ExportOpnameApotek";
 import ExportStockOpnameApotekGudang from "./ExportOpnameApotekGudang";
 
@@ -287,7 +287,7 @@ export default function Obat() {
               />
             </label>
 
-            <ExportStockOpname />
+            {/* <ExportStockOpname /> */}
             <ExportStockOpnameApotek />
             <ExportStockOpnameApotekGudang />
           </div>
