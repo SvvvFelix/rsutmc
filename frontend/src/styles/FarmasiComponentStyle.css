@@ -1,3 +1,948 @@
+/* =========================================================
+   Farmasi — resep per petugas
+   Tema gelap-teal, selaras dengan halaman Poliklinik
+   ========================================================= */
+
+.farm-topbar,
+.farm {
+  color-scheme: dark;
+
+  /* permukaan */
+  --farm-panel: #0b141b;
+  --farm-card: #0e1b23;
+  --farm-field: #09121a;
+  --farm-track: #16242d;
+  --farm-line: #1b2a34;
+  --farm-line-strong: #27404c;
+  --farm-card-line: #1e3640;
+
+  /* teks */
+  --farm-ink: #f1f5f9;
+  --farm-text: #bac7d3;
+  --farm-muted: #7d92a3;
+  --farm-disabled: #43576a;
+
+  /* aksen: teal = rawat jalan, kuning = rawat inap */
+  --farm-teal: #2dd4bf;
+  --farm-teal-soft: rgb(45 212 191 / 0.1);
+  --farm-teal-line: rgb(45 212 191 / 0.35);
+  --farm-amber: #f5a524;
+
+  /* status */
+  --farm-bad: #f87171;
+  --farm-bad-soft: #2d1519;
+
+  --farm-mono: var(
+    --font-mono,
+    "JetBrains Mono",
+    "IBM Plex Mono",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace
+  );
+
+  font-variant-numeric: tabular-nums;
+}
+
+.farm :where(button, input) {
+  font: inherit;
+}
+
+.farm :where(button, input):focus-visible,
+.farm-topbar button:focus-visible {
+  outline: 2px solid var(--farm-teal);
+  outline-offset: 2px;
+}
+
+.farm__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- top bar ---------- */
+
+.farm-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--farm-line);
+}
+
+.farm-topbar h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--farm-ink);
+}
+
+.farm-topbar__title p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--farm-muted);
+}
+
+.farm-topbar__sync {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.farm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.farm-status i {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.farm-status.is-on {
+  color: var(--farm-teal);
+}
+
+.farm-status.is-on i {
+  animation: farm-pulse 2.4s ease-out infinite;
+}
+
+.farm-status.is-off {
+  color: var(--farm-bad);
+}
+
+.farm-topbar__time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 1px solid var(--farm-line-strong);
+}
+
+.farm-topbar__time span {
+  font-size: 11px;
+  color: var(--farm-muted);
+}
+
+.farm-topbar__time strong {
+  font-family: var(--farm-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--farm-ink);
+}
+
+.farm-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--farm-text);
+  background: transparent;
+  border: 1px solid var(--farm-line-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.farm-iconbtn:hover:not(:disabled) {
+  color: var(--farm-teal);
+  background: var(--farm-teal-soft);
+  border-color: var(--farm-teal-line);
+}
+
+.farm-iconbtn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.farm-iconbtn[data-busy="true"] svg {
+  animation: farm-spin 0.9s linear infinite;
+}
+
+/* ---------- layout ---------- */
+
+.farm {
+  width: 100%;
+  padding: 24px 0 48px;
+  box-sizing: border-box;
+  color: var(--farm-text);
+}
+
+.farm__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  background: var(--farm-panel);
+  border: 1px solid var(--farm-line);
+  border-radius: 16px;
+}
+
+.farm__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.farm__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--farm-ink);
+}
+
+.farm__date-label {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--farm-muted);
+}
+
+.farm__sr + .farm__date-label {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--farm-ink);
+}
+
+/* ---------- toolbar ---------- */
+
+.farm__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.farm__datebox {
+  display: inline-flex;
+  align-items: stretch;
+  height: 36px;
+  overflow: hidden;
+  background: var(--farm-field);
+  border: 1px solid var(--farm-line-strong);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.farm__datebox:focus-within {
+  border-color: var(--farm-teal-line);
+  box-shadow: 0 0 0 3px var(--farm-teal-soft);
+}
+
+.farm__nav,
+.farm__today {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  color: var(--farm-text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.farm__nav {
+  width: 32px;
+}
+
+.farm__nav:hover:not(:disabled),
+.farm__today:hover {
+  color: var(--farm-teal);
+  background: var(--farm-teal-soft);
+}
+
+.farm__nav:disabled {
+  color: var(--farm-disabled);
+  cursor: not-allowed;
+}
+
+.farm__today {
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--farm-teal);
+  border-left: 1px solid var(--farm-line-strong);
+}
+
+.farm__date {
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 10px;
+  border-left: 1px solid var(--farm-line-strong);
+  border-right: 1px solid var(--farm-line-strong);
+}
+
+.farm__date input {
+  padding: 0;
+  font-family: var(--farm-mono);
+  font-size: 13px;
+  color: var(--farm-ink);
+  background: transparent;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+/* search */
+
+.farm__search {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 260px;
+  height: 36px;
+  padding: 0 8px 0 11px;
+  color: var(--farm-muted);
+  background: var(--farm-field);
+  border: 1px solid var(--farm-line-strong);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.farm__search:focus-within {
+  border-color: var(--farm-teal-line);
+  box-shadow: 0 0 0 3px var(--farm-teal-soft);
+}
+
+.farm__search svg {
+  position: static;
+  flex: none;
+}
+
+.farm__search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--farm-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+.farm__search input::placeholder {
+  color: var(--farm-muted);
+}
+
+.farm__search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.farm__search-clear {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  color: var(--farm-muted);
+  background: var(--farm-track);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.farm__search-clear:hover {
+  color: var(--farm-ink);
+}
+
+/* ---------- error ---------- */
+
+.farm__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #fca5a5;
+  background: var(--farm-bad-soft);
+  border: 1px solid #5b2226;
+  border-radius: 10px;
+}
+
+.farm__error button {
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff;
+  background: #dc2626;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.farm__error button:hover {
+  background: #b91c1c;
+}
+
+/* ---------- ringkasan ---------- */
+
+.farm__overview {
+  padding: 16px 18px 14px;
+  border: 1px solid var(--farm-line-strong);
+  border-radius: 12px;
+}
+
+.farm__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+}
+
+.farm__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 18px;
+  border-left: 1px solid var(--farm-line);
+}
+
+.farm__stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.farm__stat dt {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--farm-muted);
+}
+
+.farm__stat dd {
+  margin: 0;
+  padding: 0;
+  font-family: var(--farm-mono);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--farm-ink);
+}
+
+.farm__stat--rajal dd {
+  color: var(--farm-teal);
+}
+
+.farm__stat--ranap dd {
+  color: var(--farm-amber);
+}
+
+.farm__stat dd small {
+  margin-left: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--farm-muted);
+}
+
+.farm__meter {
+  display: flex;
+  height: 6px;
+  margin-top: 16px;
+  overflow: hidden;
+  background: var(--farm-track);
+  border-radius: 999px;
+}
+
+.farm__meter-rajal,
+.farm__meter-ranap {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.farm__meter-rajal {
+  background: var(--farm-teal);
+}
+
+.farm__meter-ranap {
+  background: var(--farm-amber);
+}
+
+.farm__meter-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--farm-muted);
+}
+
+.farm__overview--skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- grup ---------- */
+
+.farm__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.farm__group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.farm__group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--farm-ink);
+}
+
+.farm__badge {
+  min-width: 22px;
+  padding: 1px 8px;
+  font-family: var(--farm-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--farm-muted);
+  border: 1px solid var(--farm-line-strong);
+  border-radius: 999px;
+}
+
+/* urutan */
+
+.farm__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--farm-muted);
+}
+
+.farm__sort-group {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--farm-field);
+  border: 1px solid var(--farm-line-strong);
+  border-radius: 8px;
+}
+
+.farm__sort-btn {
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--farm-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.farm__sort-btn:hover {
+  color: var(--farm-ink);
+}
+
+.farm__sort-btn[aria-pressed="true"] {
+  color: var(--farm-teal);
+  background: var(--farm-teal-soft);
+}
+
+/* ---------- kartu petugas ---------- */
+
+.farm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.farm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: var(--farm-card);
+  border: 1px solid var(--farm-card-line);
+  border-radius: 12px;
+}
+
+.farm-card--top {
+  border-color: var(--farm-teal-line);
+}
+
+.farm-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.farm-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  font-family: var(--farm-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--farm-teal);
+  background: var(--farm-teal-soft);
+  border: 1px solid var(--farm-teal-line);
+  border-radius: 8px;
+}
+
+.farm-card__name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.farm-card__name strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--farm-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.farm-card__name span {
+  font-family: var(--farm-mono);
+  font-size: 11px;
+  color: var(--farm-muted);
+}
+
+.farm-card--top .farm-card__name span {
+  color: var(--farm-teal);
+}
+
+.farm-card__total {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+}
+
+.farm-card__total strong {
+  font-family: var(--farm-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--farm-ink);
+}
+
+.farm-card__total span {
+  font-size: 11px;
+  color: var(--farm-muted);
+}
+
+/* bar: teal = rawat jalan, kuning = rawat inap; panjang relatif ke petugas tersibuk */
+
+.farm-bar {
+  display: flex;
+  height: 5px;
+  overflow: hidden;
+  background: var(--farm-track);
+  border-radius: 999px;
+}
+
+.farm-bar span {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.farm-bar__rajal {
+  background: var(--farm-teal);
+}
+
+.farm-bar__ranap {
+  background: var(--farm-amber);
+}
+
+.farm-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  font-size: 12px;
+  color: var(--farm-muted);
+}
+
+.farm-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.farm-count strong {
+  font-family: var(--farm-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.farm-count--rajal strong {
+  color: var(--farm-teal);
+}
+
+.farm-count--ranap strong {
+  color: var(--farm-amber);
+}
+
+.farm-card__pct {
+  margin-left: auto;
+  font-family: var(--farm-mono);
+  font-size: 11.5px;
+}
+
+/* ---------- petugas tanpa resep ---------- */
+
+.farm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.farm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 4px 12px 4px 5px;
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--farm-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--farm-card);
+  border: 1px solid var(--farm-card-line);
+  border-radius: 999px;
+}
+
+.farm-chip__mono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  font-family: var(--farm-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--farm-muted);
+  background: var(--farm-track);
+  border-radius: 50%;
+}
+
+/* ---------- kosong ---------- */
+
+.farm__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px dashed var(--farm-line-strong);
+  border-radius: 12px;
+}
+
+.farm__empty strong {
+  font-size: 14px;
+  color: var(--farm-ink);
+}
+
+.farm__empty p {
+  max-width: 44ch;
+  margin: 0;
+  font-size: 13px;
+  color: var(--farm-muted);
+}
+
+.farm__empty button {
+  margin-top: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--farm-teal);
+  background: var(--farm-teal-soft);
+  border: 1px solid var(--farm-teal-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.farm__empty button:hover {
+  background: rgb(45 212 191 / 0.18);
+}
+
+/* ---------- skeleton ---------- */
+
+.farm-card--skeleton {
+  min-height: 116px;
+  pointer-events: none;
+}
+
+.farm-skel {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--farm-track) 25%,
+    #22343f 50%,
+    var(--farm-track) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: 8px;
+  animation: farm-shimmer 1.4s linear infinite;
+}
+
+.farm-skel--row {
+  height: 34px;
+}
+
+.farm-skel--bar {
+  height: 5px;
+  border-radius: 999px;
+}
+
+.farm-skel--foot {
+  width: 55%;
+  height: 14px;
+}
+
+.farm-skel--stats {
+  height: 58px;
+}
+
+.farm-skel--meter {
+  height: 6px;
+  border-radius: 999px;
+}
+
+/* ---------- animasi ---------- */
+
+@keyframes farm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes farm-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(45 212 191 / 0.5);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgb(45 212 191 / 0);
+  }
+}
+
+@keyframes farm-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .farm-status.is-on i,
+  .farm-skel,
+  .farm-iconbtn[data-busy="true"] svg {
+    animation: none;
+  }
+
+  .farm-bar span,
+  .farm__meter-rajal,
+  .farm__meter-ranap {
+    transition: none;
+  }
+}
+
+/* ---------- responsif ---------- */
+
+@media (max-width: 900px) {
+  .farm__stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 0;
+  }
+
+  .farm__stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .farm-topbar h1 {
+    font-size: 22px;
+  }
+
+  .farm-topbar__time {
+    align-items: flex-start;
+  }
+
+  .farm__panel {
+    padding: 14px;
+  }
+
+  .farm__tools,
+  .farm__datebox,
+  .farm__search {
+    width: 100%;
+  }
+
+  .farm__date {
+    flex: 1;
+  }
+
+  .farm__sort {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* =========================================================
+   Tombol ekspor (.xso) — dibiarkan sama seperti sebelumnya
+   ========================================================= */
+
 .xso {
   display: flex;
   flex-direction: column;
@@ -11,7 +956,7 @@
   border: 1px solid #d5dbe5;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 }
 
 .xso__field {
@@ -43,7 +988,7 @@
 }
 
 .xso__field:focus-within {
-  background: #f1f6ff;
+  background: var(--farm-hover);
 }
 
 .xso__btn {

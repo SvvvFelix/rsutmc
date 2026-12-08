@@ -267,6 +267,66 @@
   white-space: nowrap;
 }
 
+
+.fm__actions {
+  --fm-control-h: 42px;
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+/* Pencarian: lebar fleksibel, tinggi sama dengan tombol ekspor */
+.fm__actions .fm__search {
+  flex: 0 1 320px;
+  inline-size: auto;
+  min-inline-size: 220px;
+}
+
+.fm__actions .fm__search input {
+  box-sizing: border-box;
+  block-size: var(--fm-control-h);
+}
+
+/* Tombol ekspor (.xso): tidak mengecil, tinggi disamakan */
+.fm__actions .xso {
+  flex: 0 0 auto;
+}
+
+.fm__actions .xso__group {
+  min-block-size: var(--fm-control-h);
+}
+
+/* Layar sedang: aksi turun ke baris sendiri di bawah judul */
+@media (width <= 900px) {
+  .fm__actions {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Layar kecil: tumpuk vertikal, semua selebar penuh */
+@media (width <= 560px) {
+  .fm__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fm__actions .fm__search {
+    flex: none;
+    inline-size: 100%;
+  }
+
+  .fm__actions .xso,
+  .fm__actions .xso__group {
+    inline-size: 100%;
+  }
+}
+
 /* ==========================================
    BANNER (error & peringatan)
 ========================================== */
