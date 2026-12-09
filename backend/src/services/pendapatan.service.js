@@ -1,5 +1,5 @@
 import prisma from "../config/prisma.js";
-import { dateBulanan } from "../utils/dateBulanan.js";
+import { dateBulanBerjalan } from "../utils/dateBulananPendapatan.js";
 import { getDataHarianPrismaOrm } from "../utils/dateForPrismaOrm.js";
 
 export class PendapatanService{
@@ -92,7 +92,7 @@ export class PendapatanService{
 
 
     async totalPendapatanBulanan() {
-        const {monthStart, monthEnd} = dateBulanan()
+        const {monthStart, monthEnd} = dateBulanBerjalan()
 
         const pendapatanBulananRawatJalan = await prisma.detailNotaJalan.findMany({
             where: {
