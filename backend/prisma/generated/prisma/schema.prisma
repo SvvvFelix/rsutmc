@@ -1,3 +1,19 @@
+model antriapotek {
+  loket   Int
+  antrian Int
+
+  @@id([loket, antrian])
+  @@map("antriapotek")
+}
+
+model Bangsal {
+  kd_bangsal String @id @db.Char(5)
+  nm_bangsal String @db.VarChar(30)
+  status     String
+
+  @@map("bangsal")
+}
+
 model booking_operasi {
   no_rawat    String               @db.VarChar(17)
   kode_paket  String               @db.VarChar(15)

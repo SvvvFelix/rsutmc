@@ -1,0 +1,7 @@
+model antriapotek {
+  loket   Int
+  antrian Int
+
+  @@id([loket, antrian])
+  @@map("antriapotek")
+}

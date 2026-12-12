@@ -11,6 +11,7 @@ import "../src/styles/Sidebar.css";
 import { PoliPage } from "./pages/PoliPage";
 import FarmasiPage from "./pages/FarmasiPage";
 import BedahPage from "./pages/BedahPage";
+import AntrianFarmasiPage from "./pages/AntrianFarmasiPage";
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
                     <Route path="/farmasi" element={<FarmasiPage />} />
                     <Route path="/bedah" element={<BedahPage />} />
                     <Route path="/farmasi/obat" element={<ObatPage />} />
+                    <Route path="/antrian/farmasi" element={<AntrianFarmasiPage />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </main>

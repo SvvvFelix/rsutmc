@@ -17,6 +17,7 @@ import { poliController } from "../controllers/poli.controller.js";
 import { farmasiController } from "../controllers/farmasi.controller.js";
 import { obatController,exportStockOpnameController, exportStockOpnameApotekController, exportStockOpnameApotekGudangController } from "../controllers/obat.controller.js";
 import { bedahController } from "../controllers/bedah.controller.js";
+import { antrianController } from "../controllers/antrian.controller.js";
 
 const router = express.Router();
 
@@ -39,6 +40,8 @@ router.get("/farmasi/obat", obatController)
 router.get("/farmasi/opname", exportStockOpnameController)
 router.get("/farmasi/opname/apotek", exportStockOpnameApotekController) 
 router.get("/farmasi/opname/gudang", exportStockOpnameApotekGudangController) 
+
+router.get("/antrian/farmasi", antrianController) 
 
 
 router.get("/bedah", bedahController)

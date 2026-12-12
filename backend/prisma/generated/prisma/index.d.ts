@@ -14,6 +14,16 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model antriapotek
+ * 
+ */
+export type antriapotek = $Result.DefaultSelection<Prisma.$antriapotekPayload>
+/**
+ * Model Bangsal
+ * 
+ */
+export type Bangsal = $Result.DefaultSelection<Prisma.$BangsalPayload>
+/**
  * Model booking_operasi
  * 
  */
@@ -479,8 +489,8 @@ export const TelaahStatus: typeof $Enums.TelaahStatus
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Booking_operasis
- * const booking_operasis = await prisma.booking_operasi.findMany()
+ * // Fetch zero or more Antriapoteks
+ * const antriapoteks = await prisma.antriapotek.findMany()
  * ```
  *
  *
@@ -502,8 +512,8 @@ export class PrismaClient<
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more Booking_operasis
-   * const booking_operasis = await prisma.booking_operasi.findMany()
+   * // Fetch zero or more Antriapoteks
+   * const antriapoteks = await prisma.antriapotek.findMany()
    * ```
    *
    *
@@ -592,6 +602,26 @@ export class PrismaClient<
   }>>
 
       /**
+   * `prisma.antriapotek`: Exposes CRUD operations for the **antriapotek** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Antriapoteks
+    * const antriapoteks = await prisma.antriapotek.findMany()
+    * ```
+    */
+  get antriapotek(): Prisma.antriapotekDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bangsal`: Exposes CRUD operations for the **Bangsal** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Bangsals
+    * const bangsals = await prisma.bangsal.findMany()
+    * ```
+    */
+  get bangsal(): Prisma.BangsalDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.booking_operasi`: Exposes CRUD operations for the **booking_operasi** model.
     * Example usage:
     * ```ts
@@ -1194,6 +1224,8 @@ export namespace Prisma {
 
 
   export const ModelName: {
+    antriapotek: 'antriapotek',
+    Bangsal: 'Bangsal',
     booking_operasi: 'booking_operasi',
     databarang: 'databarang',
     DataTriaseIgd: 'DataTriaseIgd',
@@ -1226,10 +1258,142 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "booking_operasi" | "databarang" | "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "gudangbarang" | "kamar" | "operasi" | "opname" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "ruangOk" | "telaahFarmasi"
+      modelProps: "antriapotek" | "bangsal" | "booking_operasi" | "databarang" | "dataTriaseIgd" | "detailNotaInap" | "detailNotaJalan" | "dokter" | "gudangbarang" | "kamar" | "operasi" | "opname" | "periksaLab" | "petugas" | "poliklinik" | "regPeriksa" | "resepObat" | "ruangOk" | "telaahFarmasi"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
+      antriapotek: {
+        payload: Prisma.$antriapotekPayload<ExtArgs>
+        fields: Prisma.antriapotekFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.antriapotekFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$antriapotekPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.antriapotekFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$antriapotekPayload>
+          }
+          findFirst: {
+            args: Prisma.antriapotekFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$antriapotekPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.antriapotekFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$antriapotekPayload>
+          }
+          findMany: {
+            args: Prisma.antriapotekFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$antriapotekPayload>[]
+          }
+          create: {
+            args: Prisma.antriapotekCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$antriapotekPayload>
+          }
+          createMany: {
+            args: Prisma.antriapotekCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.antriapotekDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$antriapotekPayload>
+          }
+          update: {
+            args: Prisma.antriapotekUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$antriapotekPayload>
+          }
+          deleteMany: {
+            args: Prisma.antriapotekDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.antriapotekUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.antriapotekUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$antriapotekPayload>
+          }
+          aggregate: {
+            args: Prisma.AntriapotekAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAntriapotek>
+          }
+          groupBy: {
+            args: Prisma.antriapotekGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AntriapotekGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.antriapotekCountArgs<ExtArgs>
+            result: $Utils.Optional<AntriapotekCountAggregateOutputType> | number
+          }
+        }
+      }
+      Bangsal: {
+        payload: Prisma.$BangsalPayload<ExtArgs>
+        fields: Prisma.BangsalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BangsalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BangsalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BangsalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BangsalPayload>
+          }
+          findFirst: {
+            args: Prisma.BangsalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BangsalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BangsalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BangsalPayload>
+          }
+          findMany: {
+            args: Prisma.BangsalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BangsalPayload>[]
+          }
+          create: {
+            args: Prisma.BangsalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BangsalPayload>
+          }
+          createMany: {
+            args: Prisma.BangsalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.BangsalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BangsalPayload>
+          }
+          update: {
+            args: Prisma.BangsalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BangsalPayload>
+          }
+          deleteMany: {
+            args: Prisma.BangsalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BangsalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.BangsalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BangsalPayload>
+          }
+          aggregate: {
+            args: Prisma.BangsalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBangsal>
+          }
+          groupBy: {
+            args: Prisma.BangsalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BangsalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BangsalCountArgs<ExtArgs>
+            result: $Utils.Optional<BangsalCountAggregateOutputType> | number
+          }
+        }
+      }
       booking_operasi: {
         payload: Prisma.$booking_operasiPayload<ExtArgs>
         fields: Prisma.booking_operasiFieldRefs
@@ -2460,6 +2624,8 @@ export namespace Prisma {
     comments?: runtime.SqlCommenterPlugin[]
   }
   export type GlobalOmitConfig = {
+    antriapotek?: antriapotekOmit
+    bangsal?: BangsalOmit
     booking_operasi?: booking_operasiOmit
     databarang?: databarangOmit
     dataTriaseIgd?: DataTriaseIgdOmit
@@ -2595,6 +2761,1763 @@ export namespace Prisma {
   /**
    * Models
    */
+
+  /**
+   * Model antriapotek
+   */
+
+  export type AggregateAntriapotek = {
+    _count: AntriapotekCountAggregateOutputType | null
+    _avg: AntriapotekAvgAggregateOutputType | null
+    _sum: AntriapotekSumAggregateOutputType | null
+    _min: AntriapotekMinAggregateOutputType | null
+    _max: AntriapotekMaxAggregateOutputType | null
+  }
+
+  export type AntriapotekAvgAggregateOutputType = {
+    loket: number | null
+    antrian: number | null
+  }
+
+  export type AntriapotekSumAggregateOutputType = {
+    loket: number | null
+    antrian: number | null
+  }
+
+  export type AntriapotekMinAggregateOutputType = {
+    loket: number | null
+    antrian: number | null
+  }
+
+  export type AntriapotekMaxAggregateOutputType = {
+    loket: number | null
+    antrian: number | null
+  }
+
+  export type AntriapotekCountAggregateOutputType = {
+    loket: number
+    antrian: number
+    _all: number
+  }
+
+
+  export type AntriapotekAvgAggregateInputType = {
+    loket?: true
+    antrian?: true
+  }
+
+  export type AntriapotekSumAggregateInputType = {
+    loket?: true
+    antrian?: true
+  }
+
+  export type AntriapotekMinAggregateInputType = {
+    loket?: true
+    antrian?: true
+  }
+
+  export type AntriapotekMaxAggregateInputType = {
+    loket?: true
+    antrian?: true
+  }
+
+  export type AntriapotekCountAggregateInputType = {
+    loket?: true
+    antrian?: true
+    _all?: true
+  }
+
+  export type AntriapotekAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which antriapotek to aggregate.
+     */
+    where?: antriapotekWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of antriapoteks to fetch.
+     */
+    orderBy?: antriapotekOrderByWithRelationInput | antriapotekOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: antriapotekWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` antriapoteks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` antriapoteks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned antriapoteks
+    **/
+    _count?: true | AntriapotekCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AntriapotekAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AntriapotekSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AntriapotekMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AntriapotekMaxAggregateInputType
+  }
+
+  export type GetAntriapotekAggregateType<T extends AntriapotekAggregateArgs> = {
+        [P in keyof T & keyof AggregateAntriapotek]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAntriapotek[P]>
+      : GetScalarType<T[P], AggregateAntriapotek[P]>
+  }
+
+
+
+
+  export type antriapotekGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: antriapotekWhereInput
+    orderBy?: antriapotekOrderByWithAggregationInput | antriapotekOrderByWithAggregationInput[]
+    by: AntriapotekScalarFieldEnum[] | AntriapotekScalarFieldEnum
+    having?: antriapotekScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AntriapotekCountAggregateInputType | true
+    _avg?: AntriapotekAvgAggregateInputType
+    _sum?: AntriapotekSumAggregateInputType
+    _min?: AntriapotekMinAggregateInputType
+    _max?: AntriapotekMaxAggregateInputType
+  }
+
+  export type AntriapotekGroupByOutputType = {
+    loket: number
+    antrian: number
+    _count: AntriapotekCountAggregateOutputType | null
+    _avg: AntriapotekAvgAggregateOutputType | null
+    _sum: AntriapotekSumAggregateOutputType | null
+    _min: AntriapotekMinAggregateOutputType | null
+    _max: AntriapotekMaxAggregateOutputType | null
+  }
+
+  type GetAntriapotekGroupByPayload<T extends antriapotekGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AntriapotekGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AntriapotekGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AntriapotekGroupByOutputType[P]>
+            : GetScalarType<T[P], AntriapotekGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type antriapotekSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    loket?: boolean
+    antrian?: boolean
+  }, ExtArgs["result"]["antriapotek"]>
+
+
+
+  export type antriapotekSelectScalar = {
+    loket?: boolean
+    antrian?: boolean
+  }
+
+  export type antriapotekOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"loket" | "antrian", ExtArgs["result"]["antriapotek"]>
+
+  export type $antriapotekPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "antriapotek"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      loket: number
+      antrian: number
+    }, ExtArgs["result"]["antriapotek"]>
+    composites: {}
+  }
+
+  type antriapotekGetPayload<S extends boolean | null | undefined | antriapotekDefaultArgs> = $Result.GetResult<Prisma.$antriapotekPayload, S>
+
+  type antriapotekCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<antriapotekFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AntriapotekCountAggregateInputType | true
+    }
+
+  export interface antriapotekDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['antriapotek'], meta: { name: 'antriapotek' } }
+    /**
+     * Find zero or one Antriapotek that matches the filter.
+     * @param {antriapotekFindUniqueArgs} args - Arguments to find a Antriapotek
+     * @example
+     * // Get one Antriapotek
+     * const antriapotek = await prisma.antriapotek.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends antriapotekFindUniqueArgs>(args: SelectSubset<T, antriapotekFindUniqueArgs<ExtArgs>>): Prisma__antriapotekClient<$Result.GetResult<Prisma.$antriapotekPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Antriapotek that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {antriapotekFindUniqueOrThrowArgs} args - Arguments to find a Antriapotek
+     * @example
+     * // Get one Antriapotek
+     * const antriapotek = await prisma.antriapotek.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends antriapotekFindUniqueOrThrowArgs>(args: SelectSubset<T, antriapotekFindUniqueOrThrowArgs<ExtArgs>>): Prisma__antriapotekClient<$Result.GetResult<Prisma.$antriapotekPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Antriapotek that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {antriapotekFindFirstArgs} args - Arguments to find a Antriapotek
+     * @example
+     * // Get one Antriapotek
+     * const antriapotek = await prisma.antriapotek.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends antriapotekFindFirstArgs>(args?: SelectSubset<T, antriapotekFindFirstArgs<ExtArgs>>): Prisma__antriapotekClient<$Result.GetResult<Prisma.$antriapotekPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Antriapotek that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {antriapotekFindFirstOrThrowArgs} args - Arguments to find a Antriapotek
+     * @example
+     * // Get one Antriapotek
+     * const antriapotek = await prisma.antriapotek.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends antriapotekFindFirstOrThrowArgs>(args?: SelectSubset<T, antriapotekFindFirstOrThrowArgs<ExtArgs>>): Prisma__antriapotekClient<$Result.GetResult<Prisma.$antriapotekPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Antriapoteks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {antriapotekFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Antriapoteks
+     * const antriapoteks = await prisma.antriapotek.findMany()
+     * 
+     * // Get first 10 Antriapoteks
+     * const antriapoteks = await prisma.antriapotek.findMany({ take: 10 })
+     * 
+     * // Only select the `loket`
+     * const antriapotekWithLoketOnly = await prisma.antriapotek.findMany({ select: { loket: true } })
+     * 
+     */
+    findMany<T extends antriapotekFindManyArgs>(args?: SelectSubset<T, antriapotekFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$antriapotekPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Antriapotek.
+     * @param {antriapotekCreateArgs} args - Arguments to create a Antriapotek.
+     * @example
+     * // Create one Antriapotek
+     * const Antriapotek = await prisma.antriapotek.create({
+     *   data: {
+     *     // ... data to create a Antriapotek
+     *   }
+     * })
+     * 
+     */
+    create<T extends antriapotekCreateArgs>(args: SelectSubset<T, antriapotekCreateArgs<ExtArgs>>): Prisma__antriapotekClient<$Result.GetResult<Prisma.$antriapotekPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Antriapoteks.
+     * @param {antriapotekCreateManyArgs} args - Arguments to create many Antriapoteks.
+     * @example
+     * // Create many Antriapoteks
+     * const antriapotek = await prisma.antriapotek.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends antriapotekCreateManyArgs>(args?: SelectSubset<T, antriapotekCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Antriapotek.
+     * @param {antriapotekDeleteArgs} args - Arguments to delete one Antriapotek.
+     * @example
+     * // Delete one Antriapotek
+     * const Antriapotek = await prisma.antriapotek.delete({
+     *   where: {
+     *     // ... filter to delete one Antriapotek
+     *   }
+     * })
+     * 
+     */
+    delete<T extends antriapotekDeleteArgs>(args: SelectSubset<T, antriapotekDeleteArgs<ExtArgs>>): Prisma__antriapotekClient<$Result.GetResult<Prisma.$antriapotekPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Antriapotek.
+     * @param {antriapotekUpdateArgs} args - Arguments to update one Antriapotek.
+     * @example
+     * // Update one Antriapotek
+     * const antriapotek = await prisma.antriapotek.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends antriapotekUpdateArgs>(args: SelectSubset<T, antriapotekUpdateArgs<ExtArgs>>): Prisma__antriapotekClient<$Result.GetResult<Prisma.$antriapotekPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Antriapoteks.
+     * @param {antriapotekDeleteManyArgs} args - Arguments to filter Antriapoteks to delete.
+     * @example
+     * // Delete a few Antriapoteks
+     * const { count } = await prisma.antriapotek.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends antriapotekDeleteManyArgs>(args?: SelectSubset<T, antriapotekDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Antriapoteks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {antriapotekUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Antriapoteks
+     * const antriapotek = await prisma.antriapotek.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends antriapotekUpdateManyArgs>(args: SelectSubset<T, antriapotekUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Antriapotek.
+     * @param {antriapotekUpsertArgs} args - Arguments to update or create a Antriapotek.
+     * @example
+     * // Update or create a Antriapotek
+     * const antriapotek = await prisma.antriapotek.upsert({
+     *   create: {
+     *     // ... data to create a Antriapotek
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Antriapotek we want to update
+     *   }
+     * })
+     */
+    upsert<T extends antriapotekUpsertArgs>(args: SelectSubset<T, antriapotekUpsertArgs<ExtArgs>>): Prisma__antriapotekClient<$Result.GetResult<Prisma.$antriapotekPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Antriapoteks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {antriapotekCountArgs} args - Arguments to filter Antriapoteks to count.
+     * @example
+     * // Count the number of Antriapoteks
+     * const count = await prisma.antriapotek.count({
+     *   where: {
+     *     // ... the filter for the Antriapoteks we want to count
+     *   }
+     * })
+    **/
+    count<T extends antriapotekCountArgs>(
+      args?: Subset<T, antriapotekCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AntriapotekCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Antriapotek.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AntriapotekAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AntriapotekAggregateArgs>(args: Subset<T, AntriapotekAggregateArgs>): Prisma.PrismaPromise<GetAntriapotekAggregateType<T>>
+
+    /**
+     * Group by Antriapotek.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {antriapotekGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends antriapotekGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: antriapotekGroupByArgs['orderBy'] }
+        : { orderBy?: antriapotekGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, antriapotekGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAntriapotekGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the antriapotek model
+   */
+  readonly fields: antriapotekFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for antriapotek.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__antriapotekClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the antriapotek model
+   */
+  interface antriapotekFieldRefs {
+    readonly loket: FieldRef<"antriapotek", 'Int'>
+    readonly antrian: FieldRef<"antriapotek", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * antriapotek findUnique
+   */
+  export type antriapotekFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+    /**
+     * Filter, which antriapotek to fetch.
+     */
+    where: antriapotekWhereUniqueInput
+  }
+
+  /**
+   * antriapotek findUniqueOrThrow
+   */
+  export type antriapotekFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+    /**
+     * Filter, which antriapotek to fetch.
+     */
+    where: antriapotekWhereUniqueInput
+  }
+
+  /**
+   * antriapotek findFirst
+   */
+  export type antriapotekFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+    /**
+     * Filter, which antriapotek to fetch.
+     */
+    where?: antriapotekWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of antriapoteks to fetch.
+     */
+    orderBy?: antriapotekOrderByWithRelationInput | antriapotekOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for antriapoteks.
+     */
+    cursor?: antriapotekWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` antriapoteks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` antriapoteks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of antriapoteks.
+     */
+    distinct?: AntriapotekScalarFieldEnum | AntriapotekScalarFieldEnum[]
+  }
+
+  /**
+   * antriapotek findFirstOrThrow
+   */
+  export type antriapotekFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+    /**
+     * Filter, which antriapotek to fetch.
+     */
+    where?: antriapotekWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of antriapoteks to fetch.
+     */
+    orderBy?: antriapotekOrderByWithRelationInput | antriapotekOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for antriapoteks.
+     */
+    cursor?: antriapotekWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` antriapoteks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` antriapoteks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of antriapoteks.
+     */
+    distinct?: AntriapotekScalarFieldEnum | AntriapotekScalarFieldEnum[]
+  }
+
+  /**
+   * antriapotek findMany
+   */
+  export type antriapotekFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+    /**
+     * Filter, which antriapoteks to fetch.
+     */
+    where?: antriapotekWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of antriapoteks to fetch.
+     */
+    orderBy?: antriapotekOrderByWithRelationInput | antriapotekOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing antriapoteks.
+     */
+    cursor?: antriapotekWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` antriapoteks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` antriapoteks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of antriapoteks.
+     */
+    distinct?: AntriapotekScalarFieldEnum | AntriapotekScalarFieldEnum[]
+  }
+
+  /**
+   * antriapotek create
+   */
+  export type antriapotekCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+    /**
+     * The data needed to create a antriapotek.
+     */
+    data: XOR<antriapotekCreateInput, antriapotekUncheckedCreateInput>
+  }
+
+  /**
+   * antriapotek createMany
+   */
+  export type antriapotekCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many antriapoteks.
+     */
+    data: antriapotekCreateManyInput | antriapotekCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * antriapotek update
+   */
+  export type antriapotekUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+    /**
+     * The data needed to update a antriapotek.
+     */
+    data: XOR<antriapotekUpdateInput, antriapotekUncheckedUpdateInput>
+    /**
+     * Choose, which antriapotek to update.
+     */
+    where: antriapotekWhereUniqueInput
+  }
+
+  /**
+   * antriapotek updateMany
+   */
+  export type antriapotekUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update antriapoteks.
+     */
+    data: XOR<antriapotekUpdateManyMutationInput, antriapotekUncheckedUpdateManyInput>
+    /**
+     * Filter which antriapoteks to update
+     */
+    where?: antriapotekWhereInput
+    /**
+     * Limit how many antriapoteks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * antriapotek upsert
+   */
+  export type antriapotekUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+    /**
+     * The filter to search for the antriapotek to update in case it exists.
+     */
+    where: antriapotekWhereUniqueInput
+    /**
+     * In case the antriapotek found by the `where` argument doesn't exist, create a new antriapotek with this data.
+     */
+    create: XOR<antriapotekCreateInput, antriapotekUncheckedCreateInput>
+    /**
+     * In case the antriapotek was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<antriapotekUpdateInput, antriapotekUncheckedUpdateInput>
+  }
+
+  /**
+   * antriapotek delete
+   */
+  export type antriapotekDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+    /**
+     * Filter which antriapotek to delete.
+     */
+    where: antriapotekWhereUniqueInput
+  }
+
+  /**
+   * antriapotek deleteMany
+   */
+  export type antriapotekDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which antriapoteks to delete
+     */
+    where?: antriapotekWhereInput
+    /**
+     * Limit how many antriapoteks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * antriapotek without action
+   */
+  export type antriapotekDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the antriapotek
+     */
+    select?: antriapotekSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the antriapotek
+     */
+    omit?: antriapotekOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Bangsal
+   */
+
+  export type AggregateBangsal = {
+    _count: BangsalCountAggregateOutputType | null
+    _min: BangsalMinAggregateOutputType | null
+    _max: BangsalMaxAggregateOutputType | null
+  }
+
+  export type BangsalMinAggregateOutputType = {
+    kd_bangsal: string | null
+    nm_bangsal: string | null
+    status: string | null
+  }
+
+  export type BangsalMaxAggregateOutputType = {
+    kd_bangsal: string | null
+    nm_bangsal: string | null
+    status: string | null
+  }
+
+  export type BangsalCountAggregateOutputType = {
+    kd_bangsal: number
+    nm_bangsal: number
+    status: number
+    _all: number
+  }
+
+
+  export type BangsalMinAggregateInputType = {
+    kd_bangsal?: true
+    nm_bangsal?: true
+    status?: true
+  }
+
+  export type BangsalMaxAggregateInputType = {
+    kd_bangsal?: true
+    nm_bangsal?: true
+    status?: true
+  }
+
+  export type BangsalCountAggregateInputType = {
+    kd_bangsal?: true
+    nm_bangsal?: true
+    status?: true
+    _all?: true
+  }
+
+  export type BangsalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Bangsal to aggregate.
+     */
+    where?: BangsalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Bangsals to fetch.
+     */
+    orderBy?: BangsalOrderByWithRelationInput | BangsalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BangsalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Bangsals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Bangsals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Bangsals
+    **/
+    _count?: true | BangsalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BangsalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BangsalMaxAggregateInputType
+  }
+
+  export type GetBangsalAggregateType<T extends BangsalAggregateArgs> = {
+        [P in keyof T & keyof AggregateBangsal]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBangsal[P]>
+      : GetScalarType<T[P], AggregateBangsal[P]>
+  }
+
+
+
+
+  export type BangsalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BangsalWhereInput
+    orderBy?: BangsalOrderByWithAggregationInput | BangsalOrderByWithAggregationInput[]
+    by: BangsalScalarFieldEnum[] | BangsalScalarFieldEnum
+    having?: BangsalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BangsalCountAggregateInputType | true
+    _min?: BangsalMinAggregateInputType
+    _max?: BangsalMaxAggregateInputType
+  }
+
+  export type BangsalGroupByOutputType = {
+    kd_bangsal: string
+    nm_bangsal: string
+    status: string
+    _count: BangsalCountAggregateOutputType | null
+    _min: BangsalMinAggregateOutputType | null
+    _max: BangsalMaxAggregateOutputType | null
+  }
+
+  type GetBangsalGroupByPayload<T extends BangsalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BangsalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BangsalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BangsalGroupByOutputType[P]>
+            : GetScalarType<T[P], BangsalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BangsalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    kd_bangsal?: boolean
+    nm_bangsal?: boolean
+    status?: boolean
+  }, ExtArgs["result"]["bangsal"]>
+
+
+
+  export type BangsalSelectScalar = {
+    kd_bangsal?: boolean
+    nm_bangsal?: boolean
+    status?: boolean
+  }
+
+  export type BangsalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"kd_bangsal" | "nm_bangsal" | "status", ExtArgs["result"]["bangsal"]>
+
+  export type $BangsalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Bangsal"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      kd_bangsal: string
+      nm_bangsal: string
+      status: string
+    }, ExtArgs["result"]["bangsal"]>
+    composites: {}
+  }
+
+  type BangsalGetPayload<S extends boolean | null | undefined | BangsalDefaultArgs> = $Result.GetResult<Prisma.$BangsalPayload, S>
+
+  type BangsalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BangsalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BangsalCountAggregateInputType | true
+    }
+
+  export interface BangsalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Bangsal'], meta: { name: 'Bangsal' } }
+    /**
+     * Find zero or one Bangsal that matches the filter.
+     * @param {BangsalFindUniqueArgs} args - Arguments to find a Bangsal
+     * @example
+     * // Get one Bangsal
+     * const bangsal = await prisma.bangsal.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BangsalFindUniqueArgs>(args: SelectSubset<T, BangsalFindUniqueArgs<ExtArgs>>): Prisma__BangsalClient<$Result.GetResult<Prisma.$BangsalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Bangsal that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BangsalFindUniqueOrThrowArgs} args - Arguments to find a Bangsal
+     * @example
+     * // Get one Bangsal
+     * const bangsal = await prisma.bangsal.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BangsalFindUniqueOrThrowArgs>(args: SelectSubset<T, BangsalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BangsalClient<$Result.GetResult<Prisma.$BangsalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Bangsal that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BangsalFindFirstArgs} args - Arguments to find a Bangsal
+     * @example
+     * // Get one Bangsal
+     * const bangsal = await prisma.bangsal.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BangsalFindFirstArgs>(args?: SelectSubset<T, BangsalFindFirstArgs<ExtArgs>>): Prisma__BangsalClient<$Result.GetResult<Prisma.$BangsalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Bangsal that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BangsalFindFirstOrThrowArgs} args - Arguments to find a Bangsal
+     * @example
+     * // Get one Bangsal
+     * const bangsal = await prisma.bangsal.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BangsalFindFirstOrThrowArgs>(args?: SelectSubset<T, BangsalFindFirstOrThrowArgs<ExtArgs>>): Prisma__BangsalClient<$Result.GetResult<Prisma.$BangsalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Bangsals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BangsalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Bangsals
+     * const bangsals = await prisma.bangsal.findMany()
+     * 
+     * // Get first 10 Bangsals
+     * const bangsals = await prisma.bangsal.findMany({ take: 10 })
+     * 
+     * // Only select the `kd_bangsal`
+     * const bangsalWithKd_bangsalOnly = await prisma.bangsal.findMany({ select: { kd_bangsal: true } })
+     * 
+     */
+    findMany<T extends BangsalFindManyArgs>(args?: SelectSubset<T, BangsalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BangsalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Bangsal.
+     * @param {BangsalCreateArgs} args - Arguments to create a Bangsal.
+     * @example
+     * // Create one Bangsal
+     * const Bangsal = await prisma.bangsal.create({
+     *   data: {
+     *     // ... data to create a Bangsal
+     *   }
+     * })
+     * 
+     */
+    create<T extends BangsalCreateArgs>(args: SelectSubset<T, BangsalCreateArgs<ExtArgs>>): Prisma__BangsalClient<$Result.GetResult<Prisma.$BangsalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Bangsals.
+     * @param {BangsalCreateManyArgs} args - Arguments to create many Bangsals.
+     * @example
+     * // Create many Bangsals
+     * const bangsal = await prisma.bangsal.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BangsalCreateManyArgs>(args?: SelectSubset<T, BangsalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Bangsal.
+     * @param {BangsalDeleteArgs} args - Arguments to delete one Bangsal.
+     * @example
+     * // Delete one Bangsal
+     * const Bangsal = await prisma.bangsal.delete({
+     *   where: {
+     *     // ... filter to delete one Bangsal
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BangsalDeleteArgs>(args: SelectSubset<T, BangsalDeleteArgs<ExtArgs>>): Prisma__BangsalClient<$Result.GetResult<Prisma.$BangsalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Bangsal.
+     * @param {BangsalUpdateArgs} args - Arguments to update one Bangsal.
+     * @example
+     * // Update one Bangsal
+     * const bangsal = await prisma.bangsal.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BangsalUpdateArgs>(args: SelectSubset<T, BangsalUpdateArgs<ExtArgs>>): Prisma__BangsalClient<$Result.GetResult<Prisma.$BangsalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Bangsals.
+     * @param {BangsalDeleteManyArgs} args - Arguments to filter Bangsals to delete.
+     * @example
+     * // Delete a few Bangsals
+     * const { count } = await prisma.bangsal.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BangsalDeleteManyArgs>(args?: SelectSubset<T, BangsalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Bangsals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BangsalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Bangsals
+     * const bangsal = await prisma.bangsal.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BangsalUpdateManyArgs>(args: SelectSubset<T, BangsalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Bangsal.
+     * @param {BangsalUpsertArgs} args - Arguments to update or create a Bangsal.
+     * @example
+     * // Update or create a Bangsal
+     * const bangsal = await prisma.bangsal.upsert({
+     *   create: {
+     *     // ... data to create a Bangsal
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Bangsal we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BangsalUpsertArgs>(args: SelectSubset<T, BangsalUpsertArgs<ExtArgs>>): Prisma__BangsalClient<$Result.GetResult<Prisma.$BangsalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Bangsals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BangsalCountArgs} args - Arguments to filter Bangsals to count.
+     * @example
+     * // Count the number of Bangsals
+     * const count = await prisma.bangsal.count({
+     *   where: {
+     *     // ... the filter for the Bangsals we want to count
+     *   }
+     * })
+    **/
+    count<T extends BangsalCountArgs>(
+      args?: Subset<T, BangsalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BangsalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Bangsal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BangsalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BangsalAggregateArgs>(args: Subset<T, BangsalAggregateArgs>): Prisma.PrismaPromise<GetBangsalAggregateType<T>>
+
+    /**
+     * Group by Bangsal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BangsalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BangsalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BangsalGroupByArgs['orderBy'] }
+        : { orderBy?: BangsalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BangsalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBangsalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Bangsal model
+   */
+  readonly fields: BangsalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Bangsal.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BangsalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Bangsal model
+   */
+  interface BangsalFieldRefs {
+    readonly kd_bangsal: FieldRef<"Bangsal", 'String'>
+    readonly nm_bangsal: FieldRef<"Bangsal", 'String'>
+    readonly status: FieldRef<"Bangsal", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Bangsal findUnique
+   */
+  export type BangsalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+    /**
+     * Filter, which Bangsal to fetch.
+     */
+    where: BangsalWhereUniqueInput
+  }
+
+  /**
+   * Bangsal findUniqueOrThrow
+   */
+  export type BangsalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+    /**
+     * Filter, which Bangsal to fetch.
+     */
+    where: BangsalWhereUniqueInput
+  }
+
+  /**
+   * Bangsal findFirst
+   */
+  export type BangsalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+    /**
+     * Filter, which Bangsal to fetch.
+     */
+    where?: BangsalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Bangsals to fetch.
+     */
+    orderBy?: BangsalOrderByWithRelationInput | BangsalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Bangsals.
+     */
+    cursor?: BangsalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Bangsals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Bangsals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Bangsals.
+     */
+    distinct?: BangsalScalarFieldEnum | BangsalScalarFieldEnum[]
+  }
+
+  /**
+   * Bangsal findFirstOrThrow
+   */
+  export type BangsalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+    /**
+     * Filter, which Bangsal to fetch.
+     */
+    where?: BangsalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Bangsals to fetch.
+     */
+    orderBy?: BangsalOrderByWithRelationInput | BangsalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Bangsals.
+     */
+    cursor?: BangsalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Bangsals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Bangsals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Bangsals.
+     */
+    distinct?: BangsalScalarFieldEnum | BangsalScalarFieldEnum[]
+  }
+
+  /**
+   * Bangsal findMany
+   */
+  export type BangsalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+    /**
+     * Filter, which Bangsals to fetch.
+     */
+    where?: BangsalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Bangsals to fetch.
+     */
+    orderBy?: BangsalOrderByWithRelationInput | BangsalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Bangsals.
+     */
+    cursor?: BangsalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Bangsals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Bangsals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Bangsals.
+     */
+    distinct?: BangsalScalarFieldEnum | BangsalScalarFieldEnum[]
+  }
+
+  /**
+   * Bangsal create
+   */
+  export type BangsalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Bangsal.
+     */
+    data: XOR<BangsalCreateInput, BangsalUncheckedCreateInput>
+  }
+
+  /**
+   * Bangsal createMany
+   */
+  export type BangsalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Bangsals.
+     */
+    data: BangsalCreateManyInput | BangsalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Bangsal update
+   */
+  export type BangsalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Bangsal.
+     */
+    data: XOR<BangsalUpdateInput, BangsalUncheckedUpdateInput>
+    /**
+     * Choose, which Bangsal to update.
+     */
+    where: BangsalWhereUniqueInput
+  }
+
+  /**
+   * Bangsal updateMany
+   */
+  export type BangsalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Bangsals.
+     */
+    data: XOR<BangsalUpdateManyMutationInput, BangsalUncheckedUpdateManyInput>
+    /**
+     * Filter which Bangsals to update
+     */
+    where?: BangsalWhereInput
+    /**
+     * Limit how many Bangsals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Bangsal upsert
+   */
+  export type BangsalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Bangsal to update in case it exists.
+     */
+    where: BangsalWhereUniqueInput
+    /**
+     * In case the Bangsal found by the `where` argument doesn't exist, create a new Bangsal with this data.
+     */
+    create: XOR<BangsalCreateInput, BangsalUncheckedCreateInput>
+    /**
+     * In case the Bangsal was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BangsalUpdateInput, BangsalUncheckedUpdateInput>
+  }
+
+  /**
+   * Bangsal delete
+   */
+  export type BangsalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+    /**
+     * Filter which Bangsal to delete.
+     */
+    where: BangsalWhereUniqueInput
+  }
+
+  /**
+   * Bangsal deleteMany
+   */
+  export type BangsalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Bangsals to delete
+     */
+    where?: BangsalWhereInput
+    /**
+     * Limit how many Bangsals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Bangsal without action
+   */
+  export type BangsalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bangsal
+     */
+    select?: BangsalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bangsal
+     */
+    omit?: BangsalOmit<ExtArgs> | null
+  }
+
 
   /**
    * Model booking_operasi
@@ -20161,6 +22084,23 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+  export const AntriapotekScalarFieldEnum: {
+    loket: 'loket',
+    antrian: 'antrian'
+  };
+
+  export type AntriapotekScalarFieldEnum = (typeof AntriapotekScalarFieldEnum)[keyof typeof AntriapotekScalarFieldEnum]
+
+
+  export const BangsalScalarFieldEnum: {
+    kd_bangsal: 'kd_bangsal',
+    nm_bangsal: 'nm_bangsal',
+    status: 'status'
+  };
+
+  export type BangsalScalarFieldEnum = (typeof BangsalScalarFieldEnum)[keyof typeof BangsalScalarFieldEnum]
+
+
   export const Booking_operasiScalarFieldEnum: {
     no_rawat: 'no_rawat',
     kode_paket: 'kode_paket',
@@ -20511,6 +22451,15 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const BangsalOrderByRelevanceFieldEnum: {
+    kd_bangsal: 'kd_bangsal',
+    nm_bangsal: 'nm_bangsal',
+    status: 'status'
+  };
+
+  export type BangsalOrderByRelevanceFieldEnum = (typeof BangsalOrderByRelevanceFieldEnum)[keyof typeof BangsalOrderByRelevanceFieldEnum]
+
+
   export const booking_operasiOrderByRelevanceFieldEnum: {
     no_rawat: 'no_rawat',
     kode_paket: 'kode_paket',
@@ -20741,6 +22690,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
@@ -20902,13 +22858,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
    * Reference to a field of type 'StatusUmur'
    */
   export type EnumStatusUmurFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusUmur'>
@@ -20945,6 +22894,89 @@ export namespace Prisma {
    * Deep Input Types
    */
 
+
+  export type antriapotekWhereInput = {
+    AND?: antriapotekWhereInput | antriapotekWhereInput[]
+    OR?: antriapotekWhereInput[]
+    NOT?: antriapotekWhereInput | antriapotekWhereInput[]
+    loket?: IntFilter<"antriapotek"> | number
+    antrian?: IntFilter<"antriapotek"> | number
+  }
+
+  export type antriapotekOrderByWithRelationInput = {
+    loket?: SortOrder
+    antrian?: SortOrder
+  }
+
+  export type antriapotekWhereUniqueInput = Prisma.AtLeast<{
+    loket_antrian?: antriapotekLoketAntrianCompoundUniqueInput
+    AND?: antriapotekWhereInput | antriapotekWhereInput[]
+    OR?: antriapotekWhereInput[]
+    NOT?: antriapotekWhereInput | antriapotekWhereInput[]
+    loket?: IntFilter<"antriapotek"> | number
+    antrian?: IntFilter<"antriapotek"> | number
+  }, "loket_antrian">
+
+  export type antriapotekOrderByWithAggregationInput = {
+    loket?: SortOrder
+    antrian?: SortOrder
+    _count?: antriapotekCountOrderByAggregateInput
+    _avg?: antriapotekAvgOrderByAggregateInput
+    _max?: antriapotekMaxOrderByAggregateInput
+    _min?: antriapotekMinOrderByAggregateInput
+    _sum?: antriapotekSumOrderByAggregateInput
+  }
+
+  export type antriapotekScalarWhereWithAggregatesInput = {
+    AND?: antriapotekScalarWhereWithAggregatesInput | antriapotekScalarWhereWithAggregatesInput[]
+    OR?: antriapotekScalarWhereWithAggregatesInput[]
+    NOT?: antriapotekScalarWhereWithAggregatesInput | antriapotekScalarWhereWithAggregatesInput[]
+    loket?: IntWithAggregatesFilter<"antriapotek"> | number
+    antrian?: IntWithAggregatesFilter<"antriapotek"> | number
+  }
+
+  export type BangsalWhereInput = {
+    AND?: BangsalWhereInput | BangsalWhereInput[]
+    OR?: BangsalWhereInput[]
+    NOT?: BangsalWhereInput | BangsalWhereInput[]
+    kd_bangsal?: StringFilter<"Bangsal"> | string
+    nm_bangsal?: StringFilter<"Bangsal"> | string
+    status?: StringFilter<"Bangsal"> | string
+  }
+
+  export type BangsalOrderByWithRelationInput = {
+    kd_bangsal?: SortOrder
+    nm_bangsal?: SortOrder
+    status?: SortOrder
+    _relevance?: BangsalOrderByRelevanceInput
+  }
+
+  export type BangsalWhereUniqueInput = Prisma.AtLeast<{
+    kd_bangsal?: string
+    AND?: BangsalWhereInput | BangsalWhereInput[]
+    OR?: BangsalWhereInput[]
+    NOT?: BangsalWhereInput | BangsalWhereInput[]
+    nm_bangsal?: StringFilter<"Bangsal"> | string
+    status?: StringFilter<"Bangsal"> | string
+  }, "kd_bangsal">
+
+  export type BangsalOrderByWithAggregationInput = {
+    kd_bangsal?: SortOrder
+    nm_bangsal?: SortOrder
+    status?: SortOrder
+    _count?: BangsalCountOrderByAggregateInput
+    _max?: BangsalMaxOrderByAggregateInput
+    _min?: BangsalMinOrderByAggregateInput
+  }
+
+  export type BangsalScalarWhereWithAggregatesInput = {
+    AND?: BangsalScalarWhereWithAggregatesInput | BangsalScalarWhereWithAggregatesInput[]
+    OR?: BangsalScalarWhereWithAggregatesInput[]
+    NOT?: BangsalScalarWhereWithAggregatesInput | BangsalScalarWhereWithAggregatesInput[]
+    kd_bangsal?: StringWithAggregatesFilter<"Bangsal"> | string
+    nm_bangsal?: StringWithAggregatesFilter<"Bangsal"> | string
+    status?: StringWithAggregatesFilter<"Bangsal"> | string
+  }
 
   export type booking_operasiWhereInput = {
     AND?: booking_operasiWhereInput | booking_operasiWhereInput[]
@@ -22659,6 +24691,83 @@ export namespace Prisma {
     obat_tepat_cara_pemberian?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
     obat_tepat_waktu_pemberian?: EnumTelaahStatusNullableWithAggregatesFilter<"TelaahFarmasi"> | $Enums.TelaahStatus | null
     nip?: StringNullableWithAggregatesFilter<"TelaahFarmasi"> | string | null
+  }
+
+  export type antriapotekCreateInput = {
+    loket: number
+    antrian: number
+  }
+
+  export type antriapotekUncheckedCreateInput = {
+    loket: number
+    antrian: number
+  }
+
+  export type antriapotekUpdateInput = {
+    loket?: IntFieldUpdateOperationsInput | number
+    antrian?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type antriapotekUncheckedUpdateInput = {
+    loket?: IntFieldUpdateOperationsInput | number
+    antrian?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type antriapotekCreateManyInput = {
+    loket: number
+    antrian: number
+  }
+
+  export type antriapotekUpdateManyMutationInput = {
+    loket?: IntFieldUpdateOperationsInput | number
+    antrian?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type antriapotekUncheckedUpdateManyInput = {
+    loket?: IntFieldUpdateOperationsInput | number
+    antrian?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BangsalCreateInput = {
+    kd_bangsal: string
+    nm_bangsal: string
+    status: string
+  }
+
+  export type BangsalUncheckedCreateInput = {
+    kd_bangsal: string
+    nm_bangsal: string
+    status: string
+  }
+
+  export type BangsalUpdateInput = {
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    nm_bangsal?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BangsalUncheckedUpdateInput = {
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    nm_bangsal?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BangsalCreateManyInput = {
+    kd_bangsal: string
+    nm_bangsal: string
+    status: string
+  }
+
+  export type BangsalUpdateManyMutationInput = {
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    nm_bangsal?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BangsalUncheckedUpdateManyInput = {
+    kd_bangsal?: StringFieldUpdateOperationsInput | string
+    nm_bangsal?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
   }
 
   export type booking_operasiCreateInput = {
@@ -24704,6 +26813,63 @@ export namespace Prisma {
     nip?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type antriapotekLoketAntrianCompoundUniqueInput = {
+    loket: number
+    antrian: number
+  }
+
+  export type antriapotekCountOrderByAggregateInput = {
+    loket?: SortOrder
+    antrian?: SortOrder
+  }
+
+  export type antriapotekAvgOrderByAggregateInput = {
+    loket?: SortOrder
+    antrian?: SortOrder
+  }
+
+  export type antriapotekMaxOrderByAggregateInput = {
+    loket?: SortOrder
+    antrian?: SortOrder
+  }
+
+  export type antriapotekMinOrderByAggregateInput = {
+    loket?: SortOrder
+    antrian?: SortOrder
+  }
+
+  export type antriapotekSumOrderByAggregateInput = {
+    loket?: SortOrder
+    antrian?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -24717,6 +26883,48 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     search?: string
     not?: NestedStringFilter<$PrismaModel> | string
+  }
+
+  export type BangsalOrderByRelevanceInput = {
+    fields: BangsalOrderByRelevanceFieldEnum | BangsalOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type BangsalCountOrderByAggregateInput = {
+    kd_bangsal?: SortOrder
+    nm_bangsal?: SortOrder
+    status?: SortOrder
+  }
+
+  export type BangsalMaxOrderByAggregateInput = {
+    kd_bangsal?: SortOrder
+    nm_bangsal?: SortOrder
+    status?: SortOrder
+  }
+
+  export type BangsalMinOrderByAggregateInput = {
+    kd_bangsal?: SortOrder
+    nm_bangsal?: SortOrder
+    status?: SortOrder
+  }
+
+  export type StringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -24781,24 +26989,6 @@ export namespace Prisma {
     status?: SortOrder
     kd_dokter?: SortOrder
     kd_ruang_ok?: SortOrder
-  }
-
-  export type StringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    search?: string
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -26195,17 +28385,6 @@ export namespace Prisma {
     not?: NestedEnumStatusLanjutFilter<$PrismaModel> | $Enums.StatusLanjut
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type EnumStatusUmurFilter<$PrismaModel = never> = {
     equals?: $Enums.StatusUmur | EnumStatusUmurFieldRefInput<$PrismaModel>
     in?: $Enums.StatusUmur[]
@@ -26357,22 +28536,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusLanjutFilter<$PrismaModel>
     _max?: NestedEnumStatusLanjutFilter<$PrismaModel>
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type EnumStatusUmurWithAggregatesFilter<$PrismaModel = never> = {
@@ -26589,6 +28752,14 @@ export namespace Prisma {
     _max?: NestedEnumTelaahStatusNullableFilter<$PrismaModel>
   }
 
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -26761,14 +28932,6 @@ export namespace Prisma {
     set?: $Enums.StatusLanjut
   }
 
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type EnumStatusUmurFieldUpdateOperationsInput = {
     set?: $Enums.StatusUmur
   }
@@ -26845,6 +29008,44 @@ export namespace Prisma {
     set?: $Enums.TelaahStatus | null
   }
 
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -26858,24 +29059,6 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     search?: string
     not?: NestedStringFilter<$PrismaModel> | string
-  }
-
-  export type NestedDateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
-  }
-
-  export type NestedEnumStatusBookingOperasiFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusBookingOperasi[]
-    notIn?: $Enums.StatusBookingOperasi[]
-    not?: NestedEnumStatusBookingOperasiFilter<$PrismaModel> | $Enums.StatusBookingOperasi
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -26896,15 +29079,22 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+  export type NestedDateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedEnumStatusBookingOperasiFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBookingOperasi | EnumStatusBookingOperasiFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBookingOperasi[]
+    notIn?: $Enums.StatusBookingOperasi[]
+    not?: NestedEnumStatusBookingOperasiFilter<$PrismaModel> | $Enums.StatusBookingOperasi
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -26929,17 +29119,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
     _max?: NestedEnumStatusBookingOperasiFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedEnumStatusBarangFilter<$PrismaModel = never> = {
@@ -27413,22 +29592,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusLanjutFilter<$PrismaModel>
     _max?: NestedEnumStatusLanjutFilter<$PrismaModel>
-  }
-
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type NestedEnumStatusUmurWithAggregatesFilter<$PrismaModel = never> = {

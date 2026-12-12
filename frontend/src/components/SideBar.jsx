@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
   Bed,
@@ -16,33 +16,18 @@ import "../styles/Sidebar.css";
 const STORAGE_KEY = "sidebar-collapsed";
 
 /**
- * Struktur menu. Untuk menambah menu cukup tambahkan objek di sini.
+ * Daftar menu. Untuk menambah menu cukup tambahkan satu objek di sini.
  * `end: true` → link hanya aktif jika path cocok persis
  * (mencegah "/" atau "/farmasi" ikut aktif di halaman turunan).
  */
-const NAV_GROUPS = [
-  {
-    id: "ringkasan",
-    label: "Ringkasan",
-    items: [{ to: "/", label: "Dashboard", icon: LayoutDashboard, end: true }],
-  },
-  {
-    id: "pelayanan",
-    label: "Pelayanan",
-    items: [
-      { to: "/bed", label: "Bed", icon: Bed },
-      { to: "/poli", label: "Poliklinik", icon: Stethoscope },
-      { to: "/bedah", label: "Bedah", icon: Scissors },
-    ],
-  },
-  {
-    id: "farmasi",
-    label: "Farmasi",
-    items: [
-      { to: "/farmasi", label: "Farmasi", icon: Pill, end: true },
-      { to: "/farmasi/obat", label: "Farmasi Obat", icon: Tablets },
-    ],
-  },
+const NAV_ITEMS = [
+  { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/bed", label: "Bed", icon: Bed },
+  { to: "/poli", label: "Poliklinik", icon: Stethoscope },
+  { to: "/bedah", label: "Bedah", icon: Scissors },
+  { to: "/farmasi", label: "Farmasi", icon: Pill, end: true },
+  { to: "/farmasi/obat", label: "Farmasi Obat", icon: Tablets },
+  { to: "/antrian/farmasi", label: "Antrian Farmasi", icon: Tablets },
 ];
 
 /** Pilihan terakhir pengguna; jika belum ada, default ciut di layar ≤ 1024px. */
@@ -54,36 +39,6 @@ function getInitialCollapsed() {
     /* storage tidak tersedia (mode privat, dsb.) */
   }
   return window.matchMedia("(max-width: 1024px)").matches;
-}
-
-function NavGroup({ label, items, collapsed }) {
-  const titleId = useId();
-
-  return (
-    <div className="sidebar__group" style={{ "--count": items.length }}>
-      {/* Hanya untuk screen reader; pemisah visual dibuat lewat garis CSS */}
-      <p className="sidebar__group-title" id={titleId}>
-        {label}
-      </p>
-
-      <ul className="sidebar__list" aria-labelledby={titleId}>
-        {items.map(({ to, label: itemLabel, icon: Icon, end }) => (
-          <li key={to}>
-            {/* NavLink otomatis memasang aria-current="page" pada link aktif */}
-            <NavLink
-              className="sidebar__link"
-              to={to}
-              end={end}
-              title={collapsed ? itemLabel : undefined}
-            >
-              <Icon className="sidebar__icon" aria-hidden="true" />
-              <span className="sidebar__label">{itemLabel}</span>
-            </NavLink>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
 }
 
 /**
@@ -138,9 +93,22 @@ export default function Sidebar({ theme = "teal" }) {
       </div>
 
       <nav className="sidebar__nav" id="sidebar-nav" aria-label="Navigasi utama">
-        {NAV_GROUPS.map(({ id, label, items }) => (
-          <NavGroup key={id} label={label} items={items} collapsed={collapsed} />
-        ))}
+        <ul className="sidebar__list">
+          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+            <li key={to}>
+              {/* NavLink otomatis memasang aria-current="page" pada link aktif */}
+              <NavLink
+                className="sidebar__link"
+                to={to}
+                end={end}
+                title={collapsed ? label : undefined}
+              >
+                <Icon className="sidebar__icon" aria-hidden="true" />
+                <span className="sidebar__label">{label}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
       </nav>
 
       <div className="sidebar__status" role="status">

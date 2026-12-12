@@ -120,6 +120,17 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.AntriapotekScalarFieldEnum = {
+  loket: 'loket',
+  antrian: 'antrian'
+};
+
+exports.Prisma.BangsalScalarFieldEnum = {
+  kd_bangsal: 'kd_bangsal',
+  nm_bangsal: 'nm_bangsal',
+  status: 'status'
+};
+
 exports.Prisma.Booking_operasiScalarFieldEnum = {
   no_rawat: 'no_rawat',
   kode_paket: 'kode_paket',
@@ -414,6 +425,12 @@ exports.Prisma.TelaahFarmasiScalarFieldEnum = {
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.BangsalOrderByRelevanceFieldEnum = {
+  kd_bangsal: 'kd_bangsal',
+  nm_bangsal: 'nm_bangsal',
+  status: 'status'
 };
 
 exports.Prisma.booking_operasiOrderByRelevanceFieldEnum = {
@@ -748,6 +765,8 @@ exports.TelaahStatus = exports.$Enums.TelaahStatus = {
 };
 
 exports.Prisma.ModelName = {
+  antriapotek: 'antriapotek',
+  Bangsal: 'Bangsal',
   booking_operasi: 'booking_operasi',
   databarang: 'databarang',
   DataTriaseIgd: 'DataTriaseIgd',

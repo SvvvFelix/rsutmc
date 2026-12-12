@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap");
+
+.antrian {
+  --latar: #eef3f1;
+  --kartu: #ffffff;
+  --tinta: #10302e;
+  --tinta-lembut: #4c6663;
+  --garis: #c9d8d3;
+  --aksen: #1f7a6b;
+  --peringatan-latar: #fff4d6;
+  --peringatan-tinta: #6b4a00;
+
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--latar);
+  color: var(--tinta);
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+.antrian *,
+.antrian *::before,
+.antrian *::after {
+  box-sizing: inherit;
+}
+
+/* Kepala */
+.antrian__kepala {
+  margin-bottom: 2rem;
+}
+
+.antrian__judul {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.antrian__sub {
+  margin: 0.35rem 0 0;
+  font-size: 1.05rem;
+  color: var(--tinta-lembut);
+}
+
+/* Status */
+.antrian__peringatan {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--peringatan-tinta);
+  background: var(--peringatan-latar);
+  color: var(--peringatan-tinta);
+  font-size: 1rem;
+}
+
+.antrian__info {
+  margin: 3rem 0;
+  font-size: 1.25rem;
+  color: var(--tinta-lembut);
+}
+
+/* Daftar loket */
+.antrian__daftar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loket {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.75rem 1rem;
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-top: 6px solid var(--aksen);
+  border-radius: 6px;
+}
+
+.loket__nama {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.loket__label {
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  color: var(--tinta-lembut);
+}
+
+.loket__nomor {
+  margin-top: 0.5rem;
+  font-size: clamp(5rem, 14vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--aksen);
+  animation: nomor-berganti 0.5s ease-out;
+}
+
+@keyframes nomor-berganti {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kaki */
+.antrian__kaki {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  color: var(--tinta-lembut);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .loket {
+    padding: 1.25rem 1.25rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loket__nomor {
+    animation: none;
+  }
+}
