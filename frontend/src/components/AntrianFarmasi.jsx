@@ -78,8 +78,7 @@ export default function AntrianFarmasi() {
           {daftar.map((item) => (
             <li key={item.loket} className="loket">
               <span className="loket__nama">Loket {item.loket}</span>
-              <span className="loket__label">Sedang dipanggil</span>
-              {/* key = nomor, jadi animasi hanya jalan saat nomor berganti */}
+              <span className="loket__label">Antrian</span>
               <span key={item.antrian} className="loket__nomor">
                 {item.antrian}
               </span>
