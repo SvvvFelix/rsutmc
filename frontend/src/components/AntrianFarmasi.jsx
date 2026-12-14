@@ -3,7 +3,7 @@ import axiosInstance from "../utils/axiosInstance";
 import "../styles/AntrianFarmasi.css";
 
 const ENDPOINT = "/api/antrian/farmasi";
-const INTERVAL_MS = 5000;
+const INTERVAL_MS = 1000;
 
 function formatJam(date) {
   return date.toLocaleTimeString("id-ID", {
@@ -21,31 +21,36 @@ export default function AntrianFarmasi() {
 
   useEffect(() => {
     const controller = new AbortController();
+    let timer;
 
     async function ambilData() {
       try {
         const res = await axiosInstance.get(ENDPOINT, {
           signal: controller.signal,
         });
-        // Urutkan per loket supaya posisi kartu tidak berpindah-pindah
         const urut = [...res.data.data].sort((a, b) => a.loket - b.loket);
 
         setDaftar(urut);
         setGagal(false);
         setDiperbarui(new Date());
       } catch (err) {
-        if (err.code !== "ERR_CANCELED") setGagal(true);
+        if (err.code === "ERR_CANCELED") return;
+        setGagal(true);
       } finally {
         setMemuat(false);
+      }
+
+      // jadwalkan request berikutnya hanya setelah yang ini selesai
+      if (!controller.signal.aborted) {
+        timer = setTimeout(ambilData, INTERVAL_MS);
       }
     }
 
     ambilData();
-    const timer = setInterval(ambilData, INTERVAL_MS);
 
     return () => {
       controller.abort();
-      clearInterval(timer);
+      clearTimeout(timer);
     };
   }, []);
 
