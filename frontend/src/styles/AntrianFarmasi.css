@@ -14,20 +14,79 @@
   --bahaya-teks: #991b1b;
 
   /* ikut alur layout (di sebelah sidebar), bukan menimpa layar */
+  /* layar penuh: dirender di luar AppLayout (tanpa sidebar & main-content) */
   position: relative;
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   width: 100%;
-  min-height: 100vh;
+  min-height: 100vh; /* cadangan browser lama */
+  min-height: 100dvh;
   padding: 2.5vh 3% 0;
   background:
     radial-gradient(ellipse at top, var(--bg-atas) 0%, transparent 60%),
     var(--bg);
-  color: var(--teks);
+    color: var(--teks);
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    overflow: hidden;
+    isolation: isolate; /* wadah tumpukan untuk canvas partikel */
+  }
+
+  /* ---------- Latar partikel ---------- */
+.antrian__latar {
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* di belakang semua konten, di atas warna latar */
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Tombol kembali (selalu terlihat) ---------- */
+.antrian-kembali {
+  position: fixed;
+  top: 2vh;
+  left: 1.5%;
+  z-index: 10;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #0d9488;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 0.4rem 1.2rem rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.antrian-kembali svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+@media (hover: hover) {
+  .antrian-kembali:hover {
+    background: #0f766e;
+  }
+}
+
+.antrian-kembali:focus-visible {
+  outline: 3px solid #0f172a;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .antrian-kembali {
+    transition: none;
+  }
 }
 
 /* ---------- Kepala ---------- */
@@ -86,7 +145,9 @@
 .antrian__daftar {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(28cqw, 1fr));
+  /* kartu tidak melebar penuh: maksimal 38cqw, sisanya dipusatkan */
+  grid-template-columns: repeat(auto-fit, minmax(28cqw, 38cqw));
+  justify-content: center;
   align-content: center;
   gap: 2cqw;
   margin: 0;

@@ -20,6 +20,16 @@ export default function App() {
         {/* Login - tidak pakai sidebar */}
         <Route path="/login" element={<LoginPage />} />
 
+        {/* Antrian farmasi - layar penuh, tanpa sidebar & tanpa .main-content */}
+        <Route
+          path="/antrian/farmasi"
+          element={
+            <ProtectedRoute>
+              <AntrianFarmasiPage />
+            </ProtectedRoute>
+          }
+        />
+
         {/* Layout dengan sidebar - semua route di sini protected */}
         <Route
           path="/*"
@@ -35,7 +45,6 @@ export default function App() {
                     <Route path="/farmasi" element={<FarmasiPage />} />
                     <Route path="/bedah" element={<BedahPage />} />
                     <Route path="/farmasi/obat" element={<ObatPage />} />
-                    <Route path="/antrian/farmasi" element={<AntrianFarmasiPage />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </main>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axiosInstance from "../utils/axiosInstance";
+import LatarPartikel from "./LatarPartikel";
 import "../styles/AntrianFarmasi.css";
 
 const ENDPOINT = "/api/antrian/farmasi";
@@ -56,6 +57,7 @@ export default function AntrianFarmasi() {
 
   return (
     <section className="antrian" aria-labelledby="antrian-judul">
+      <LatarPartikel />
       <header className="antrian__kepala">
         <h1 id="antrian-judul" className="antrian__judul">
           Antrian Farmasi
