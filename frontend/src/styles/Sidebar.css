@@ -506,6 +506,18 @@ body {
   .sidebar__nav {
     flex-direction: row;
     inline-size: 100%;
+    min-inline-size: 0;
+
+    /* bisa digeser ke samping jika menu tidak muat */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar__nav::-webkit-scrollbar {
+    display: none;
   }
 
   /* Lebar tiap grup proporsional dengan jumlah itemnya (--count dari React),
@@ -527,11 +539,13 @@ body {
   .sidebar__list {
     flex-direction: row;
     gap: 2px;
+    min-inline-size: max-content; /* jangan dipaksa muat; biarkan meluap lalu bisa digeser */
   }
 
   .sidebar__list > li {
-    flex: 1;
-    min-inline-size: 0;
+    flex: 0 0 auto;
+    inline-size: 78px; /* lebar tetap tiap menu */
+    scroll-snap-align: center;
   }
 
   .sidebar__link {
@@ -556,7 +570,8 @@ body {
 
   .sidebar__label {
     max-inline-size: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal; /* izinkan turun baris */
+    text-align: center;
+    line-height: 1.15;
   }
 }

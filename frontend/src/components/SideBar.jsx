@@ -1,5 +1,5 @@
-import { useLayoutEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import {
   Bed,
   ChevronsLeft,
@@ -49,6 +49,7 @@ function getInitialCollapsed() {
  */
 export default function Sidebar({ theme = "teal" }) {
   const [collapsed, setCollapsed] = useState(getInitialCollapsed);
+  const { pathname } = useLocation();
 
   // Tandai <html> agar layout utama (margin konten) ikut menyesuaikan
   // tanpa perlu props/context tambahan. Layout effect → tanpa kedipan.
@@ -67,6 +68,13 @@ export default function Sidebar({ theme = "teal" }) {
       delete document.documentElement.dataset.sidebar;
     };
   }, []);
+
+  // Di mobile: geser bar agar menu aktif terlihat
+  useEffect(() => {
+    document
+      .querySelector('.sidebar__link[aria-current="page"]')
+      ?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [pathname]);
 
   const toggleLabel = collapsed ? "Perluas sidebar" : "Ciutkan sidebar";
 
