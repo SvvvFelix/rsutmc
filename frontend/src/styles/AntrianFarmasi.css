@@ -1,3 +1,7 @@
+/* ==========================================
+   ANTRIAN FARMASI: layar penuh (tanpa sidebar)
+========================================== */
+
 .antrian {
   --bg: #f3f8fb;
   --bg-atas: #dff3f1;
@@ -13,9 +17,9 @@
   --bahaya-bg: #fee2e2;
   --bahaya-teks: #991b1b;
 
-  /* ikut alur layout (di sebelah sidebar), bukan menimpa layar */
   /* layar penuh: dirender di luar AppLayout (tanpa sidebar & main-content) */
   position: relative;
+  isolation: isolate; /* wadah tumpukan untuk canvas partikel */
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -24,16 +28,15 @@
   min-height: 100vh; /* cadangan browser lama */
   min-height: 100dvh;
   padding: 2.5vh 3% 0;
+  overflow: hidden;
   background:
     radial-gradient(ellipse at top, var(--bg-atas) 0%, transparent 60%),
     var(--bg);
-    color: var(--teks);
-    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-    overflow: hidden;
-    isolation: isolate; /* wadah tumpukan untuk canvas partikel */
-  }
+  color: var(--teks);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
 
-  /* ---------- Latar partikel ---------- */
+/* ---------- Latar partikel ---------- */
 .antrian__latar {
   position: absolute;
   inset: 0;
@@ -81,12 +84,6 @@
 .antrian-kembali:focus-visible {
   outline: 3px solid #0f172a;
   outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .antrian-kembali {
-    transition: none;
-  }
 }
 
 /* ---------- Kepala ---------- */
@@ -150,10 +147,10 @@
   justify-content: center;
   align-content: center;
   gap: 2cqw;
+  min-height: 0;
   margin: 0;
   padding: 3vh 0;
   list-style: none;
-  min-height: 0;
 }
 
 .loket {
@@ -255,6 +252,10 @@
 
 /* ---------- Aksesibilitas ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .antrian-kembali {
+    transition: none;
+  }
+
   .loket__nomor {
     animation: none;
   }
